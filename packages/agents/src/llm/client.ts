@@ -1,6 +1,7 @@
 import { getLlmProvider, models } from '../config.js';
 import { createAnthropicClient, getAnthropicClient } from './anthropic.js';
 import { createMistralClient } from './mistral.js';
+import { createVelumClient } from './velum.js';
 import type { ChatMessage, ChatOptions, LlmClient } from './types.js';
 
 export type { ChatMessage, ChatOptions, ChatRole, LlmClient } from './types.js';
@@ -10,6 +11,7 @@ export {
   getAnthropicClient,
   AnthropicLlmClient,
 } from './anthropic.js';
+export { createVelumClient, VelumLlmClient, DEFAULT_VELUM_BASE_URL } from './velum.js';
 export { models };
 
 let cached: LlmClient | null = null;
@@ -19,6 +21,9 @@ export function createLlmClient(): LlmClient {
   const provider = getLlmProvider();
   if (provider === 'anthropic') {
     return createAnthropicClient();
+  }
+  if (provider === 'velum') {
+    return createVelumClient();
   }
   return createMistralClient();
 }

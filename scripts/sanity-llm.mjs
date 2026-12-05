@@ -1,16 +1,30 @@
 /**
- * Usage: node --env-file=.env scripts/sanity-llm.mjs
+ * Usage: pnpm sanity:llm
  * Does not print API keys.
  */
 
-const key = process.env.MISTRAL_API_KEY;
-if (!key) {
-  console.error('FAIL: MISTRAL_API_KEY vacío en .env');
-  process.exit(1);
+const provider = (process.env.LLM_PROVIDER ?? 'mistral').toLowerCase();
+
+function requireKey(name) {
+  const key = process.env[name];
+  if (!key) {
+    console.error(`FAIL: ${name} vacío en .env (LLM_PROVIDER=${provider})`);
+    process.exit(1);
+  }
+  console.log(`OK env: ${name} presente (len=${key.length})`);
+  return key;
 }
 
-console.log(`OK env: MISTRAL_API_KEY presente (len=${key.length})`);
-console.log(`LLM_PROVIDER=${process.env.LLM_PROVIDER ?? '(default mistral)'}`);
+if (provider === 'velum') {
+  requireKey('VELUM_API_KEY');
+  console.log(`VELUM_BASE_URL=${process.env.VELUM_BASE_URL ?? '(default inkling.velum.sh/v1)'}`);
+} else if (provider === 'anthropic') {
+  requireKey('ANTHROPIC_API_KEY');
+} else {
+  requireKey('MISTRAL_API_KEY');
+}
+
+console.log(`LLM_PROVIDER=${provider}`);
 
 const { chat, models } = await import('../packages/agents/dist/index.js');
 console.log('resolved models:', models());
@@ -20,7 +34,8 @@ const reply = await chat(
     { role: 'system', content: 'Respondé en una sola frase corta en español.' },
     { role: 'user', content: 'Decí solo: VerIA LLM OK' },
   ],
-  { model: 'fast', maxTokens: 64 },
+  // Inkling usa muchos tokens en reasoning interno; 64 suele dejar content vacío.
+  { model: 'fast', maxTokens: 512 },
 );
 
 console.log('REPLY:', reply);

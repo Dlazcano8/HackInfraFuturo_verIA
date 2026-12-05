@@ -12,9 +12,11 @@ const envSchema = z.object({
    */
   VERIA_DATA_SOURCE: z.enum(['auto', 'postgres', 'files']).default('auto'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
-  LLM_PROVIDER: z.enum(['mistral', 'anthropic']).default('mistral'),
+  LLM_PROVIDER: z.enum(['mistral', 'anthropic', 'velum']).default('mistral'),
   MISTRAL_API_KEY: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
+  VELUM_API_KEY: z.string().optional(),
+  VELUM_BASE_URL: z.string().optional(),
   VERIA_MODEL_JUDGE: z.string().optional(),
   VERIA_MODEL_FAST: z.string().optional(),
   EMBEDDING_PROVIDER: z.string().default('placeholder'),
@@ -43,6 +45,11 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): Env {
     if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_API_KEY) {
       console.warn(
         'WARN: ANTHROPIC_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
+      );
+    }
+    if (env.LLM_PROVIDER === 'velum' && !env.VELUM_API_KEY) {
+      console.warn(
+        'WARN: VELUM_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
       );
     }
   }

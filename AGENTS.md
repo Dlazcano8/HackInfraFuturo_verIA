@@ -90,14 +90,15 @@ Inspección rápida en la demo: ruta web `/dev` (Postgres o fallback `data/proce
 Ver `.env.example`. Críticas:
 
 - `DATABASE_URL`
-- `LLM_PROVIDER` (`mistral` por defecto; también `anthropic`)
-- `MISTRAL_API_KEY` (o `ANTHROPIC_API_KEY` si usás Anthropic)
+- `LLM_PROVIDER` (`mistral` | `anthropic` | `velum`)
+- Keys según provider: `MISTRAL_API_KEY` / `ANTHROPIC_API_KEY` / `VELUM_API_KEY`
+- Velum (Inkling, OpenAI-compatible): `VELUM_BASE_URL=https://inkling.velum.sh/v1`, modelos default `inkling-2-mini`
 - `VERIA_MODEL_JUDGE` / `VERIA_MODEL_FAST` (defaults en `packages/agents/src/config.ts`)
 - `CORS_ORIGIN`, `VITE_API_URL`, `PORT`
 
 LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 
-Sanity LLM local: `pnpm sanity:llm` (no loguea la key).
+Sanity LLM local: `pnpm sanity:llm` (no loguea la key). No hace falta venv Python.
 
 ## Base de datos y knowledge base (cómo trabajar en paralelo)
 
