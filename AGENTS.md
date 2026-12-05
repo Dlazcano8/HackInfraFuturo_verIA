@@ -52,9 +52,12 @@ scripts/ingest    Ingesta offline (Python OK aquí)
 Ver `.env.example`. Críticas:
 
 - `DATABASE_URL`
-- `ANTHROPIC_API_KEY`
-- `VERIA_MODEL_JUDGE` / `VERIA_MODEL_FAST` (defaults en `packages/agents`)
+- `LLM_PROVIDER` (`mistral` por defecto; también `anthropic`)
+- `MISTRAL_API_KEY` (o `ANTHROPIC_API_KEY` si usás Anthropic)
+- `VERIA_MODEL_JUDGE` / `VERIA_MODEL_FAST` (defaults en `packages/agents/src/config.ts`)
 - `CORS_ORIGIN`, `VITE_API_URL`, `PORT`
+
+LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 
 ## Deploy (Render)
 

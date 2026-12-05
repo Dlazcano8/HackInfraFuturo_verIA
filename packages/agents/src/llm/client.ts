@@ -1,24 +1,42 @@
-import Anthropic from '@anthropic-ai/sdk';
-import { getModelFast, getModelJudge } from '../config.js';
+import { getLlmProvider, models } from '../config.js';
+import { createAnthropicClient, getAnthropicClient } from './anthropic.js';
+import { createMistralClient } from './mistral.js';
+import type { ChatMessage, ChatOptions, LlmClient } from './types.js';
 
-let client: Anthropic | null = null;
+export type { ChatMessage, ChatOptions, ChatRole, LlmClient } from './types.js';
+export { createMistralClient, MistralLlmClient } from './mistral.js';
+export {
+  createAnthropicClient,
+  getAnthropicClient,
+  AnthropicLlmClient,
+} from './anthropic.js';
+export { models };
 
-export function getAnthropicClient(): Anthropic {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    throw new Error(
-      'Missing ANTHROPIC_API_KEY. Set it in .env (local) or Render dashboard. Never commit the key.',
-    );
+let cached: LlmClient | null = null;
+
+/** Factory: picks provider from LLM_PROVIDER (default mistral). */
+export function createLlmClient(): LlmClient {
+  const provider = getLlmProvider();
+  if (provider === 'anthropic') {
+    return createAnthropicClient();
   }
-  if (!client) {
-    client = new Anthropic({ apiKey });
-  }
-  return client;
+  return createMistralClient();
 }
 
-export function models() {
-  return {
-    judge: getModelJudge(),
-    fast: getModelFast(),
-  };
+/** Singleton for agents / API routes. */
+export function getLlmClient(): LlmClient {
+  if (!cached) {
+    cached = createLlmClient();
+  }
+  return cached;
+}
+
+/** Convenience wrapper used by agents. */
+export async function chat(messages: ChatMessage[], options?: ChatOptions): Promise<string> {
+  return getLlmClient().chat(messages, options);
+}
+
+/** Reset cached client (tests / env changes). */
+export function resetLlmClient(): void {
+  cached = null;
 }

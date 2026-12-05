@@ -24,12 +24,16 @@ services:
         fromDatabase:
           name: veria-db
           property: connectionString
+      - key: LLM_PROVIDER
+        value: mistral
+      - key: MISTRAL_API_KEY
+        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: VERIA_MODEL_JUDGE
-        sync: false
+        value: mistral-small-latest
       - key: VERIA_MODEL_FAST
-        sync: false
+        value: mistral-small-latest
       - key: EMBEDDING_PROVIDER
         value: placeholder
       - key: EMBEDDING_API_KEY

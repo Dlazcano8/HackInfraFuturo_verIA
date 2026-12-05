@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "db:migrate": "pnpm --filter @veria/db db:migrate",
     "db:seed": "pnpm --filter @veria/db db:seed",
-    "test": "pnpm --filter @veria/api test"
+    "test": "pnpm --filter @veria/api test",
+    "sanity:llm": "pnpm --filter @veria/agents build && node --env-file=.env scripts/sanity-llm.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

@@ -13,6 +13,7 @@ describe('GET /health', () => {
       PORT: 3001,
       DATABASE_URL: 'postgresql://veria:veria@localhost:5432/veria',
       CORS_ORIGIN: 'http://localhost:5173',
+      LLM_PROVIDER: 'mistral',
       EMBEDDING_PROVIDER: 'placeholder',
     };
     app = await buildApp(env);

@@ -1,12 +1,32 @@
 export {
+  DEFAULT_LLM_PROVIDER,
   DEFAULT_MODEL_JUDGE,
   DEFAULT_MODEL_FAST,
+  DEFAULT_MISTRAL_MODEL_JUDGE,
+  DEFAULT_MISTRAL_MODEL_FAST,
+  DEFAULT_ANTHROPIC_MODEL_JUDGE,
+  DEFAULT_ANTHROPIC_MODEL_FAST,
+  getLlmProvider,
   getModelJudge,
   getModelFast,
   getEmbeddingProviderName,
+  models,
+  type LlmProviderName,
 } from './config.js';
 
-export { getAnthropicClient, models } from './llm/client.js';
+export {
+  chat,
+  createLlmClient,
+  getLlmClient,
+  resetLlmClient,
+  createMistralClient,
+  createAnthropicClient,
+  getAnthropicClient,
+  type ChatMessage,
+  type ChatOptions,
+  type ChatRole,
+  type LlmClient,
+} from './llm/client.js';
 
 export {
   createEmbeddingProvider,

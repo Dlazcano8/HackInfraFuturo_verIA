@@ -5,6 +5,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3001),
   DATABASE_URL: z.string().min(1).optional(),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
+  LLM_PROVIDER: z.enum(['mistral', 'anthropic']).default('mistral'),
+  MISTRAL_API_KEY: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),
   VERIA_MODEL_JUDGE: z.string().optional(),
   VERIA_MODEL_FAST: z.string().optional(),
@@ -25,11 +27,17 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): Env {
 
   const env = parsed.data;
 
-  if (env.NODE_ENV === 'production' && !env.ANTHROPIC_API_KEY) {
-    // Soft warn: hello-world / stubs boot without Anthropic. Set the key before demo day.
-    console.warn(
-      'WARN: ANTHROPIC_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
-    );
+  if (env.NODE_ENV === 'production') {
+    if (env.LLM_PROVIDER === 'mistral' && !env.MISTRAL_API_KEY) {
+      console.warn(
+        'WARN: MISTRAL_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
+      );
+    }
+    if (env.LLM_PROVIDER === 'anthropic' && !env.ANTHROPIC_API_KEY) {
+      console.warn(
+        'WARN: ANTHROPIC_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
+      );
+    }
   }
 
   return env;
