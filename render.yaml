@@ -40,7 +40,6 @@ services:
   - type: web
     name: veria-web
     runtime: static
-    plan: free
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @veria/shared --filter @veria/web build
     staticPublishPath: apps/web/dist
     envVars:
