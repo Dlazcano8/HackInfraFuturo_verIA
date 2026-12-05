@@ -1,12 +1,17 @@
 import cors from '@fastify/cors';
+import { createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
 import type { Persona } from '@veria/shared';
 import { personaSchema } from '@veria/shared';
+import { count, eq, sql as dsql } from 'drizzle-orm';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import type { Env } from './env.js';
+
+const SANITY_PERSON_ID = '22222222-2222-2222-2222-222222222222';
+const SANITY_COUNTER_ID = 'demo';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -38,11 +43,141 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
     },
   });
 
+  const corsOrigins = env.CORS_ORIGIN.split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
   await app.register(cors, {
-    origin: env.CORS_ORIGIN.split(',').map((o) => o.trim()),
+    origin: corsOrigins.includes('*') ? true : corsOrigins,
   });
 
   app.get('/health', async () => ({ status: 'ok', service: 'veria-api' }));
+
+  app.get('/sanity-check', async (_req, reply) => {
+    if (!env.DATABASE_URL) {
+      return reply.status(503).send({
+        ok: false,
+        databaseConnected: false,
+        error: 'DATABASE_URL is not set',
+        checkedAt: new Date().toISOString(),
+      });
+    }
+
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      await sql`SELECT 1 AS ok`;
+
+      await db
+        .insert(persons)
+        .values({
+          id: SANITY_PERSON_ID,
+          nombre: 'Sanity Check Probe',
+          externalIds: { purpose: 'sanity-check', source: 'GET /sanity-check' },
+        })
+        .onConflictDoUpdate({
+          target: persons.id,
+          set: {
+            nombre: 'Sanity Check Probe',
+            externalIds: {
+              purpose: 'sanity-check',
+              source: 'GET /sanity-check',
+              lastSeenAt: new Date().toISOString(),
+            },
+          },
+        });
+
+      await db
+        .insert(sanityCounters)
+        .values({ id: SANITY_COUNTER_ID, value: 0 })
+        .onConflictDoNothing();
+
+      const [counter] = await db
+        .select()
+        .from(sanityCounters)
+        .where(eq(sanityCounters.id, SANITY_COUNTER_ID))
+        .limit(1);
+
+      const [kbCount] = await db.select({ value: count() }).from(kbs);
+      const [personCount] = await db.select({ value: count() }).from(persons);
+      const [sourceCount] = await db.select({ value: count() }).from(sources);
+
+      const kbRows = await db.select().from(kbs).limit(5);
+      const personRows = await db.select().from(persons).limit(5);
+
+      return reply.send({
+        ok: true,
+        databaseConnected: true,
+        checkedAt: new Date().toISOString(),
+        counter: {
+          id: SANITY_COUNTER_ID,
+          value: counter?.value ?? 0,
+          updatedAt: counter?.updatedAt?.toISOString() ?? null,
+        },
+        probe: {
+          id: SANITY_PERSON_ID,
+          nombre: 'Sanity Check Probe',
+        },
+        counts: {
+          kbs: kbCount?.value ?? 0,
+          persons: personCount?.value ?? 0,
+          sources: sourceCount?.value ?? 0,
+        },
+        samples: {
+          kbs: kbRows,
+          persons: personRows,
+        },
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      return reply.status(503).send({
+        ok: false,
+        databaseConnected: false,
+        error: message,
+        checkedAt: new Date().toISOString(),
+      });
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  });
+
+  app.post('/sanity-check/increment', async (_req, reply) => {
+    if (!env.DATABASE_URL) {
+      return reply.status(503).send({
+        ok: false,
+        error: 'DATABASE_URL is not set',
+      });
+    }
+
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      await db
+        .insert(sanityCounters)
+        .values({ id: SANITY_COUNTER_ID, value: 0 })
+        .onConflictDoNothing();
+
+      const [updated] = await db
+        .update(sanityCounters)
+        .set({
+          value: dsql`${sanityCounters.value} + 1`,
+          updatedAt: new Date(),
+        })
+        .where(eq(sanityCounters.id, SANITY_COUNTER_ID))
+        .returning();
+
+      return reply.send({
+        ok: true,
+        counter: {
+          id: SANITY_COUNTER_ID,
+          value: updated?.value ?? 0,
+          updatedAt: updated?.updatedAt?.toISOString() ?? null,
+        },
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      return reply.status(503).send({ ok: false, error: message });
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  });
 
   app.get('/kbs', async (_req, reply) => {
     const dir = resolveKbsDir();

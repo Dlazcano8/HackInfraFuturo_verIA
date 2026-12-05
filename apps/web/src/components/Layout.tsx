@@ -7,6 +7,7 @@ const links: { to: string; label: string; end?: boolean }[] = [
   { to: '/chat', label: 'Chat' },
   { to: '/redes', label: 'Redes' },
   { to: '/encuesta', label: 'Encuesta' },
+  { to: '/sanity-check', label: 'Sanity' },
 ];
 
 export function Layout() {

@@ -107,8 +107,16 @@ export const verdicts = pgTable('verdicts', {
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
 });
 
+/** Mock counter for read/write sanity checks in the hackathon demo. */
+export const sanityCounters = pgTable('sanity_counters', {
+  id: text('id').primaryKey(),
+  value: integer('value').notNull().default(0),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
 export type Kb = typeof kbs.$inferSelect;
 export type SourceRow = typeof sources.$inferSelect;
 export type PersonRow = typeof persons.$inferSelect;
 export type ClaimRow = typeof claims.$inferSelect;
 export type VerdictRow = typeof verdicts.$inferSelect;
+export type SanityCounter = typeof sanityCounters.$inferSelect;

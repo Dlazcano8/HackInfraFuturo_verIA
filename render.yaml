@@ -35,7 +35,7 @@ services:
       - key: EMBEDDING_API_KEY
         sync: false
       - key: CORS_ORIGIN
-        sync: false
+        value: https://veria-web.onrender.com
 
   - type: web
     name: veria-web
@@ -46,7 +46,7 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: VITE_API_URL
-        sync: false
+        value: https://veria-api-iehg.onrender.com
     routes:
       - type: rewrite
         source: /*
