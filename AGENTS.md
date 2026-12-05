@@ -6,6 +6,14 @@
 
 Contexto: **hackathon de 24 horas (HackInfraFuturo)**. El objetivo de la demo es mostrar el flujo end-to-end funcionando, no un producto enterprise terminado.
 
+## División de trabajo y UI (importante)
+
+- **El aspecto visual no importa por ahora.** No invertir tiempo en diseño, animaciones, ni polish de frontend.
+- **Cada desarrollador se encarga de una feature** (API, agentes, datos, grafo, chat, etc.), con contratos tipados en `@veria/shared`.
+- **Después juntamos todo y hacemos la UI** unificada para la demo.
+- La web sirve **solo para confirmar que las cosas funcionan**: rutas placeholder, `/sanity-check`, botones mínimos, JSON en pantalla. Suficiente con “se ve / se clickea / responde”.
+- Prioridad absoluta: **sacar features adelante** (lógica, endpoints, agentes, tests), no pantallas bonitas.
+
 ## Principios de desarrollo (hackathon)
 
 1. **Velocidad de demo > perfección.** Preferí stubs tipados, SSE fake y seed JSON a pipelines perfectos.
@@ -14,11 +22,24 @@ Contexto: **hackathon de 24 horas (HackInfraFuturo)**. El objetivo de la demo es
 4. **TypeScript estricto en todo el stack.** Los contratos viven en `@veria/shared`.
 5. **Fail fast con env.** Validar con Zod al arrancar; nunca loguear API keys.
 6. **Deploy listo desde el día 0.** Render Blueprint (`render.yaml`). Local: Docker Compose **solo** para Postgres+pgvector (la app no se dockeriza).
+7. **TDD con tests unitarios.** Toda feature nueva lleva tests unitarios *antes o junto* con la implementación (red → green → refactor). No mergear lógica de negocio sin cobertura mínima de unit tests.
+
+## TDD / tests unitarios
+
+- Escribí el test que define el comportamiento esperado **antes** (o en el mismo PR) de implementar.
+- Preferí **unit tests** rápidos y determinísticos:
+  - Zod schemas / parsers en `@veria/shared`
+  - funciones puras de agentes (extractor, judge helpers, etc.)
+  - mappers DB ↔ tipos compartidos
+  - handlers de API con `app.inject` / mocks (sin red real ni LLM real en unit)
+- LLM / red / BD: mockeá en unit tests; dejá smoke/integration aparte (`pnpm test`, `pnpm sanity:llm`, `/sanity-check`).
+- Corré `pnpm test` / el `typecheck` del paquete antes de dar por terminada la feature.
+- Nombres claros: `describe('judgeClaim')` / `it('returns unverifiable when evidence is empty')`.
 
 ## Estructura
 
 ```
-apps/web          React + Vite — UI demo (rutas placeholder → pantallas reales)
+apps/web          React + Vite — UI mínima para verificar features (no polish)
 apps/api          Fastify — HTTP + SSE factcheck + boot migrate/seed
 packages/shared   Source / Claim / Verdict / Persona + Zod
 packages/db       Drizzle + pgvector + migraciones + seed
@@ -35,17 +56,21 @@ scripts/ingest    Ingesta offline (Python OK aquí)
 |-----------|-----|---------|
 | P0 | API `/health` + web navegable + seed en BD | Demo no se cae |
 | P0 | `POST /factcheck` con SSE de pasos reales o semi-reales | Momento wow |
-| P1 | Judge + evidence con Anthropic (`VERIA_MODEL_*`) | Calidad del veredicto |
-| P1 | Pantalla `/demo` consumiendo el stream | Narrativa de la demo |
+| P0 | Unit tests de la feature que estás armando (TDD) | No romper al juntar |
+| P1 | Judge + evidence con LLM (`chat` / `VERIA_MODEL_*`) | Calidad del veredicto |
+| P1 | Pantalla `/demo` mínima consumiendo el stream | Narrativa de la demo |
 | P2 | Chat político / grafo `/redes` / encuesta | Extras si sobra tiempo |
+| P2 | UI final unificada | **Después** de juntar features |
 
 **Orden sugerido para agentes de código:**
 
-1. No romper el monorepo ni los scripts raíz (`dev`, `build`, `typecheck`, `db:migrate`, `db:seed`).
+1. No romper el monorepo ni los scripts raíz (`dev`, `build`, `typecheck`, `db:migrate`, `db:seed`, `test`).
 2. Extender tipos en `@veria/shared` antes de inventar shapes locales.
-3. Implementar agentes en `@veria/agents` y cablearlos desde `apps/api` — no meter lógica LLM en el frontend.
-4. Preferir datos en `data/processed/` para la demo en vivo (offline-first); la ingesta Python es secundaria.
-5. Si algo no está listo: stub tipado + mensaje claro, nunca crash silencioso.
+3. Escribí unit tests de la feature → implementá hasta verde.
+4. Implementar agentes en `@veria/agents` y cablearlos desde `apps/api` — no meter lógica LLM en el frontend.
+5. Preferir datos en `data/processed/` para la demo en vivo (offline-first); la ingesta Python es secundaria.
+6. UI: solo lo mínimo para probar (botón, JSON, `/sanity-check`). Sin rediseñar.
+7. Si algo no está listo: stub tipado + mensaje claro + test que documente el contrato, nunca crash silencioso.
 
 ## Variables de entorno
 
@@ -59,6 +84,8 @@ Ver `.env.example`. Críticas:
 
 LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 
+Sanity LLM local: `pnpm sanity:llm` (no loguea la key).
+
 ## Deploy (Render)
 
 No hace falta dockerizar web/api. Render:
@@ -67,22 +94,26 @@ No hace falta dockerizar web/api. Render:
 - `veria-api` — Node service (migrate + seed-if-empty al boot)
 - `veria-web` — static Vite
 
-Cargar `ANTHROPIC_API_KEY` (y `CORS_ORIGIN` / `VITE_API_URL`) en el dashboard (`sync: false` en el Blueprint).
+Cargar `MISTRAL_API_KEY` (y `CORS_ORIGIN` / `VITE_API_URL`) en el dashboard. Si el Blueprint no redeploya solo: **Manual sync** / Approve.
 
 ## Local
 
 ```bash
 docker compose up -d   # solo Postgres+pgvector
-cp .env.example .env
+cp .env.example .env   # pegá MISTRAL_API_KEY
 pnpm install
 pnpm db:migrate && pnpm db:seed
 pnpm dev
+pnpm test              # unit / smoke
+pnpm sanity:llm        # smoke LLM (opcional)
 ```
 
 ## Anti-patterns (evitar en el hackathon)
 
+- Pulir UI / CSS / animaciones antes de tener la feature funcionando y testeada
 - Reescribir el monorepo o renombrar paquetes a mitad de camino
 - Hardcodear nombres de modelo fuera de `packages/agents/src/config.ts`
-- Loguear secretos
+- Loguear secretos o commitear `.env`
 - Bloquear la demo por falta de embeddings reales (usar placeholder / seed)
-- Features nuevas sin ruta visible en la UI de demo
+- Features de negocio sin unit tests
+- Meter lógica de agentes en el frontend
