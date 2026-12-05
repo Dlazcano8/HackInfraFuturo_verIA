@@ -9,6 +9,7 @@ type Counter = {
 type DeployInfo = {
   branch: string;
   commit: string | null;
+  commitMessage: string | null;
   deployedAt: string;
   service: string;
 };
@@ -115,6 +116,9 @@ export function SanityCheckPage() {
                 <p className="deploy-branch">
                   rama <strong>{data.deploy.branch}</strong>
                 </p>
+                {data.deploy.commitMessage && (
+                  <p className="deploy-message">“{data.deploy.commitMessage}”</p>
+                )}
                 <p className="deploy-meta">
                   commit <code>{data.deploy.commit ?? '—'}</code>
                 </p>

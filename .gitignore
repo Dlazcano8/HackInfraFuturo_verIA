@@ -5,6 +5,8 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+apps/api/src/deploy-info.generated.json
+apps/api/dist/deploy-info.generated.json
 
 # Env
 .env
