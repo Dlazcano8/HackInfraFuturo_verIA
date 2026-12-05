@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 const links: { to: string; label: string; end?: boolean }[] = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/demo', label: 'Demo' },
+  { to: '/dev', label: 'Dev' },
   { to: '/politico/11111111-1111-1111-1111-111111111111', label: 'Político' },
   { to: '/chat', label: 'Chat' },
   { to: '/redes', label: 'Redes' },

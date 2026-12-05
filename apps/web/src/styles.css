@@ -227,6 +227,98 @@ a {
   color: var(--accent);
 }
 
+.dev-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  background: #fff4e0;
+  border: 1px solid #e0c48a;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.dev-banner.ok {
+  background: #e7f3ec;
+  border-color: var(--accent);
+}
+
+.dev-banner code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.dev-tables {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dev-table {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0;
+}
+
+.dev-table-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.dev-table-summary::-webkit-details-marker {
+  display: none;
+}
+
+.dev-table-summary::before {
+  content: "▸";
+  color: var(--accent);
+  margin-right: 0.35rem;
+}
+
+.dev-table[open] > .dev-table-summary::before {
+  content: "▾";
+}
+
+.dev-table-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.dev-table-count {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.dev-table-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 1.1rem 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+}
+
+.dev-rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dev-row {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: #f7f3ea;
+  border: 1px solid var(--line);
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 @media (min-width: 720px) {
   .slides {
     grid-template-columns: repeat(3, 1fr);

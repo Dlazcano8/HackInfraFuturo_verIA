@@ -4,6 +4,13 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3001),
   DATABASE_URL: z.string().min(1).optional(),
+  /**
+   * Where /dev (and local browsing) reads data from:
+   * - auto: try Postgres, fall back to data/processed JSON (default in development)
+   * - postgres: require DATABASE_URL
+   * - files: always read data/processed (no Docker needed)
+   */
+  VERIA_DATA_SOURCE: z.enum(['auto', 'postgres', 'files']).default('auto'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   LLM_PROVIDER: z.enum(['mistral', 'anthropic']).default('mistral'),
   MISTRAL_API_KEY: z.string().optional(),

@@ -9,7 +9,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { getDeployInfo } from './deploy-info.js';
+import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
+import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
 import type { Env } from './env.js';
+import { formatError } from './errors.js';
 
 const SANITY_PERSON_ID = '22222222-2222-2222-2222-222222222222';
 const SANITY_COUNTER_ID = 'demo';
@@ -132,11 +135,11 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
         },
       });
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err);
+      const message = formatError(err);
       return reply.status(503).send({
         ok: false,
         databaseConnected: false,
-        error: message,
+        error: message || 'DB connection failed (is Postgres running? docker compose up -d)',
         checkedAt: new Date().toISOString(),
         deploy,
       });
@@ -178,7 +181,119 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
         },
       });
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err);
+      const message = formatError(err);
+      return reply.status(503).send({ ok: false, error: message });
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  });
+
+  const preferFiles =
+    env.VERIA_DATA_SOURCE === 'files' ||
+    (env.VERIA_DATA_SOURCE === 'auto' && !env.DATABASE_URL);
+
+  app.get('/dev/tables', async (_req, reply) => {
+    if (preferFiles || env.VERIA_DATA_SOURCE === 'files') {
+      const tables = await listFileTableTotals();
+      return reply.send({
+        ok: true,
+        source: 'files',
+        note: 'Leyendo data/processed (sin Postgres). Set VERIA_DATA_SOURCE=postgres + docker compose up -d para BD real.',
+        tables,
+      });
+    }
+
+    if (!env.DATABASE_URL) {
+      return reply.status(503).send({
+        ok: false,
+        error: 'DATABASE_URL is not set (and VERIA_DATA_SOURCE=postgres)',
+      });
+    }
+
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      const tables = await listDevTableTotals(db);
+      return reply.send({ ok: true, source: 'postgres', tables });
+    } catch (err: unknown) {
+      const message = formatError(err);
+      if (env.VERIA_DATA_SOURCE === 'auto') {
+        const tables = await listFileTableTotals();
+        return reply.send({
+          ok: true,
+          source: 'files',
+          note: `Postgres falló (${message}). Fallback a data/processed.`,
+          tables,
+        });
+      }
+      return reply.status(503).send({ ok: false, error: message });
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  });
+
+  app.get('/dev/tables/:name', async (req, reply) => {
+    const name = parseDevTableName(
+      typeof (req.params as { name?: string }).name === 'string'
+        ? (req.params as { name: string }).name
+        : '',
+    );
+    if (!name) {
+      return reply.status(404).send({ ok: false, error: 'Unknown table' });
+    }
+
+    const query = z
+      .object({
+        limit: z.coerce.number().int().min(1).max(50).default(5),
+        offset: z.coerce.number().int().min(0).default(0),
+      })
+      .safeParse(req.query);
+
+    if (!query.success) {
+      return reply.status(400).send({ ok: false, error: 'Invalid query', details: query.error.flatten() });
+    }
+
+    const { limit, offset } = query.data;
+
+    const sendRows = (
+      source: 'postgres' | 'files',
+      total: number,
+      rows: Record<string, unknown>[],
+      note?: string,
+    ) =>
+      reply.send({
+        ok: true,
+        source,
+        note,
+        name,
+        total,
+        limit,
+        offset,
+        rows,
+        hasMore: offset + rows.length < total,
+      });
+
+    if (preferFiles || env.VERIA_DATA_SOURCE === 'files') {
+      const { total, rows } = await fetchFileTableRows(name, limit, offset);
+      return sendRows('files', total, rows);
+    }
+
+    if (!env.DATABASE_URL) {
+      return reply.status(503).send({
+        ok: false,
+        error: 'DATABASE_URL is not set (and VERIA_DATA_SOURCE=postgres)',
+      });
+    }
+
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      const { total, rows } = await fetchDevTableRows(db, name, limit, offset);
+      return sendRows('postgres', total, rows);
+    } catch (err: unknown) {
+      const message = formatError(err);
+      if (env.VERIA_DATA_SOURCE === 'auto') {
+        const { total, rows } = await fetchFileTableRows(name, limit, offset);
+        return sendRows('files', total, rows, `Postgres falló (${message}). Fallback a data/processed.`);
+      }
       return reply.status(503).send({ ok: false, error: message });
     } finally {
       await sql.end({ timeout: 5 });

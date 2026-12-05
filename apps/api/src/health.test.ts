@@ -12,6 +12,7 @@ describe('GET /health', () => {
       NODE_ENV: 'test',
       PORT: 3001,
       DATABASE_URL: 'postgresql://veria:veria@localhost:5432/veria',
+      VERIA_DATA_SOURCE: 'files',
       CORS_ORIGIN: 'http://localhost:5173',
       LLM_PROVIDER: 'mistral',
       EMBEDDING_PROVIDER: 'placeholder',

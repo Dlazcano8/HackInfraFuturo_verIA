@@ -9,7 +9,7 @@ const slides = [
   },
   {
     title: 'Demo hackathon',
-    body: 'HackInfraFuturo · 24h. Pipeline listo para cablear agentes Anthropic.',
+    body: 'HackInfraFuturo · 24h. Pipeline listo para cablear agentes (Mistral / Anthropic).',
   },
 ];
 
