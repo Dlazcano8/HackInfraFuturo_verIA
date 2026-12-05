@@ -1,0 +1,10 @@
+[
+  {
+    "id": "claim-demo-1",
+    "text": "El presupuesto de educación aumentó un 20% este año.",
+    "speaker_id": "11111111-1111-1111-1111-111111111111",
+    "uttered_at": "2024-11-01T18:00:00.000Z",
+    "context": "Debate televisivo demo",
+    "source_ids": ["src-news-demo"]
+  }
+]

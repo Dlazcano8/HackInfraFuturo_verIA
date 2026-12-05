@@ -1,0 +1,22 @@
+# Solo para desarrollo local. En Render NO hace falta dockerizar la app:
+# usás el Blueprint (render.yaml) + Postgres managed.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: veria-db
+    environment:
+      POSTGRES_USER: veria
+      POSTGRES_PASSWORD: veria
+      POSTGRES_DB: veria
+    ports:
+      - "5432:5432"
+    volumes:
+      - veria_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veria -d veria"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  veria_pgdata:

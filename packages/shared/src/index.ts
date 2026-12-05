@@ -1,0 +1,22 @@
+export {
+  SOURCE_KINDS,
+  sourceKindSchema,
+  sourceBaseSchema,
+  sourceSchemas,
+  sourceSchema,
+  type SourceKind,
+  type SourceBase,
+  type SourceMap,
+  type Source,
+} from './source.js';
+
+export { claimSchema, type Claim } from './claim.js';
+
+export {
+  VERDICT_LABELS,
+  verdictSchema,
+  type VerdictLabel,
+  type Verdict,
+} from './verdict.js';
+
+export { personaSchema, type Persona } from './persona.js';

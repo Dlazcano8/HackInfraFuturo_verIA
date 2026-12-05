@@ -1,0 +1,8 @@
+{
+  "id": "kb-demo-uy",
+  "nombre": "Demo Uruguay 2024",
+  "descripcion": "Knowledge base de demostración para fact-checking político (Uruguay).",
+  "fecha_corte": "2024-12-01",
+  "source_count": 2,
+  "kinds": ["law", "news", "wiki"]
+}

@@ -1,0 +1,192 @@
+import { VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { config as loadDotenv } from 'dotenv';
+import { count } from 'drizzle-orm';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createDb } from './client.js';
+import { claims, kbs, persons, sources, verdicts } from './schema.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+loadDotenv({ path: path.resolve(__dirname, '../../../.env') });
+
+const SOURCE_KINDS = new Set<SourceKind>([
+  'law',
+  'ministry_doc',
+  'serve_record',
+  'chamber_session',
+  'news',
+  'poll',
+  'wiki',
+]);
+
+const VERDICT_LABEL_SET = new Set<string>(VERDICT_LABELS);
+
+type KbSeed = {
+  id: string;
+  nombre: string;
+  descripcion?: string;
+  fecha_corte?: string;
+};
+
+type SourceSeed = {
+  id: string;
+  kb_id: string;
+  kind: SourceKind;
+  title: string;
+  body: string;
+  url?: string;
+  published_at?: string;
+  authority_tier: number;
+  metadata?: Record<string, unknown>;
+};
+
+type PersonSeed = {
+  id: string;
+  nombre: string;
+  external_ids?: Record<string, string>;
+};
+
+type ClaimSeed = {
+  id: string;
+  text: string;
+  speaker_id?: string;
+  uttered_at?: string;
+  context?: string;
+  source_ids?: string[];
+};
+
+type VerdictSeed = {
+  id: string;
+  claim_id: string;
+  label: VerdictLabel;
+  confidence: number;
+  rationale: string;
+  evidence_source_ids?: string[];
+  created_at?: string;
+};
+
+async function readJson<T>(filePath: string): Promise<T> {
+  const raw = await fs.readFile(filePath, 'utf8');
+  return JSON.parse(raw) as T;
+}
+
+function resolveProcessedDir(): string {
+  return path.resolve(__dirname, '../../../data/processed');
+}
+
+export async function seedIfEmpty(databaseUrl: string): Promise<{ seeded: boolean }> {
+  const { db, sql } = createDb(databaseUrl);
+
+  try {
+    const [{ value: kbCount } = { value: 0 }] = await db.select({ value: count() }).from(kbs);
+    if (kbCount > 0) {
+      console.log('Database already has data; skipping seed.');
+      return { seeded: false };
+    }
+
+    const processedDir = resolveProcessedDir();
+    const kbRows = await readJson<KbSeed[]>(path.join(processedDir, 'kbs.json'));
+    const sourceRows = await readJson<SourceSeed[]>(path.join(processedDir, 'sources.json'));
+    const personRows = await readJson<PersonSeed[]>(path.join(processedDir, 'persons.json'));
+    const claimRows = await readJson<ClaimSeed[]>(path.join(processedDir, 'claims.json'));
+    const verdictRows = await readJson<VerdictSeed[]>(path.join(processedDir, 'verdicts.json'));
+
+    await db.insert(kbs).values(
+      kbRows.map((row) => ({
+        id: row.id,
+        nombre: row.nombre,
+        descripcion: row.descripcion ?? null,
+        fechaCorte: row.fecha_corte ?? null,
+      })),
+    );
+
+    await db.insert(persons).values(
+      personRows.map((row) => ({
+        id: row.id,
+        nombre: row.nombre,
+        externalIds: row.external_ids ?? {},
+      })),
+    );
+
+    await db.insert(sources).values(
+      sourceRows.map((row) => {
+        if (!SOURCE_KINDS.has(row.kind)) {
+          throw new Error(`Invalid source kind in seed: ${row.kind}`);
+        }
+        return {
+          id: row.id,
+          kbId: row.kb_id,
+          kind: row.kind,
+          title: row.title,
+          body: row.body,
+          url: row.url ?? null,
+          publishedAt: row.published_at ? new Date(row.published_at) : null,
+          authorityTier: row.authority_tier,
+          metadata: row.metadata ?? {},
+        };
+      }),
+    );
+
+    await db.insert(claims).values(
+      claimRows.map((row) => ({
+        id: row.id,
+        text: row.text,
+        speakerId: row.speaker_id ?? null,
+        utteredAt: row.uttered_at ? new Date(row.uttered_at) : null,
+        context: row.context ?? null,
+        sourceIds: row.source_ids ?? [],
+      })),
+    );
+
+    await db.insert(verdicts).values(
+      verdictRows.map((row) => {
+        if (!VERDICT_LABEL_SET.has(row.label)) {
+          throw new Error(`Invalid verdict label in seed: ${row.label}`);
+        }
+        return {
+          id: row.id,
+          claimId: row.claim_id,
+          label: row.label,
+          confidence: row.confidence,
+          rationale: row.rationale,
+          evidenceSourceIds: row.evidence_source_ids ?? [],
+          createdAt: row.created_at ? new Date(row.created_at) : new Date(),
+        };
+      }),
+    );
+
+    console.log(
+      `Seeded ${kbRows.length} kbs, ${sourceRows.length} sources, ${personRows.length} persons, ${claimRows.length} claims, ${verdictRows.length} verdicts.`,
+    );
+    return { seeded: true };
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
+
+export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void> {
+  const { runMigrations } = await import('./migrate.js');
+  await runMigrations(databaseUrl);
+  await seedIfEmpty(databaseUrl);
+}
+
+async function main(): Promise<void> {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    console.error('Missing DATABASE_URL. Copy .env.example to .env and set DATABASE_URL.');
+    process.exit(1);
+  }
+
+  await seedIfEmpty(databaseUrl);
+}
+
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main().catch((err: unknown) => {
+    console.error('Seed failed:', err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}

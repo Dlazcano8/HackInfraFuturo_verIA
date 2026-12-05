@@ -1,0 +1,24 @@
+[
+  {
+    "id": "src-ley-19889",
+    "kb_id": "kb-demo-uy",
+    "kind": "law",
+    "title": "Ley N° 19.889 — Urgente consideración",
+    "body": "Marco normativo de referencia demo para verificaciones de afirmaciones sobre reformas.",
+    "url": "https://www.impo.com.uy/bases/leyes/19889-2020",
+    "published_at": "2020-07-09T00:00:00.000Z",
+    "authority_tier": 5,
+    "metadata": { "number": "19889", "jurisdiction": "UY" }
+  },
+  {
+    "id": "src-news-demo",
+    "kb_id": "kb-demo-uy",
+    "kind": "news",
+    "title": "Nota demo: debate presupuestal",
+    "body": "Artículo de demostración sobre cifras de presupuesto y afirmaciones de campaña.",
+    "url": "https://example.com/demo-presupuesto",
+    "published_at": "2024-10-15T12:00:00.000Z",
+    "authority_tier": 2,
+    "metadata": { "outlet": "Demo News" }
+  }
+]

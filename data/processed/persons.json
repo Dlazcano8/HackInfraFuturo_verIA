@@ -1,0 +1,9 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "nombre": "Persona Demo",
+    "external_ids": {
+      "parlamento": "demo-001"
+    }
+  }
+]
