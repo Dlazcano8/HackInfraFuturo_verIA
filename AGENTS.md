@@ -47,8 +47,20 @@ packages/agents   Orquestador + especialistas (esqueleto → implementar)
 data/kbs          Manifiestos de KBs
 data/processed    JSON versionado para seed de demo
 data/raw          Crudos (gitignored)
+docs/DATABASE.md  Estructura y flujo de la BBDD (OBLIGATORIO para agentes)
 scripts/ingest    Ingesta offline (Python OK aquí)
 ```
+
+## Base de datos — obligatorio para agentes
+
+**Antes de tocar schema, migraciones, seed, `@veria/db`, o `data/processed/` / `data/kbs/`:**
+
+1. Leé **[`docs/DATABASE.md`](docs/DATABASE.md)** (tablas, FKs, seed, comandos, anti-patterns).
+2. Usá eso como mapa; no inventes shapes ni otro motor (no SQLite).
+3. Si cambiás la BBDD o el seed, **actualizá `docs/DATABASE.md` en el mismo commit/PR**.
+4. Extensión de enums / contratos → `@veria/shared` primero, después schema Drizzle + migración.
+
+Inspección rápida en la demo: ruta web `/dev` (Postgres o fallback `data/processed` con `VERIA_DATA_SOURCE=auto|files`).
 
 ## Cómo trabajar rápido hacia la demo
 
@@ -65,12 +77,13 @@ scripts/ingest    Ingesta offline (Python OK aquí)
 **Orden sugerido para agentes de código:**
 
 1. No romper el monorepo ni los scripts raíz (`dev`, `build`, `typecheck`, `db:migrate`, `db:seed`, `test`).
-2. Extender tipos en `@veria/shared` antes de inventar shapes locales.
-3. Escribí unit tests de la feature → implementá hasta verde.
-4. Implementar agentes en `@veria/agents` y cablearlos desde `apps/api` — no meter lógica LLM en el frontend.
-5. Preferir datos en `data/processed/` para la demo en vivo (offline-first); la ingesta Python es secundaria.
-6. UI: solo lo mínimo para probar (botón, JSON, `/sanity-check`). Sin rediseñar.
-7. Si algo no está listo: stub tipado + mensaje claro + test que documente el contrato, nunca crash silencioso.
+2. Si el trabajo toca datos/BD: leé `docs/DATABASE.md` primero; al terminar, dejalo alineado al schema.
+3. Extender tipos en `@veria/shared` antes de inventar shapes locales.
+4. Escribí unit tests de la feature → implementá hasta verde.
+5. Implementar agentes en `@veria/agents` y cablearlos desde `apps/api` — no meter lógica LLM en el frontend.
+6. Preferir datos en `data/processed/` para la demo en vivo (offline-first); la ingesta Python es secundaria.
+7. UI: solo lo mínimo para probar (botón, JSON, `/sanity-check`, `/dev`). Sin rediseñar.
+8. Si algo no está listo: stub tipado + mensaje claro + test que documente el contrato, nunca crash silencioso.
 
 ## Variables de entorno
 
@@ -87,6 +100,8 @@ LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 Sanity LLM local: `pnpm sanity:llm` (no loguea la key).
 
 ## Base de datos y knowledge base (cómo trabajar en paralelo)
+
+Detalle de tablas y flujo: **[`docs/DATABASE.md`](docs/DATABASE.md)**. Ante cualquier cambio de BBDD, revisá y actualizá ese doc.
 
 **Sí: cada uno en su rama → PR/merge a `main` → se junta.** No hace falta popular la KB solo editando directo en `main`.
 
@@ -158,3 +173,4 @@ pnpm sanity:llm        # smoke LLM (opcional)
 - Bloquear la demo por falta de embeddings reales (usar placeholder / seed)
 - Features de negocio sin unit tests
 - Meter lógica de agentes en el frontend
+- Cambiar schema/seed sin actualizar `docs/DATABASE.md`
