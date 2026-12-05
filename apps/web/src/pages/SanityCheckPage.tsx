@@ -29,11 +29,12 @@ type SanityPayload = {
 };
 
 const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
+const isLocalApi = /localhost|127\.0\.0\.1/.test(apiBase);
 
 function formatDeployedAt(iso: string): string {
   try {
     return new Date(iso).toLocaleString(undefined, {
-      dateStyle: 'medium',
+      dateStyle: 'full',
       timeStyle: 'medium',
     });
   } catch {
@@ -91,7 +92,10 @@ export function SanityCheckPage() {
     <section className="page">
       <h1>Sanity check</h1>
       <p className="lede">Read + write contra Postgres (API → BD).</p>
-      <p className="muted">API: {apiBase}/sanity-check</p>
+      <p className="muted">
+        API: {apiBase}/sanity-check{' '}
+        <strong>({isLocalApi ? 'LOCAL' : 'RENDER / remoto'})</strong>
+      </p>
 
       {loading && <p>Consultando…</p>}
       {fetchError && (
@@ -104,24 +108,30 @@ export function SanityCheckPage() {
 
       {data && (
         <div className="sanity-stack">
-          {data.deploy && (
-            <div className="deploy-panel">
-              <p className="counter-label">Último deploy (API)</p>
-              <p className="deploy-branch">
-                rama <strong>{data.deploy.branch}</strong>
-                {data.deploy.commit ? ` · ${data.deploy.commit}` : ''}
-              </p>
-              <p className="muted">
-                deploy/boot: {formatDeployedAt(data.deploy.deployedAt)}
-              </p>
-              <p className="muted">service: {data.deploy.service}</p>
-            </div>
-          )}
+          <div className="deploy-panel">
+            <p className="counter-label">Último deploy del API</p>
+            {data.deploy ? (
+              <>
+                <p className="deploy-branch">
+                  rama <strong>{data.deploy.branch}</strong>
+                </p>
+                <p className="deploy-meta">
+                  commit <code>{data.deploy.commit ?? '—'}</code>
+                </p>
+                <p className="deploy-meta">
+                  fecha/hora: <strong>{formatDeployedAt(data.deploy.deployedAt)}</strong>
+                </p>
+                <p className="muted">service: {data.deploy.service}</p>
+              </>
+            ) : (
+              <p className="muted">El API aún no envía `deploy` (build viejo).</p>
+            )}
+          </div>
 
           <pre className={data.ok && data.databaseConnected ? 'sanity-box ok' : 'sanity-box fail'}>
             {data.ok && data.databaseConnected
               ? 'OK — READ: base de datos conectada'
-              : `FAIL — ${data.error ?? 'sin detalle'}`}
+              : `FAIL — ${data.error || 'sin detalle (¿Postgres apagado?)'}`}
           </pre>
 
           <div className="counter-panel">

@@ -27,7 +27,7 @@ export function getDeployInfo(): DeployInfo {
 
   return {
     branch,
-    commit: commit ? commit.slice(0, 7) : null,
+    commit,
     deployedAt,
     service,
   };

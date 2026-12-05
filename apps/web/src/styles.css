@@ -151,13 +151,22 @@ a {
 
 .deploy-panel {
   padding: 1.25rem 1.4rem;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: #e7f3ec;
+  border: 2px solid var(--accent);
 }
 
 .deploy-branch {
   margin: 0.35rem 0 0.25rem;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
+}
+
+.deploy-meta {
+  margin: 0.2rem 0;
+  font-size: 1.05rem;
+}
+
+.deploy-meta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .counter-panel {
