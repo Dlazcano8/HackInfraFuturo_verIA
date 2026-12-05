@@ -10,7 +10,7 @@ services:
     name: veria-api
     runtime: node
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @veria/shared --filter @veria/db --filter @veria/agents --filter @veria/api build
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @veria/shared --filter @veria/db --filter @veria/agents --filter @veria/api build
     startCommand: pnpm --filter @veria/api start
     healthCheckPath: /health
     envVars:
@@ -40,7 +40,7 @@ services:
   - type: web
     name: veria-web
     runtime: static
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @veria/shared --filter @veria/web build
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @veria/shared --filter @veria/web build
     staticPublishPath: apps/web/dist
     envVars:
       - key: NODE_VERSION
