@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { getDeployInfo } from './deploy-info.js';
 import type { Env } from './env.js';
 
 const SANITY_PERSON_ID = '22222222-2222-2222-2222-222222222222';
@@ -53,12 +54,15 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
   app.get('/health', async () => ({ status: 'ok', service: 'veria-api' }));
 
   app.get('/sanity-check', async (_req, reply) => {
+    const deploy = getDeployInfo();
+
     if (!env.DATABASE_URL) {
       return reply.status(503).send({
         ok: false,
         databaseConnected: false,
         error: 'DATABASE_URL is not set',
         checkedAt: new Date().toISOString(),
+        deploy,
       });
     }
 
@@ -107,6 +111,7 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
         ok: true,
         databaseConnected: true,
         checkedAt: new Date().toISOString(),
+        deploy,
         counter: {
           id: SANITY_COUNTER_ID,
           value: counter?.value ?? 0,
@@ -133,6 +138,7 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
         databaseConnected: false,
         error: message,
         checkedAt: new Date().toISOString(),
+        deploy,
       });
     } finally {
       await sql.end({ timeout: 5 });

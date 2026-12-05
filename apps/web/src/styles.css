@@ -149,6 +149,17 @@ a {
   color: #8b2e2e;
 }
 
+.deploy-panel {
+  padding: 1.25rem 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.deploy-branch {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.35rem;
+}
+
 .counter-panel {
   display: grid;
   gap: 1rem;

@@ -6,11 +6,19 @@ type Counter = {
   updatedAt: string | null;
 };
 
+type DeployInfo = {
+  branch: string;
+  commit: string | null;
+  deployedAt: string;
+  service: string;
+};
+
 type SanityPayload = {
   ok: boolean;
   databaseConnected: boolean;
   checkedAt?: string;
   error?: string;
+  deploy?: DeployInfo;
   counter?: Counter;
   probe?: { id: string; nombre: string };
   counts?: { kbs: number; persons: number; sources: number };
@@ -21,6 +29,17 @@ type SanityPayload = {
 };
 
 const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
+
+function formatDeployedAt(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'medium',
+    });
+  } catch {
+    return iso;
+  }
+}
 
 export function SanityCheckPage() {
   const [data, setData] = useState<SanityPayload | null>(null);
@@ -85,6 +104,20 @@ export function SanityCheckPage() {
 
       {data && (
         <div className="sanity-stack">
+          {data.deploy && (
+            <div className="deploy-panel">
+              <p className="counter-label">Último deploy (API)</p>
+              <p className="deploy-branch">
+                rama <strong>{data.deploy.branch}</strong>
+                {data.deploy.commit ? ` · ${data.deploy.commit}` : ''}
+              </p>
+              <p className="muted">
+                deploy/boot: {formatDeployedAt(data.deploy.deployedAt)}
+              </p>
+              <p className="muted">service: {data.deploy.service}</p>
+            </div>
+          )}
+
           <pre className={data.ok && data.databaseConnected ? 'sanity-box ok' : 'sanity-box fail'}>
             {data.ok && data.databaseConnected
               ? 'OK — READ: base de datos conectada'
@@ -100,10 +133,20 @@ export function SanityCheckPage() {
               )}
             </div>
             <div className="counter-actions">
-              <button type="button" className="counter-btn" disabled={bumping || !data.ok} onClick={() => void increment()}>
+              <button
+                type="button"
+                className="counter-btn"
+                disabled={bumping || !data.ok}
+                onClick={() => void increment()}
+              >
                 {bumping ? 'Escribiendo…' : '+1 (WRITE)'}
               </button>
-              <button type="button" className="counter-btn secondary" disabled={loading} onClick={() => void load()}>
+              <button
+                type="button"
+                className="counter-btn secondary"
+                disabled={loading}
+                onClick={() => void load()}
+              >
                 Refrescar READ
               </button>
             </div>

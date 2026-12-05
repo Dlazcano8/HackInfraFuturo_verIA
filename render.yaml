@@ -20,6 +20,7 @@ services:
         value: production
       - key: PORT
         value: "10000"
+      # RENDER_GIT_BRANCH / RENDER_GIT_COMMIT are injected by Render at runtime
       - key: DATABASE_URL
         fromDatabase:
           name: veria-db
