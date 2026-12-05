@@ -86,6 +86,47 @@ LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 
 Sanity LLM local: `pnpm sanity:llm` (no loguea la key).
 
+## Base de datos y knowledge base (cómo trabajar en paralelo)
+
+**Sí: cada uno en su rama → PR/merge a `main` → se junta.** No hace falta popular la KB solo editando directo en `main`.
+
+### Flujo de ramas
+
+1. `git checkout main && git pull`
+2. `git checkout -b feat/tu-cosa` (agentes, KB, chat, grafo, etc.)
+3. Trabajás ahí: código + datos en `data/` + unit tests
+4. Push de la rama → PR a `main` → merge
+5. Render redeploya desde `main` (a veces hace falta **Manual sync** / Approve)
+
+### Fuente de verdad de la KB
+
+- La verdad es el **repo** (`data/kbs/`, `data/processed/`), no la BD de Render editada a mano.
+- Versioná JSON **en tu rama**; al mergear entra a `main` y queda disponible para todos.
+- Evitá pelear el mismo archivo: cada uno un manifiesto/archivo distinto  
+  (ej. `data/kbs/kb-leyes.json`, `data/processed/sources-noticias.json`).
+- `data/raw/` es para descargas crudas (gitignored). La ingesta (`scripts/ingest/`) escribe a `processed/`.
+
+### Cómo llega a Postgres
+
+| Comando / momento | Qué hace |
+|-------------------|----------|
+| `pnpm db:migrate` | Aplica migraciones Drizzle (`packages/db/drizzle`) |
+| `pnpm db:seed` | Carga `data/processed/` **si la BD está vacía** |
+| Boot de `veria-api` | Migra + seed-if-empty automáticamente |
+
+- Local: `docker compose up -d` → `pnpm db:migrate && pnpm db:seed`.
+- Render: al arrancar el API corre migrate; seed solo si no hay filas en `kbs`.
+- Si Render **ya tiene data** y mergeaste JSON nuevos, el seed-if-empty **no** los carga solo. Opciones de hackathon:
+  - vaciar/recrear la DB free y redeploy, o
+  - seed idempotente / script de upsert (si hace falta, lo agregamos), o
+  - probar localmente con seed fresco.
+
+### Qué no hacer
+
+- No uses la BD de prod como fuente de verdad (ni inserts manuales “definitivos”).
+- No commitees dumps enormes en `data/raw/`.
+- No pises el mismo JSON de otro compañero en el mismo PR sin coordinar.
+
 ## Deploy (Render)
 
 No hace falta dockerizar web/api. Render:
