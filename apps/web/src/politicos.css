@@ -1,0 +1,565 @@
+body.politicos-mode {
+  background: #fff;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body.politicos-mode .topbar {
+  background: #fff;
+  border-bottom-color: #ececec;
+}
+
+body.politicos-mode .main {
+  max-width: none;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+body.politicos-mode.politicos-profile .main {
+  max-width: 920px;
+}
+
+.politicos-page {
+  color: #161616;
+}
+
+.politicos-kicker,
+.profile-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.politicos-page h1 {
+  margin: 0.25rem 0 1.6rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.02em;
+}
+
+.politicos-status {
+  color: #666;
+}
+
+.bloc {
+  margin: 0 0 3.25rem;
+}
+
+.bloc h2 {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.bloc-meta {
+  margin: 0.35rem 0 1rem;
+  color: #8a8a8a;
+  font-size: 0.95rem;
+}
+
+.diagram-wrap {
+  width: 100%;
+}
+
+.diagram-scale {
+  position: relative;
+  margin: 0 auto;
+}
+
+.diagram {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+.diagram-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.diagram-floor {
+  fill: #fafafa;
+  stroke: none;
+}
+
+.diagram-wall {
+  fill: none;
+  stroke: #dedede;
+  stroke-width: 1.5;
+}
+
+.diagram-row {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 1;
+}
+
+.diagram-mesa {
+  fill: #b0b0b0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.seat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  transition: left 180ms ease, top 180ms ease, transform 180ms ease;
+}
+
+.bubble {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  overflow: hidden;
+  background: #f3f3f3;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  flex: none;
+}
+
+.bubble img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.bubble-fallback {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
+.seat-caption {
+  margin-top: 4px;
+  width: 100%;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.seat-name,
+.seat-role {
+  display: block;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.seat-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.seat-role {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #6d6d6d;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.seat-chamber .seat-role {
+  -webkit-line-clamp: 1;
+}
+
+.seat.is-hot {
+  z-index: 5;
+}
+
+.seat.is-hot .bubble {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.politico-tip {
+  position: fixed;
+  z-index: 40;
+  width: min(280px, calc(100vw - 24px));
+  padding: 0.75rem 0.85rem 0.85rem;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  text-align: left;
+}
+
+.politico-tip.above {
+  transform: translate(-50%, -100%);
+}
+
+.politico-tip.below {
+  transform: translate(-50%, 0);
+}
+
+.politico-tip strong,
+.politico-tip span {
+  display: block;
+}
+
+.politico-tip span {
+  margin-top: 0.2rem;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.party-tip {
+  width: max-content;
+  max-width: 220px;
+  padding: 0.55rem 0.75rem 0.65rem;
+  text-align: center;
+}
+
+.party-tip span {
+  margin-top: 0;
+  color: #8a8a8a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.party-tip strong {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+}
+
+.party-row {
+  margin-top: 1.4rem;
+  padding: 1.15rem 1.25rem 1.35rem;
+  background: #e7f3ec;
+  border-radius: 22px;
+}
+
+.party-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.party-row-label {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3d6b56;
+}
+
+.spectrum-wrap {
+  flex: 1 1 320px;
+  min-width: min(100%, 260px);
+}
+
+.spectrum {
+  display: flex;
+  gap: 3px;
+  height: 36px;
+  padding: 4px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(61, 107, 86, 0.1);
+}
+
+.spectrum-seg {
+  display: grid;
+  place-items: center;
+  min-width: 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.party-groups {
+  display: flex;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.party-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem 0.4rem 1.05rem;
+  background: color-mix(in srgb, var(--band) 12%, #fff);
+  border-radius: 16px;
+}
+
+.party-group-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0 0 0.85rem;
+  color: #1d3b2e;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.party-group-label i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--band);
+  flex: none;
+}
+
+.party-group-label strong {
+  color: var(--band);
+  font-size: 1rem;
+}
+
+.party-group .party-bubbles {
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 1rem 0;
+}
+
+.party-group .party-pill {
+  width: 100%;
+  max-width: 132px;
+}
+
+.party-bubbles,
+.party-people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.party-bubbles {
+  gap: 1.35rem 1.1rem;
+}
+
+.party-people {
+  gap: 0.85rem 0.7rem;
+}
+
+.party-pill,
+.party-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 92px;
+  color: inherit;
+  text-align: center;
+  transition: transform 160ms ease;
+}
+
+.party-pill {
+  width: 118px;
+}
+
+.party-name {
+  max-width: 100%;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1d3b2e;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.party-pill:hover,
+.party-person:hover {
+  transform: scale(1.12);
+}
+
+.party-pill .party-logo {
+  width: 84px;
+  height: 84px;
+}
+
+.party-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.party-logo img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.party-logo span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.party-count {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #2f6b4f;
+}
+
+.party-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.8rem;
+}
+
+.party-logo-lg {
+  width: 92px;
+  height: 92px;
+}
+
+.party-logo-lg span {
+  font-size: 1rem;
+}
+
+.party-hero h1 {
+  margin-bottom: 0.2rem;
+}
+
+.party-person .seat-name,
+.party-person .seat-role {
+  width: 100%;
+}
+
+.profile-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 2rem 2.25rem;
+  align-items: start;
+}
+
+.profile-photo {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 3px solid #ddd;
+  overflow: hidden;
+  background: #f4f4f4;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile h1 {
+  margin: 0.2rem 0 0.35rem;
+}
+
+.profile-role {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.profile-party {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  color: #444;
+}
+
+.profile-party img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.profile-bio,
+.profile-note {
+  max-width: 38rem;
+  line-height: 1.5;
+}
+
+.profile-bio {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+}
+
+.profile-note {
+  margin: 0.75rem 0 0;
+  color: #444;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 1.4rem 0 0;
+}
+
+.facts dt {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.facts dd {
+  margin: 0.2rem 0 0;
+}
+
+.profile-link {
+  margin: 1.4rem 0 0;
+}
+
+.profile-link a {
+  border-bottom: 1px solid #161616;
+}
+
+@media (max-width: 720px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,12 +1,92 @@
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { usePoliticosMode } from '../politicos/Diagram';
+import { formatDay, loadRoster, type Politician } from '../politicos/model';
+import '../politicos.css';
 
 export function PoliticoPage() {
+  usePoliticosMode(true);
   const { id } = useParams();
+  const [person, setPerson] = useState<Politician | null | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadRoster()
+      .then((roster) => {
+        if (!cancelled) setPerson(id ? roster.byId.get(id) ?? null : null);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
   return (
-    <section className="page">
-      <h1>Perfil político</h1>
-      <p>Placeholder para `GET /politicos/:id`.</p>
-      <p className="muted">id: {id}</p>
+    <section className="politicos-page profile-page">
+      <Link className="profile-back" to="/politicos">
+        ← Políticos
+      </Link>
+      {error ? <p className="politicos-status">{error}</p> : null}
+      {person === undefined && !error ? <p className="politicos-status">Cargando…</p> : null}
+      {person === null ? <p className="politicos-status">Esa persona no está en la nómina del 5 de diciembre de 2026.</p> : null}
+      {person ? <Profile person={person} /> : null}
     </section>
+  );
+}
+
+function Profile({ person }: { person: Politician }) {
+  const [broken, setBroken] = useState(false);
+  const facts = [
+    person.nacimiento ? ['Nacimiento', formatDay(person.nacimiento)] : null,
+    person.sexo ? ['Sexo', person.sexo] : null,
+    person.distrito ? ['Distrito', person.distrito] : null,
+    person.circunscripcion ? ['Circunscripción', person.circunscripcion] : null,
+    person.region ? ['Región', person.region] : null,
+    person.periodo ? ['Período', person.periodo] : null,
+    person.comite ? ['Comité', person.comite] : null,
+    person.subrogante ? ['Situación', 'Subrogante'] : null,
+  ].filter((fact): fact is [string, string] => fact !== null);
+
+  return (
+    <article className="profile">
+      <div className="profile-photo" style={{ borderColor: person.color }}>
+        {person.foto && !broken ? (
+          <img src={person.foto} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+        ) : (
+          <span>{person.label.slice(0, 1)}</span>
+        )}
+      </div>
+      <div>
+        <p className="profile-kicker">{person.partyName}</p>
+        <h1>{person.nombre}</h1>
+        <p className="profile-role">{person.cargo}</p>
+        <p className="profile-party">
+          {person.partyLogo ? <img src={person.partyLogo} alt="" /> : null}
+          <span>{person.partyName}</span>
+        </p>
+        <p className="profile-bio">{person.blurb}</p>
+        {person.nota ? <p className="profile-note">{person.nota}</p> : null}
+        {facts.length > 0 ? (
+          <dl className="facts">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {person.ficha ? (
+          <p className="profile-link">
+            <a href={person.ficha} target="_blank" rel="noreferrer">
+              Ficha pública
+            </a>
+          </p>
+        ) : null}
+      </div>
+    </article>
   );
 }

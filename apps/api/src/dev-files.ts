@@ -6,28 +6,26 @@ import { DEV_TABLE_NAMES } from './dev-tables.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-/** Maps DB table names → seed JSON under data/processed (null = empty stub). */
-const FILE_BY_TABLE: Record<DevTableName, string | null> = {
-  kbs: 'kbs.json',
-  sources: 'sources.json',
-  source_chunks: null,
-  persons: 'persons.json',
-  parties: null,
-  organs: null,
-  terms: null,
-  relations: null,
-  claims: 'claims.json',
-  verdicts: 'verdicts.json',
-  sanity_counters: null,
+/** Maps DB table names → seed JSON files under data/processed (empty = no rows). */
+const FILES_BY_TABLE: Record<DevTableName, string[]> = {
+  kbs: ['kbs.json'],
+  sources: ['sources.json'],
+  source_chunks: [],
+  persons: ['persons.json', 'cl-persons.json'],
+  parties: ['cl-parties.json'],
+  organs: ['cl-organs.json'],
+  terms: ['cl-terms.json'],
+  relations: [],
+  claims: ['claims.json'],
+  verdicts: ['verdicts.json'],
+  sanity_counters: [],
 };
 
 function resolveProcessedDir(): string {
   return path.resolve(__dirname, '../../../data/processed');
 }
 
-async function readTableRows(name: DevTableName): Promise<Record<string, unknown>[]> {
-  const file = FILE_BY_TABLE[name];
-  if (!file) return [];
+async function readJsonRows(file: string): Promise<Record<string, unknown>[]> {
   const full = path.join(resolveProcessedDir(), file);
   try {
     const raw = await fs.readFile(full, 'utf8');
@@ -38,6 +36,15 @@ async function readTableRows(name: DevTableName): Promise<Record<string, unknown
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') return [];
     throw err;
   }
+}
+
+async function readTableRows(name: DevTableName): Promise<Record<string, unknown>[]> {
+  const files = FILES_BY_TABLE[name];
+  const rows: Record<string, unknown>[] = [];
+  for (const file of files) {
+    rows.push(...(await readJsonRows(file)));
+  }
+  return rows;
 }
 
 export async function listFileTableTotals(): Promise<Array<{ name: DevTableName; total: number }>> {

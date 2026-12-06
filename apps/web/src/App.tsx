@@ -1,13 +1,20 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ChatPage } from './pages/ChatPage';
 import { DemoPage } from './pages/DemoPage';
 import { DevPage } from './pages/DevPage';
 import { EncuestaPage } from './pages/EncuestaPage';
 import { LandingPage } from './pages/LandingPage';
+import { PartidoPage } from './pages/PartidoPage';
 import { PoliticoPage } from './pages/PoliticoPage';
+import { PoliticosPage } from './pages/PoliticosPage';
 import { RedesPage } from './pages/RedesPage';
 import { SanityCheckPage } from './pages/SanityCheckPage';
+
+function PoliticoRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/politicos/${id ?? ''}`} replace />;
+}
 
 export function App() {
   return (
@@ -16,7 +23,10 @@ export function App() {
         <Route index element={<LandingPage />} />
         <Route path="demo" element={<DemoPage />} />
         <Route path="dev" element={<DevPage />} />
-        <Route path="politico/:id" element={<PoliticoPage />} />
+        <Route path="partidos/:code" element={<PartidoPage />} />
+        <Route path="politicos" element={<PoliticosPage />} />
+        <Route path="politicos/:id" element={<PoliticoPage />} />
+        <Route path="politico/:id" element={<PoliticoRedirect />} />
         <Route path="chat" element={<ChatPage />} />
         <Route path="redes" element={<RedesPage />} />
         <Route path="encuesta" element={<EncuestaPage />} />

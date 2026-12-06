@@ -13,7 +13,7 @@ async function main(): Promise<void> {
 
   if (env.NODE_ENV !== 'test' && env.DATABASE_URL) {
     try {
-      console.log('Ensuring database migrations + seed (if empty)...');
+      console.log('Ensuring database migrations, seed (if empty), and Chile roster upsert...');
       await ensureMigratedAndSeeded(env.DATABASE_URL);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);

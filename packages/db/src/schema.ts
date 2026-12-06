@@ -56,6 +56,9 @@ export const parties = pgTable('parties', {
   id: text('id').primaryKey(),
   nombre: text('nombre').notNull(),
   abbreviation: text('abbreviation'),
+  logoUrl: text('logo_url'),
+  /** Percepción liberal → conservador. Null en Independiente. Ver `@veria/shared`. */
+  programEmphasis: text('program_emphasis'),
 });
 
 export const organs = pgTable('organs', {

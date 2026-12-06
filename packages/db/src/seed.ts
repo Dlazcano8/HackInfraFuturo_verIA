@@ -1,12 +1,12 @@
 import { sourceSchemas, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
-import { count, eq } from 'drizzle-orm';
+import { count, eq, sql } from 'drizzle-orm';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb } from './client.js';
 import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
-import { claims, kbs, persons, sources, verdicts } from './schema.js';
+import { claims, kbs, organs, parties, persons, sources, terms, verdicts } from './schema.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 loadDotenv({ path: path.resolve(__dirname, '../../../.env') });
@@ -65,6 +65,30 @@ type VerdictSeed = {
   rationale: string;
   evidence_source_ids?: string[];
   created_at?: string;
+};
+
+type PartySeed = {
+  id: string;
+  nombre: string;
+  abbreviation?: string | null;
+  logo_url?: string | null;
+  program_emphasis?: string | null;
+};
+
+type OrganSeed = {
+  id: string;
+  nombre: string;
+  kind?: string | null;
+};
+
+type TermSeed = {
+  id: string;
+  person_id: string;
+  organ_id?: string | null;
+  party_id?: string | null;
+  cargo: string;
+  start_date?: string | null;
+  end_date?: string | null;
 };
 
 async function readJson<T>(filePath: string): Promise<T> {
@@ -166,10 +190,119 @@ export async function seedIfEmpty(databaseUrl: string): Promise<{ seeded: boolea
   }
 }
 
+/** Idempotent load of data/processed/cl-*.json. Runs even when the demo seed was skipped. */
+export async function upsertChileRoster(databaseUrl: string): Promise<{ persons: number; terms: number }> {
+  const { db, sql: client } = createDb(databaseUrl);
+
+  try {
+    const processedDir = resolveProcessedDir();
+    const partyRows = await readJson<PartySeed[]>(path.join(processedDir, 'cl-parties.json'));
+    const organRows = await readJson<OrganSeed[]>(path.join(processedDir, 'cl-organs.json'));
+    const personRows = await readJson<PersonSeed[]>(path.join(processedDir, 'cl-persons.json'));
+    const termRows = await readJson<TermSeed[]>(path.join(processedDir, 'cl-terms.json'));
+
+    if (partyRows.length > 0) {
+      await db
+        .insert(parties)
+        .values(
+          partyRows.map((row) => ({
+            id: row.id,
+            nombre: row.nombre,
+            abbreviation: row.abbreviation ?? null,
+            logoUrl: row.logo_url ?? null,
+            programEmphasis: row.program_emphasis ?? null,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: parties.id,
+          set: {
+            nombre: sql`excluded.nombre`,
+            abbreviation: sql`excluded.abbreviation`,
+            logoUrl: sql`excluded.logo_url`,
+            programEmphasis: sql`excluded.program_emphasis`,
+          },
+        });
+    }
+
+    if (organRows.length > 0) {
+      await db
+        .insert(organs)
+        .values(
+          organRows.map((row) => ({
+            id: row.id,
+            nombre: row.nombre,
+            kind: row.kind ?? null,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: organs.id,
+          set: {
+            nombre: sql`excluded.nombre`,
+            kind: sql`excluded.kind`,
+          },
+        });
+    }
+
+    if (personRows.length > 0) {
+      await db
+        .insert(persons)
+        .values(
+          personRows.map((row) => ({
+            id: row.id,
+            nombre: row.nombre,
+            externalIds: row.external_ids ?? {},
+          })),
+        )
+        .onConflictDoUpdate({
+          target: persons.id,
+          set: {
+            nombre: sql`excluded.nombre`,
+            externalIds: sql`excluded.external_ids`,
+          },
+        });
+    }
+
+    if (termRows.length > 0) {
+      await db
+        .insert(terms)
+        .values(
+          termRows.map((row) => ({
+            id: row.id,
+            personId: row.person_id,
+            organId: row.organ_id ?? null,
+            partyId: row.party_id ?? null,
+            cargo: row.cargo,
+            startDate: row.start_date ?? null,
+            endDate: row.end_date ?? null,
+          })),
+        )
+        .onConflictDoUpdate({
+          target: terms.id,
+          set: {
+            personId: sql`excluded.person_id`,
+            organId: sql`excluded.organ_id`,
+            partyId: sql`excluded.party_id`,
+            cargo: sql`excluded.cargo`,
+            startDate: sql`excluded.start_date`,
+            endDate: sql`excluded.end_date`,
+          },
+        });
+    }
+
+    console.log(
+      `Upserted Chile roster: ${partyRows.length} parties, ${organRows.length} organs, ${personRows.length} persons, ${termRows.length} terms.`,
+    );
+    return { persons: personRows.length, terms: termRows.length };
+  } finally {
+    await client.end({ timeout: 5 });
+  }
+}
+
 export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void> {
   const { runMigrations } = await import('./migrate.js');
   await runMigrations(databaseUrl);
   await seedIfEmpty(databaseUrl);
+  await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
 }
 
@@ -207,6 +340,7 @@ async function main(): Promise<void> {
   }
 
   await seedIfEmpty(databaseUrl);
+  await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
 }
 

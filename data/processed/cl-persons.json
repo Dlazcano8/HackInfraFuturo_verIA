@@ -1,0 +1,4381 @@
+[
+  {
+    "id": "672c0819-ddcd-5c17-8947-3662f54eba7e",
+    "nombre": "Agustín Romero Leiva",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1165",
+      "sexo": "Masculino",
+      "nacimiento": "1975-01-03",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5250.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/agustin-romero-leiva",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0baf644f-0206-5724-82ae-0e739fcae6b0",
+    "nombre": "Alejandra Sepúlveda Orbenes",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "8",
+      "region": "O'Higgins",
+      "partido": "IND",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA4-6F29-E063-5968A8C00BC5/alejandra-sepulveda-orbenes-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alejandra-sepulveda-orbenes",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "00d31e99-dbe3-5f16-b09c-f881dfba3a2c",
+    "nombre": "Alejandra Valdebenito Torres",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1257",
+      "sexo": "Femenino",
+      "nacimiento": "1975-12-09",
+      "distrito": "27",
+      "region": "Aysén",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7189.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alejandra-valdebenito-torres",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8cf54ba7-d0c2-51a7-9b6c-ca2edd295177",
+    "nombre": "Alejandro Bernales Maldonado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1013",
+      "sexo": "Masculino",
+      "nacimiento": "1979-02-02",
+      "distrito": "26",
+      "region": "Los Lagos",
+      "partido": "PL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4552.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alejandro-bernales-maldonado",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ba1d2a90-8601-530f-b1ef-5d2676c51477",
+    "nombre": "Alejandro Gabriel Riquelme Ducci",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1245",
+      "sexo": "Masculino",
+      "nacimiento": "1974-01-19",
+      "distrito": "28",
+      "region": "Magallanes",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7187.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alejandro-riquelme-ducci",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7f0eb752-d27e-5b23-9c51-b99a8891e287",
+    "nombre": "Alejandro Kusanovic Glusevic",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "15",
+      "region": "Magallanes",
+      "partido": "IND",
+      "comite": "No disponible en fuentes oficiales",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9D-6F29-E063-5968A8C00BC5/alejandro-kusanovic-glusevic-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alejandro-kusanovic-glusevic",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "8d9c022b-f4f7-5a10-bf87-bc9bbe78f872",
+    "nombre": "Alex Manuel Nahuelquin Nahuelquin",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1230",
+      "sexo": "Masculino",
+      "nacimiento": "1976-08-12",
+      "distrito": "26",
+      "region": "Los Lagos",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7148.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alex-nahuelquin-nahuelquin",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0e3ec216-8c1b-53ba-8e96-b704d3200a63",
+    "nombre": "Alfonso De Urresti Longton",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "12",
+      "region": "Los Ríos",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DBA0-6F29-E063-5968A8C00BC5/alfonso-de-urresti-longton-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alfonso-de-urresti-longton",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "76f94ed7-3788-5ff2-8931-bd6d5d37bd52",
+    "nombre": "Ana María Gazmuri Vieira",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1128",
+      "sexo": "Femenino",
+      "nacimiento": "1966-01-22",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "PAH",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5211.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ana-maria-gazmuri-vieira",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "f7b10c19-a1e2-5cbc-b189-e23206d45a53",
+    "nombre": "Andrea Balladares Letelier",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "9",
+      "region": "Maule",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AB-0722-E063-5A68A8C08157/andrea-balladares-letelier-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/andrea-balladares-letelier",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "340c84cf-b784-5450-8f3e-8e3788b9a9f9",
+    "nombre": "Andrea Jacqueline Macías Palma",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1222",
+      "sexo": "Femenino",
+      "nacimiento": "1979-08-25",
+      "distrito": "27",
+      "region": "Aysén",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4818.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/andrea-macias-palma",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a77b1393-66e1-5381-9fd6-529f1cba1946",
+    "nombre": "Andrea Parra Sauterel",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1061",
+      "sexo": "Femenino",
+      "nacimiento": "1967-09-02",
+      "distrito": "22",
+      "region": "La Araucanía",
+      "partido": "PPD",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4547.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/andrea-parra-sauterel",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c9066f7e-b925-57cc-9f75-6a4a7c429240",
+    "nombre": "Andrés Celis Montt",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1021",
+      "sexo": "Masculino",
+      "nacimiento": "1975-04-08",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4546.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/andres-celis-montt",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "bf344071-7a0b-5def-8512-1dcb52f87017",
+    "nombre": "Andrés Longton Herrera",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "6",
+      "region": "Valparaíso",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B6-0722-E063-5A68A8C08157/andres-longton-herrera-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/andres-longton-herrera",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "0ac22e88-f9a8-57c7-b775-988ce06c3a81",
+    "nombre": "Arturo Squella Ovalle",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "6",
+      "region": "Valparaíso",
+      "partido": "PREP",
+      "comite": "Partido Republicano e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B9-0722-E063-5A68A8C08157/arturo-squella-ovalle-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/arturo-squella-ovalle",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "e8266ee3-e4b9-515d-91af-e003f9a72d2f",
+    "nombre": "Beatriz Sánchez Muñoz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "9",
+      "region": "Maule",
+      "partido": "FA",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B8-0722-E063-5A68A8C08157/beatriz-sanchez-munoz-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/beatriz-sanchez-munoz",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "b7caa8d7-edc4-548f-be6d-81f7c67aeb2b",
+    "nombre": "Benjamín Israel Lorca Inzunza",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1221",
+      "sexo": "Masculino",
+      "nacimiento": "1990-07-25",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7186.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/benjamin-lorca-inzunza",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8da9d818-16a3-59e8-af8f-86060cb9ee6f",
+    "nombre": "Benjamín Moreno Bascur",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1150",
+      "sexo": "Masculino",
+      "nacimiento": "1993-04-02",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5259.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/benjamin-moreno-bascur",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "79450552-47f3-50c1-bfeb-e7e6039432c5",
+    "nombre": "Bernardo Antonio Salinas Maya",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1250",
+      "sexo": "Masculino",
+      "nacimiento": "1964-11-20",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7124.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/bernardo-salinas-maya",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "14ab259e-783d-5019-acbd-5cc3a8e3ebcf",
+    "nombre": "Boris Barrera Moreno",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1012",
+      "sexo": "Masculino",
+      "nacimiento": "1970-05-03",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4560.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/boris-barrera-moreno",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "690d8ac1-943c-5e6d-b116-909725b295f6",
+    "nombre": "Camila Flores Oporto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "6",
+      "region": "Valparaíso",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B2-0722-E063-5A68A8C08157/camila-flores-oporto-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/camila-flores-oporto",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "f8c54b04-784a-55fb-a2c9-aabaee8c63fe",
+    "nombre": "Carlo Alejandro Antonio Arqueros Pizarro",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1187",
+      "sexo": "Masculino",
+      "nacimiento": "1972-11-14",
+      "distrito": "3",
+      "region": "Antofagasta",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7164.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlo-arqueros-pizarro",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a6c80503-c274-5198-a4d5-c02b20afa6ff",
+    "nombre": "Carlos Bianchi Chelech",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1110",
+      "sexo": "Masculino",
+      "nacimiento": "1960-11-04",
+      "distrito": "28",
+      "region": "Magallanes",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/1274.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-bianchi-chelech",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ea85ce16-545a-57fb-842e-7d94dd96624b",
+    "nombre": "Carlos César Luis Cuadrado Prats",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1205",
+      "sexo": "Masculino",
+      "nacimiento": "1965-01-24",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PPD",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7143.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-cuadrado-prats",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "2c9224c2-e568-5fa5-943a-8424ee127792",
+    "nombre": "Carlos Ignacio Kuschel Silva",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "13",
+      "region": "Los Lagos",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DA9A-6F29-E063-5968A8C00BC5/carlos-ignacio-kuschel-silva-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-ignacio-kuschel-silva",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "267878e5-bd42-59f2-8f54-193cd2721b1a",
+    "nombre": "Carlos José Carvajal Gallardo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1195",
+      "sexo": "Masculino",
+      "nacimiento": "1984-11-01",
+      "distrito": "2",
+      "region": "Tarapacá",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7162.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-carvajal-gallardo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ab0a8c86-2fae-506d-9f55-69c8ac405c0d",
+    "nombre": "Carlos Luis Chandía Alarcón",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1197",
+      "sexo": "Masculino",
+      "nacimiento": "1964-11-14",
+      "distrito": "19",
+      "region": "Ñuble",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7141.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-chandia-alarcon",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "4b04026e-d643-5fd8-b63a-90f6c21c7670",
+    "nombre": "Carlos Martín Arrau García-Huidobro",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "PREP",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/MARTIN-ARRAU.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carlos-martin-arrau-garcia-huidobro",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast",
+      "nota": "Asume esta cartera el 19 de mayo de 2026, en el cambio de gabinete que reemplazó a Mara Sedini y Trinidad Steinert. Antes fue ministro de Obras Públicas (11 mar–19 may 2026)."
+    }
+  },
+  {
+    "id": "18251f25-9b35-51c1-8b13-bfc306c44694",
+    "nombre": "Carolina Elsa Icela Cucumides Calderón",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1206",
+      "sexo": "Femenino",
+      "nacimiento": "1976-11-15",
+      "distrito": "16",
+      "region": "O'Higgins",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7152.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carolina-cucumides-calderon",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8fdb06e5-0017-5098-8f9a-0d85a6009246",
+    "nombre": "Carolina Tello Rojas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1177",
+      "sexo": "Femenino",
+      "nacimiento": "1985-10-01",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5206.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/carolina-tello-rojas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "bc414852-cfd1-5814-b088-c91edcb645d8",
+    "nombre": "Catalina Del Real Mihovilovic",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1025",
+      "sexo": "Femenino",
+      "nacimiento": "1968-11-07",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4561.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/catalina-del-real-mihovilovic",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9a780bb4-4b3a-5be8-a9ac-3c481a1f0c5f",
+    "nombre": "Chiara Barchiesi Chávez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1104",
+      "sexo": "Femenino",
+      "nacimiento": "1996-12-22",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5218.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/chiara-barchiesi-chavez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "32ec802b-b6ce-5b7f-bc57-83f0d72a8bc9",
+    "nombre": "Claudia Elena Reyes Larenas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1244",
+      "sexo": "Femenino",
+      "nacimiento": "1980-05-27",
+      "distrito": "26",
+      "region": "Los Lagos",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7150.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/claudia-reyes-larenas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "da46aee0-5fe5-5353-ad29-157f7641bfb6",
+    "nombre": "Claudia Pascual Grau",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "7",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA1-6F29-E063-5968A8C00BC5/claudia-pascual-grau-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/claudia-pascual-grau",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "5a0dd825-6a23-5df4-81ce-e82a0849f39a",
+    "nombre": "Claudia Patricia Mora Vega",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1227",
+      "sexo": "Femenino",
+      "nacimiento": "1981-02-19",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7134.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/claudia-mora-vega",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ef74f5db-663a-5b20-8543-c9b5a403d060",
+    "nombre": "Claudio Patricio Alvarado Andrade",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "UDI",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/CLAUDIO-ALVARADO.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/claudio-patricio-alvarado-andrade",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast",
+      "nota": "Biministro: Interior desde el 11 de marzo de 2026 y Secretaría General de Gobierno desde el 19 de mayo de 2026. Gonzalo Arenas es subsecretario y vocero, no ministro."
+    }
+  },
+  {
+    "id": "42ff7bf3-5630-5811-92a9-263c4c23b0f6",
+    "nombre": "Coca Ericka Ñanco Vásquez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1153",
+      "sexo": "Femenino",
+      "nacimiento": "1992-03-20",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5225.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/coca-ericka-nanco-vasquez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a0f4334a-c8d2-5dbe-b6a4-9a65f1a2f482",
+    "nombre": "Constanza Gabriela Schonhaut Soto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1252",
+      "sexo": "Femenino",
+      "nacimiento": "1989-01-31",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4710.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/constanza-schonhaut-soto",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8a9e6607-aad5-5d62-90c8-eb192984fb55",
+    "nombre": "Constanza Verónica Hube Portus",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1214",
+      "sexo": "Femenino",
+      "nacimiento": "1986-03-10",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4708.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/constanza-hube-portus",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ebf63184-da1b-5c36-a523-748ce1d96986",
+    "nombre": "Consuelo Veloso Ávila",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1180",
+      "sexo": "Femenino",
+      "nacimiento": "1994-02-11",
+      "distrito": "18",
+      "region": "Maule",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5268.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/consuelo-veloso-avila",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9865c629-2af2-5863-8cda-635ffaaf713b",
+    "nombre": "Cristian Alejandro Contreras Radovic",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1200",
+      "sexo": "Masculino",
+      "nacimiento": "1969-12-21",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7166.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-contreras-radovic",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8c708f8f-15c9-5e25-9586-0c3ab0570fb4",
+    "nombre": "Cristian Andrés Mella Andaur",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1224",
+      "sexo": "Masculino",
+      "nacimiento": "1988-04-23",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7127.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-mella-andaur",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ff99b959-4af0-5df1-8786-722b8574a8ba",
+    "nombre": "Cristian Andrés Neira Martínez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1232",
+      "sexo": "Masculino",
+      "nacimiento": "1982-05-03",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7178.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-neira-martinez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "e43cf2a3-148f-5d63-bfa7-1549145f04b7",
+    "nombre": "Cristian Enrique Menchaca Pinochet",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1225",
+      "sexo": "Masculino",
+      "nacimiento": "1963-03-13",
+      "distrito": "18",
+      "region": "Maule",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7136.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-menchaca-pinochet",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "883da66c-42ec-52e4-9f6c-f6e4409f9133",
+    "nombre": "Cristian Vial Maceratta",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "9",
+      "region": "Maule",
+      "partido": "IND",
+      "comite": "Partido Republicano e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13BC-0722-E063-5A68A8C08157/cristian-vial-maceratta-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-vial-maceratta",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "bf947cff-b213-54f9-a767-59fa09309d9d",
+    "nombre": "Cristián Araya Lerdo de Tejada",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1100",
+      "sexo": "Masculino",
+      "nacimiento": "1988-09-30",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5203.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-araya-lerdo-de-tejada",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "603eb249-7699-5e57-99f2-c4e5cd911ef8",
+    "nombre": "Cristián Tapia Ramos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1175",
+      "sexo": "Masculino",
+      "nacimiento": "1968-07-14",
+      "distrito": "4",
+      "region": "Atacama",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5194.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristian-tapia-ramos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "df1b43c3-f05d-5778-8446-6a50e20ba8cd",
+    "nombre": "Cristóbal Martínez Ramírez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1143",
+      "sexo": "Masculino",
+      "nacimiento": "1984-04-30",
+      "distrito": "19",
+      "region": "Ñuble",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5265.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristobal-martinez-ramirez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "2e6e0244-6ee9-596e-8bbf-e89122099faf",
+    "nombre": "Cristóbal Urruticoechea Ríos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1082",
+      "sexo": "Masculino",
+      "nacimiento": "1975-11-21",
+      "distrito": "21",
+      "region": "Biobío",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4549.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cristobal-urruticoechea-rios",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "4af0e5fb-3df3-53a0-9bda-c0331264d1c7",
+    "nombre": "César Ignacio Valenzuela Maass",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1260",
+      "sexo": "Masculino",
+      "nacimiento": "1989-01-05",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4695.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/cesar-valenzuela-maass",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ef9ef083-58fd-5a87-a22c-dd5e85b46f25",
+    "nombre": "Daniel Eduardo Bustos Leal",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1194",
+      "sexo": "Masculino",
+      "nacimiento": "1981-11-07",
+      "distrito": "18",
+      "region": "Maule",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7139.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-bustos-leal",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "151b1bdd-445d-517f-8d3f-a88f62538906",
+    "nombre": "Daniel Elías Valenzuela Salazar",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1261",
+      "sexo": "Masculino",
+      "nacimiento": "1980-03-16",
+      "distrito": "24",
+      "region": "Los Ríos",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7180.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-valenzuela-salazar",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "d62cdc4e-f053-5a45-a71f-c83272be9887",
+    "nombre": "Daniel Lilayu Vivanco",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1140",
+      "sexo": "Masculino",
+      "nacimiento": "1949-03-02",
+      "distrito": "25",
+      "region": "Los Lagos",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5216.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-lilayu-vivanco",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c7dfff3d-747b-5eb4-9a4c-d7b868f3e141",
+    "nombre": "Daniel Manouchehri Lobos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1142",
+      "sexo": "Masculino",
+      "nacimiento": "1984-05-25",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5201.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-manouchehri-lobos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "06086f4a-de46-546c-98d4-336601c935e9",
+    "nombre": "Daniel Núñez Arancibia",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "5",
+      "region": "Coquimbo",
+      "partido": "PC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9F-6F29-E063-5968A8C00BC5/daniel-nunez-arancibia-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-nunez-arancibia",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "cb1f7ac0-2da1-5715-93e7-5a214cfcd9f1",
+    "nombre": "Daniel Sebastián Mas Valdés",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/DANIEL-MAS.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniel-sebastian-mas-valdes",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast",
+      "nota": "Biministro de Economía y de Minería."
+    }
+  },
+  {
+    "id": "4f8beeca-57c9-5156-8859-2c1cbd9e0db2",
+    "nombre": "Daniela Serrano Salazar",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1173",
+      "sexo": "Femenino",
+      "nacimiento": "1996-07-18",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5209.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniela-serrano-salazar",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ab9272b0-72eb-5338-9768-6bb36b19d026",
+    "nombre": "Daniella Cicardini Milla",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "4",
+      "region": "Atacama",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B1-0722-E063-5A68A8C08157/daniella-cicardini-milla-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/daniella-cicardini-milla",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "47817bd5-6c9b-50db-b496-0436ec65d0b7",
+    "nombre": "Danisa Astudillo Peiretti",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "2",
+      "region": "Tarapacá",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AA-0722-E063-5A68A8C08157/danisa-astudillo-pieretti-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/danisa-astudillo-peiretti",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "1bd7bb2a-b701-522b-8b79-6439c9ce892f",
+    "nombre": "Diego Alfonso Vergara Rodríguez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1262",
+      "sexo": "Masculino",
+      "nacimiento": "1976-03-26",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7171.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/diego-vergara-rodriguez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "3456221e-2350-5f0f-b26f-a8b5f195dbbf",
+    "nombre": "Diego Ibáñez Cotroneo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "6",
+      "region": "Valparaíso",
+      "partido": "FA",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B3-0722-E063-5A68A8C08157/diego-ibanez-cotroneo-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/diego-ibanez-cotroneo",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "f67407ab-b77b-5937-a170-e9918b8c2380",
+    "nombre": "Diego Schalper Sepúlveda",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1075",
+      "sexo": "Masculino",
+      "nacimiento": "1985-03-14",
+      "distrito": "11",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4617.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/diego-schalper-sepulveda",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c1539860-c457-5163-99fa-0d51a5157f2f",
+    "nombre": "Eduardo Andrés Cretton Rebolledo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1202",
+      "sexo": "Masculino",
+      "nacimiento": "1995-11-23",
+      "distrito": "22",
+      "region": "La Araucanía",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4763.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/eduardo-cretton-rebolledo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "5c26d8ec-8602-5782-8676-0e62589f19d8",
+    "nombre": "Eduardo Durán Salinas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1028",
+      "sexo": "Masculino",
+      "nacimiento": "1972-01-01",
+      "distrito": "13",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4598.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/eduardo-duran-salinas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "5fc5c7d0-8bce-5138-ae32-7165ab82e681",
+    "nombre": "Eileen Patricia Urqueta Rojas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1255",
+      "sexo": "Femenino",
+      "nacimiento": "1980-01-24",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7137.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/eileen-urqueta-rojas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "447148f6-f586-51f2-9125-f3341a399397",
+    "nombre": "Emilia Nuyado Ancapichun",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1056",
+      "sexo": "Femenino",
+      "nacimiento": "1968-08-17",
+      "distrito": "25",
+      "region": "Los Lagos",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4553.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/emilia-nuyado-ancapichun",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "d15733b4-aeb8-59cb-a301-0c46d3e5586b",
+    "nombre": "Emilia Schneider Videla",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1171",
+      "sexo": "Femenino",
+      "nacimiento": "1996-10-23",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5266.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/emilia-schneider-videla",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "4dfeae70-caa9-5ed2-9221-4b021df1d153",
+    "nombre": "Enrique Alejandro Bassaletti Riess",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1190",
+      "sexo": "Masculino",
+      "nacimiento": "1968-01-19",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7169.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/enrique-bassaletti-riess",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a9d9d0f8-aff8-552c-a5ed-e29d681e54b6",
+    "nombre": "Enrique Lee Flores",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "1",
+      "region": "Arica y Parinacota",
+      "partido": "IND",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B5-0722-E063-5A68A8C08157/enrique-lee-flores-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/enrique-lee-flores",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "18681c84-72c3-56ac-a17b-0d619a45b3b1",
+    "nombre": "Enrique Van Rysselberghe Herrera",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "10",
+      "region": "Biobío",
+      "partido": "UDI",
+      "comite": "Partido Unión Demócrata Independiente",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA5-6F29-E063-5968A8C00BC5/enrique-van-rysselberghe-herrera-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/enrique-van-rysselberghe-herrera",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "a04d7410-7dff-59ad-80b1-6a506fdb833b",
+    "nombre": "Erich Christ Grohs Marín",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1212",
+      "sexo": "Masculino",
+      "nacimiento": "1980-08-11",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7140.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/erich-grohs-marin",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "6fb16381-7d94-5389-9ccc-689a7be83bf5",
+    "nombre": "Esteban Velásquez Núñez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "3",
+      "region": "Antofagasta",
+      "partido": "FRVS",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA6-6F29-E063-5968A8C00BC5/esteban-velasquez-nunez-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/esteban-velasquez-nunez",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "d9a4b6d4-067e-53bd-b80c-e48493f7e737",
+    "nombre": "Fabiola Campillai Rojas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "7",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC94-6F29-E063-5968A8C00BC5/fabiola-campillai-rojas-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fabiola-campillai-rojas",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "6e24c9db-5909-5c28-9f89-bde94e2db5cc",
+    "nombre": "Fabián Mauricio Ossandón Briceño",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1239",
+      "sexo": "Masculino",
+      "nacimiento": "1988-02-02",
+      "distrito": "3",
+      "region": "Antofagasta",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7163.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fabian-ossandon-briceno",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a6ba4944-8dd4-58d0-b9dc-bacc39ec3c57",
+    "nombre": "Felipe Camaño Cárdenas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1116",
+      "sexo": "Masculino",
+      "nacimiento": "1991-08-21",
+      "distrito": "19",
+      "region": "Ñuble",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5260.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/felipe-camano-cardenas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "e56a6e36-c316-5dbf-ade1-d121c8274d3f",
+    "nombre": "Felipe Ross Correa",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1248",
+      "sexo": "Masculino",
+      "nacimiento": "1986-09-18",
+      "distrito": "13",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7197.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/felipe-ross-correa",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c5eab725-f8fa-5dd1-b6db-369b79607245",
+    "nombre": "Fernando Barros Tocornal",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/FERNANDO-BARROS.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fernando-barros-tocornal",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "41ed6b0c-b1e8-54d4-bfd5-4ee9122073a9",
+    "nombre": "Fernando Jorge Zamorano Peralta",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1264",
+      "sexo": "Masculino",
+      "nacimiento": "1987-10-06",
+      "distrito": "15",
+      "region": "O'Higgins",
+      "partido": "PPD",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7151.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fernando-zamorano-peralta",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c87c647f-74d1-599d-9292-448620f7133e",
+    "nombre": "Fernando José Rabat Celis",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/FERNANDO-RABAT.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fernando-jose-rabat-celis",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "744aad46-dfb3-5847-b705-7944041f9d24",
+    "nombre": "Fernando Ugarte Tejeda",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1253",
+      "sexo": "Masculino",
+      "nacimiento": "1979-02-11",
+      "distrito": "15",
+      "region": "O'Higgins",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7173.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fernando-ugarte-tejeda",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "2b10fcae-419b-5ff9-9533-8865c5788c48",
+    "nombre": "Fidel Espinoza Sandoval",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "13",
+      "region": "Los Lagos",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC98-6F29-E063-5968A8C00BC5/fidel-espinoza-sandoval-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/fidel-espinoza-sandoval",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "5e484b83-65d9-534f-8c00-bbee687f6699",
+    "nombre": "Flor Rossany Contreras Vivallo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1201",
+      "sexo": "Femenino",
+      "nacimiento": "1970-05-30",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7183.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/flor-contreras-vivallo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "f4680f3e-e7d4-57d8-8ff2-139166afd6c6",
+    "nombre": "Flor Weisse Novoa",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1183",
+      "sexo": "Femenino",
+      "nacimiento": "1960-03-27",
+      "distrito": "21",
+      "region": "Biobío",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5244.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/flor-weisse-novoa",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "d8f13512-bd26-52b2-8b34-dc8249844f46",
+    "nombre": "Francesca Muñoz González",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1054",
+      "sexo": "Femenino",
+      "nacimiento": "1980-03-07",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "PCCH",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4600.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/francesca-munoz-gonzalez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "d37c497e-a786-5e6e-a04d-833961198308",
+    "nombre": "Francisca Ignacia Toledo Echegaray",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/FRANCISCA-TOLEDO.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/francisca-ignacia-toledo-echegaray",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "59c851e3-1bd2-5ae6-89f6-3c10bae1f17f",
+    "nombre": "Francisco Huenchumilla Jaramillo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "11",
+      "region": "La Araucanía",
+      "partido": "DC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC8C-6F29-E063-5968A8C00BC5/francisco-huenchumilla-jaramillo-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/francisco-huenchumilla-jaramillo",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "8d06f8a5-7cdc-5f2f-8c99-51ffad6d5f2a",
+    "nombre": "Francisco Javier Crisóstomo Llanos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1204",
+      "sexo": "Masculino",
+      "nacimiento": "1985-03-19",
+      "distrito": "19",
+      "region": "Ñuble",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7142.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/francisco-crisostomo-llanos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b3d42c5b-bafe-5773-8e01-2d52cf81d3d4",
+    "nombre": "Francisco Javier Orrego Gutiérrez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1237",
+      "sexo": "Masculino",
+      "nacimiento": "1986-10-06",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7131.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/francisco-orrego-gutierrez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "96d9c984-3a60-56e5-93ce-cb047ca5f6f8",
+    "nombre": "Francisco Leonel Riveros Cantuarias",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "nacimiento": "1980-07-17",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Gob2026/Funcionarios/Ministros/IMG_0092-removebg-preview.png",
+      "ficha_url": "https://fichapublica.cl/persona/francisco-leonel-riveros-cantuarias",
+      "fuente": "https://www.emol.com/noticias/Nacional/2026/08/14/1208531/gabinete-gobierno-kast-ministros-ministerios.html",
+      "fuente_gabinete": "https://fichapublica.cl/gabinete",
+      "nota": "Independiente. Abogado. Ministro del Deporte desde el 14 de agosto de 2026, en reemplazo de Natalia Duco."
+    }
+  },
+  {
+    "id": "dfe6c357-8225-5cd2-902b-609f3f965892",
+    "nombre": "Félix Elliot Bugueño Sotelo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1114",
+      "sexo": "Masculino",
+      "nacimiento": "1973-05-18",
+      "distrito": "16",
+      "region": "O'Higgins",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5254.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/felix-bugueno-sotelo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b068f42e-5d41-5540-ad2f-ade057bfd1f3",
+    "nombre": "Gael Yeomans Araya",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1087",
+      "sexo": "Femenino",
+      "nacimiento": "1988-12-04",
+      "distrito": "13",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4622.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gael-yeomans-araya",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "1045c107-8d26-5d37-9b98-9865e00489d3",
+    "nombre": "Gastón Saavedra Chandía",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "10",
+      "region": "Biobío",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA2-6F29-E063-5968A8C00BC5/gaston-saavedra-chandia-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gaston-saavedra-chandia",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "6bcc0a6e-816b-5b6d-b8ef-acc6d56fa531",
+    "nombre": "Germán Verdugo Soto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "915",
+      "sexo": "Masculino",
+      "nacimiento": "1948-10-05",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/3446.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/german-verdugo-soto",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7609982f-06e9-57fa-9d76-80117df5e889",
+    "nombre": "Gloria Naveillan Arriagada",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1152",
+      "sexo": "Femenino",
+      "nacimiento": "1960-11-03",
+      "distrito": "22",
+      "region": "La Araucanía",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5235.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gloria-naveillan-arriagada",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a7b5f096-a362-5c37-aef9-e48ab78c0c1b",
+    "nombre": "Gonzalo Winter Etcheberry",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1086",
+      "sexo": "Masculino",
+      "nacimiento": "1987-01-06",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4602.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gonzalo-winter-etcheberry",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "bd986397-909b-502f-8fa9-b9404956a611",
+    "nombre": "Guillermo Ramírez Diez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1065",
+      "sexo": "Masculino",
+      "nacimiento": "1979-04-16",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4570.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/guillermo-ramirez-diez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8a2d4f0b-eaed-5d34-9462-ebd44bfa95fc",
+    "nombre": "Guillermo Victoriano Valdés Carmona",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1258",
+      "sexo": "Masculino",
+      "nacimiento": "1972-11-08",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7135.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/guillermo-valdes-carmona",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0d6d9441-3ce4-57d4-b09b-b358ee5c300e",
+    "nombre": "Gustavo Adolfo Gatica Villarroel",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1210",
+      "sexo": "Masculino",
+      "nacimiento": "1997-11-28",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7165.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gustavo-gatica-villarroel",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "3c48da91-91e5-578b-8267-7bda2a0950a7",
+    "nombre": "Gustavo Sanhueza Dueñas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "16",
+      "region": "Ñuble",
+      "partido": "UDI",
+      "comite": "Partido Unión Demócrata Independiente",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA3-6F29-E063-5968A8C00BC5/gustavo-sanhueza-duenas-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/gustavo-sanhueza-duenas",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "1c137118-3c1c-53df-93d2-d0d66df74270",
+    "nombre": "Hans Alberto Marowski Cuevas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1223",
+      "sexo": "Masculino",
+      "nacimiento": "1981-07-11",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7132.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/hans-marowski-cuevas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "6883a3ff-ea99-5878-81f9-c66704f92e8d",
+    "nombre": "Hotuiti Teao Drago",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1176",
+      "sexo": "Masculino",
+      "nacimiento": "1977-08-01",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5220.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/hotuiti-teao-drago",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "6288c901-92ae-5667-9f08-e43f736df04a",
+    "nombre": "Héctor Alejandro Barría Angulo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1105",
+      "sexo": "Masculino",
+      "nacimiento": "1980-04-24",
+      "distrito": "25",
+      "region": "Los Lagos",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5215.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/hector-barria-angulo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "3843e265-aea3-52d8-ac3f-20de110352d3",
+    "nombre": "Héctor Ulloa Aguilera",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1178",
+      "sexo": "Masculino",
+      "nacimiento": "1969-08-06",
+      "distrito": "26",
+      "region": "Los Lagos",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5212.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/hector-ulloa-aguilera",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "261a303c-03a5-5eee-aac2-b29742f7fd37",
+    "nombre": "Ignacio Jaime Achurra Díaz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1186",
+      "sexo": "Masculino",
+      "nacimiento": "1979-10-17",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4723.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ignacio-achurra-diaz",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b20c58ae-023c-59ac-b874-e033047f866f",
+    "nombre": "Ignacio José Urcullú Clèment-Lund",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1254",
+      "sexo": "Masculino",
+      "nacimiento": "1976-03-07",
+      "distrito": "4",
+      "region": "Atacama",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7126.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ignacio-urcullu-clement-lund",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "535b5c8f-7a0a-5032-93a9-386db920f825",
+    "nombre": "Ignacio Urrutia Bonilla",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "9",
+      "region": "Maule",
+      "partido": "PREP",
+      "comite": "Partido Republicano e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13BB-0722-E063-5A68A8C08157/ignacio-urrutia-bonilla-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ignacio-urrutia-bonilla",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "bdb8ba7c-f40d-5369-9aa8-49521002f5ea",
+    "nombre": "Irací Luiza Hassler Jacob",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1213",
+      "sexo": "Femenino",
+      "nacimiento": "1990-11-06",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5123.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/iraci-hassler-jacob",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "3a76e2bf-2259-5e6a-9e5a-8b206b4c9833",
+    "nombre": "Irene Nathalie Castillo Rojas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1117",
+      "sexo": "Femenino",
+      "nacimiento": "1983-07-02",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5205.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/nathalie-castillo-rojas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "88e5afbc-3156-538b-ba82-f814bdb612a9",
+    "nombre": "Iván Flores García",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "12",
+      "region": "Los Ríos",
+      "partido": "DC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC99-6F29-E063-5968A8C00BC5/ivan-flores-garcia-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ivan-flores-garcia",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "6c1cf23e-b24d-51a5-9d12-eb88fb6521e7",
+    "nombre": "Iván Moreira Barros",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "13",
+      "region": "Los Lagos",
+      "partido": "UDI",
+      "comite": "Partido Unión Demócrata Independiente",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DBA2-6F29-E063-5968A8C00BC5/ivan-moreira-barros-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ivan-moreira-barros",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "b11a311e-22bd-5a91-8005-ac1d9f9e6ff6",
+    "nombre": "Jaime Alfonso Campos Quiroga",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/JAIME-CAMPOS.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jaime-alfonso-campos-quiroga",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "adb31068-2938-5dc7-8116-19f2b658bb61",
+    "nombre": "Jaime Andrés Bassa Mercado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1189",
+      "sexo": "Masculino",
+      "nacimiento": "1977-03-31",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4681.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jaime-bassa-mercado",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "84429415-f475-5ee6-8749-27ff5f2be81c",
+    "nombre": "Jaime Coloma Álamos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1199",
+      "sexo": "Masculino",
+      "nacimiento": "1991-04-15",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7170.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jaime-coloma-alamos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "4f3c9d3e-56da-5a4b-b5e1-70cf68216058",
+    "nombre": "Jaime Mulet Martínez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "872",
+      "sexo": "Masculino",
+      "nacimiento": "1963-08-03",
+      "distrito": "4",
+      "region": "Atacama",
+      "partido": "FRVS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/1782.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jaime-mulet-martinez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "fbc84a6a-e3f8-5dfd-b0bd-3e9a32b316b1",
+    "nombre": "Jaime Rafael Ricardo Araya Guerrero",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1099",
+      "sexo": "Masculino",
+      "nacimiento": "1976-02-04",
+      "distrito": "3",
+      "region": "Antofagasta",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5192.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jaime-araya-guerrero",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "08d3d3fb-85f3-5c2e-a038-a800ae9b8366",
+    "nombre": "Javier Antonio Muñoz Riquelme",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1229",
+      "sexo": "Masculino",
+      "nacimiento": "1967-11-21",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4886.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/javier-munoz-riquelme",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "d7eac1a5-7fc9-5f49-8b82-a417c06635e0",
+    "nombre": "Javier Ignacio Olivares Avendaño",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1235",
+      "sexo": "Masculino",
+      "nacimiento": "1983-10-11",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7129.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/javier-olivares-avendano",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ae9fc735-06cf-5c01-a424-e329cf790bda",
+    "nombre": "Javier Macaya Danús",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "8",
+      "region": "O'Higgins",
+      "partido": "UDI",
+      "comite": "Partido Unión Demócrata Independiente",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9E-6F29-E063-5968A8C00BC5/javier-macaya-danus-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/javier-macaya-danus",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "f89a338f-a62d-52ae-a2ea-bd5e39ed547a",
+    "nombre": "Javiera Morales Alvarado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1148",
+      "sexo": "Femenino",
+      "nacimiento": "1983-11-16",
+      "distrito": "28",
+      "region": "Magallanes",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5190.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/javiera-morales-alvarado",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ca2db4c7-791a-51c2-b84b-57c273391499",
+    "nombre": "Javiera Valentina Rodríguez Pascual",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1247",
+      "sexo": "Femenino",
+      "nacimiento": "1995-06-27",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7147.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/javiera-rodriguez-pascual",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "f7f0c8ad-b783-5b91-8ef2-900a019c2b2d",
+    "nombre": "Joanna Pérez Olea",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1062",
+      "sexo": "Femenino",
+      "nacimiento": "1976-04-01",
+      "distrito": "21",
+      "region": "Biobío",
+      "partido": "DEM",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4565.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/joanna-perez-olea",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "e49b56f0-2244-50cb-9a32-0b1b0410bbda",
+    "nombre": "Jorge Alessandri Vergara",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1009",
+      "sexo": "Masculino",
+      "nacimiento": "1979-06-08",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4604.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jorge-alessandri-vergara",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "2b705ff7-24df-5553-8928-aebe4150d05c",
+    "nombre": "Jorge Brito Hasbún",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1015",
+      "sexo": "Masculino",
+      "nacimiento": "1990-01-12",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4572.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jorge-brito-hasbun",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "60855d93-7752-54cf-b60f-3b537663fede",
+    "nombre": "Jorge Elías Gregorio Díaz Ibarra",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1208",
+      "sexo": "Masculino",
+      "nacimiento": "1982-09-29",
+      "distrito": "1",
+      "region": "Arica y Parinacota",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4805.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jorge-diaz-ibarra",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8e143619-e05e-5a22-a246-cdcfb2a1357e",
+    "nombre": "Jorge Guzmán Zepeda",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1132",
+      "sexo": "Masculino",
+      "nacimiento": "1985-06-11",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "EVOP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5255.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jorge-guzman-zepeda",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "74c16e5d-07e4-5358-9a99-6aeb72e6cca2",
+    "nombre": "Jorge Quiroz Castro",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/JORGE-QUIROZ.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jorge-quiroz-castro",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "2cc0d3a5-5aa2-536f-8665-283416c2977a",
+    "nombre": "José Antonio Kast Adriasola",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1218",
+      "sexo": "Masculino",
+      "nacimiento": "1993-04-21",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7133.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-antonio-kast-adriasola",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "960779a1-13da-599f-9f88-c46bdfb5dce1",
+    "nombre": "José Antonio Kast Rist",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "presidente",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "PREP",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/Presidente-Jos%C3%A9-Antonio-Kast.png",
+      "ficha_url": "https://www.gob.cl/instituciones/presidencia/",
+      "fuente": "https://es.wikipedia.org/wiki/Gobierno_de_Jos%C3%A9_Antonio_Kast",
+      "nota": "Presidente de la República desde el 11 de marzo de 2026. El mandato constitucional corre hasta el 11 de marzo de 2030."
+    }
+  },
+  {
+    "id": "fb3e946b-c890-56c9-8472-74dd8764214f",
+    "nombre": "José Antonio Rivas Villalobos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1246",
+      "sexo": "Masculino",
+      "nacimiento": "1961-03-07",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4939.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-antonio-rivas-villalobos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "92815eed-c1c2-5cbe-93d7-350a85f99018",
+    "nombre": "José Carlos Meza Pereira",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1146",
+      "sexo": "Masculino",
+      "nacimiento": "1989-03-07",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5272.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-carlos-meza-pereira",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "dac4876e-1d78-5cb9-8c76-4e158ef2f360",
+    "nombre": "José Francisco Juan Diego Montalva Feuerhake",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1226",
+      "sexo": "Masculino",
+      "nacimiento": "1985-05-28",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7176.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-montalva-feuerhake",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9110ede8-036e-5412-8a06-d4a7aa668413",
+    "nombre": "José Francisco Pérez Mackenna",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/PEREZ-MACKENNA.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-francisco-perez-mackenna",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "4e03275a-5029-5ffc-bd04-d66b114a72f0",
+    "nombre": "José Gilberto García Ruminot",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "RN",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/GARCIA-RUMINOT.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/jose-gilberto-garcia-ruminot",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "050387fd-6092-5b31-9f8a-9d08b07a31bd",
+    "nombre": "Juan Carlos Beltrán Silva",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1108",
+      "sexo": "Masculino",
+      "nacimiento": "1962-12-19",
+      "distrito": "22",
+      "region": "La Araucanía",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5237.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-carlos-beltran-silva",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "5d205ed1-6ff0-5119-8dbf-2082a1d935b7",
+    "nombre": "Juan Francisco Undurraga Gazitúa",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "EVOP",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/FRANCISCO-UNDURRAGA.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-francisco-undurraga-gazitua",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "9b2fbca9-b408-55d9-a71a-e47f9cad9064",
+    "nombre": "Juan Irarrázaval Rossel",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1133",
+      "sexo": "Masculino",
+      "nacimiento": "1983-06-23",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5227.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-irarrazaval-rossel",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "39aed2d5-2d7a-594c-aad0-118af6b4b13a",
+    "nombre": "Juan Luis Castro González",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "8",
+      "region": "O'Higgins",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC95-6F29-E063-5968A8C00BC5/juan-luis-castro-gonzalez-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-luis-castro-gonzalez",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "23777bac-6af0-596b-98fb-de56630a30b6",
+    "nombre": "Juan Marcelo Valenzuela Henríquez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1259",
+      "sexo": "Masculino",
+      "nacimiento": "1986-05-19",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7196.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-marcelo-valenzuela-henriquez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "51bd32f2-f873-5c87-a54f-39cd5d3d6f92",
+    "nombre": "Juan Santana Castillo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1073",
+      "sexo": "Masculino",
+      "nacimiento": "1989-09-20",
+      "distrito": "4",
+      "region": "Atacama",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4624.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/juan-santana-castillo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9eb75b58-0461-50cc-a71e-bceda0db8127",
+    "nombre": "Judith Marín Morales",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/JUDITH-MARIN.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/judith-marin-morales",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "908b0667-cb70-5176-89e6-6925944c9f3b",
+    "nombre": "Karim Bianchi Retamales",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "15",
+      "region": "Magallanes",
+      "partido": "IND",
+      "comite": "Independiente I",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC93-6F29-E063-5968A8C00BC5/karim-bianchi-retamales-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/karim-bianchi-retamales",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "c8ba6a65-a554-57ed-aee0-30afa564e0d5",
+    "nombre": "Karol Cariola Oliva",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "6",
+      "region": "Valparaíso",
+      "partido": "PC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AE-0722-E063-5A68A8C08157/karol-cariola-oliva-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/karol-cariola-oliva",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "24e13c7f-f868-5602-a58c-4d8b84278728",
+    "nombre": "Leandro Jorge Kunstmann Collado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1220",
+      "sexo": "Masculino",
+      "nacimiento": "1987-06-15",
+      "distrito": "24",
+      "region": "Los Ríos",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7144.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/leandro-kunstmann-collado",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "1bd8e4f0-8be4-5466-80dd-75a6034e3460",
+    "nombre": "Lilian Alejandra Betancurt Delgado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1192",
+      "sexo": "Femenino",
+      "nacimiento": "1990-02-03",
+      "distrito": "21",
+      "region": "Biobío",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7174.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/lilian-betancurt-delgado",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "e2d5209f-5415-5141-ad22-47938dfa9c5d",
+    "nombre": "Lorena Fries Monleón",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1127",
+      "sexo": "Femenino",
+      "nacimiento": "1960-04-01",
+      "distrito": "10",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5264.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/lorena-fries-monleon",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "abcd967f-1271-539a-8236-ba54364eb481",
+    "nombre": "Lorena Pizarro Sierra",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1159",
+      "sexo": "Femenino",
+      "nacimiento": "1966-02-14",
+      "distrito": "13",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5221.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/lorena-pizarro-sierra",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "277825da-e1b0-5b23-869e-eca5125c2149",
+    "nombre": "Loreto Carvajal Ambiado",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "16",
+      "region": "Ñuble",
+      "partido": "PPD",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC90-6F29-E063-5968A8C00BC5/loreto-carvajal-ambiado-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/loreto-carvajal-ambiado",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "2c146282-2bbf-5ed0-a53d-2b25679d803f",
+    "nombre": "Louis de Grange Concha",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/LOUIS-DE-GRANGE.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/louis-de-grange-concha",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast",
+      "nota": "Biministro: Transportes desde el 11 de marzo de 2026 y Obras Públicas desde el 19 de mayo de 2026."
+    }
+  },
+  {
+    "id": "95d8b995-10e7-5d73-9dab-0b1583a600d7",
+    "nombre": "Luciano Cruz-Coke Carvallo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "7",
+      "region": "Metropolitana",
+      "partido": "EVOP",
+      "comite": "Partido Evópoli e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC96-6F29-E063-5968A8C00BC5/luciano-cruz-coke-carvallo-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/luciano-cruz-coke-carvallo",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "7bdb4110-e25c-512f-b69c-f5717cea2b4a",
+    "nombre": "Luis Alberto Cuello Peña y Lillo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1122",
+      "sexo": "Masculino",
+      "nacimiento": "1977-01-24",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5230.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/luis-alberto-cuello-pena-y-lillo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ebd2ffc0-f163-5cf5-87cf-2e49b89d5d9b",
+    "nombre": "Luis Malla Valenzuela",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1141",
+      "sexo": "Masculino",
+      "nacimiento": "1992-05-16",
+      "distrito": "1",
+      "region": "Arica y Parinacota",
+      "partido": "PL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5185.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/luis-malla-valenzuela",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7bf450ea-6e5d-5c48-bf64-74a676be1add",
+    "nombre": "Luis Pardo Sáinz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1060",
+      "sexo": "Masculino",
+      "nacimiento": "1960-12-13",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4625.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/luis-pardo-sainz",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "86b5dc7d-5244-5b79-a2e3-d0d72cd3374e",
+    "nombre": "Luis Sánchez Ossa",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1170",
+      "sexo": "Masculino",
+      "nacimiento": "1988-10-04",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5228.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/luis-sanchez-ossa",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "13285937-79f4-5785-a9dd-8597286b13c4",
+    "nombre": "Macarena Eugenia Santelices Cañas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1251",
+      "sexo": "Femenino",
+      "nacimiento": "1978-08-15",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7194.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/macarena-santelices-canas",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ce0db5c0-892d-5b85-bdb3-26a2685ec22a",
+    "nombre": "Manuel José Ossandón Irarrázabal",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "7",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DBA4-6F29-E063-5968A8C00BC5/manuel-jose-ossandon-irarrazabal-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/manuel-jose-ossandon-irarrazabal",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "3bef1704-da78-5750-8685-d638d9d5f8d3",
+    "nombre": "Marcela Hernando Pérez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "986",
+      "sexo": "Femenino",
+      "nacimiento": "1960-02-12",
+      "distrito": "3",
+      "region": "Antofagasta",
+      "partido": "PR",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4534.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marcela-hernando-perez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "fb318cfe-a458-59e1-865e-688e9736488b",
+    "nombre": "Marco Antonio Sulantay Olivares",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1174",
+      "sexo": "Masculino",
+      "nacimiento": "1973-03-31",
+      "distrito": "5",
+      "region": "Coquimbo",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5198.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marco-antonio-sulantay-olivares",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a671dd88-c658-50c7-b1c7-7a8d0b7d7515",
+    "nombre": "Marcos Ilabaca Cerda",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1038",
+      "sexo": "Masculino",
+      "nacimiento": "1970-10-05",
+      "distrito": "24",
+      "region": "Los Ríos",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4609.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marcos-ilabaca-cerda",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "05026015-9eee-54e9-96cc-4093e285afd0",
+    "nombre": "Marcos Patricio Barraza Gómez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1188",
+      "sexo": "Masculino",
+      "nacimiento": "1973-03-25",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4718.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marcos-barraza-gomez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8d92c7b0-b10a-5dae-b3f8-319cb142719b",
+    "nombre": "Mario Antonio Olavarría Rodríguez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1234",
+      "sexo": "Masculino",
+      "nacimiento": "1963-02-09",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7167.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/mario-olavarria-rodriguez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9c0bb521-513f-5c9a-8c8d-e3b291c60d16",
+    "nombre": "Marisela Santibáñez Novoa",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1074",
+      "sexo": "Femenino",
+      "nacimiento": "1975-04-24",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4578.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marisela-santibanez-novoa",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "fcbf2070-e1d6-59d9-b5fa-905563dbd434",
+    "nombre": "Marlene Pérez Cartes",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1157",
+      "sexo": "Femenino",
+      "nacimiento": "1973-05-10",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5256.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/marlene-perez-cartes",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "6dba4406-40e6-57ba-aad3-dffe162ac479",
+    "nombre": "María Catalina Parot Donoso",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "EVOP",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/CATALINA-PAROT.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/maria-catalina-parot-donoso",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "ddedabd4-30db-58d1-a1c7-07b626721077",
+    "nombre": "María Francisca Bello Campos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1107",
+      "sexo": "Femenino",
+      "nacimiento": "1987-09-17",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5219.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/maria-francisca-bello-campos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0e04a404-bf31-5a98-86e5-e05d500b2467",
+    "nombre": "María Jesús Wulf Le May",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "PREP",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/MARIA-JESUS-WULF.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/maria-jesus-wulf-le-may",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "12b68e3c-3cb2-5acc-8c38-da5372855bc8",
+    "nombre": "María José Gatica Bertin",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "12",
+      "region": "Los Ríos",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9B-6F29-E063-5968A8C00BC5/maria-jose-gatica-bertin-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/maria-jose-gatica-bertin",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "4ab47cbf-1a8e-53cc-8299-fa9549d38cad",
+    "nombre": "María Paz Arzola González",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/MARIA-PAZ-ARZOLA.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/maria-paz-arzola-gonzalez",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "03fd2540-d482-50dc-b1b8-091f469cfc63",
+    "nombre": "Matías José Fernández Hartwig",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1209",
+      "sexo": "Masculino",
+      "nacimiento": "1987-02-16",
+      "distrito": "24",
+      "region": "Los Ríos",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7181.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/matias-fernandez-hartwig",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "ebfd3cbf-e38f-5934-b850-a7d03b67ccd1",
+    "nombre": "Matías Walker Prieto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "5",
+      "region": "Coquimbo",
+      "partido": "DEM",
+      "comite": "Partido Evópoli e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA7-6F29-E063-5968A8C00BC5/matias-walker-prieto-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/matias-walker-prieto",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato electo como Partido Demócrata Cristiano; militancia vigente: Partido Demócratas Chile."
+    }
+  },
+  {
+    "id": "ed49ab3c-0538-5696-a727-f2f03add3bbf",
+    "nombre": "Mauro González Villarroel",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1131",
+      "sexo": "Masculino",
+      "nacimiento": "1985-05-25",
+      "distrito": "26",
+      "region": "Los Lagos",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5214.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/mauro-gonzalez-villarroel",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "aaacf55c-aced-524d-ab68-52dcd1d41f09",
+    "nombre": "May Paulina Chomali Garib",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/MAY-CHOMALI.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/may-paulina-chomali-garib",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "ef12d83c-8e94-5032-9713-ee8384257ea4",
+    "nombre": "Miguel Ángel Becker Alvear",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "11",
+      "region": "La Araucanía",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AC-0722-E063-5A68A8C08157/miguel-angel-becker-alvear-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/miguel-angel-becker-alvear",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "29ef413c-5f3a-59b7-bd23-f1f8457376a1",
+    "nombre": "Miguel Ángel Calisto Águila",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "14",
+      "region": "Aysén",
+      "partido": "IND",
+      "comite": "Partido Evópoli e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AD-0722-E063-5A68A8C08157/miguel-angel-calisto-aguila-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/miguel-angel-calisto-aguila",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "c1f694fc-a15c-5f6a-81a6-4378a5613c71",
+    "nombre": "Natalia Andrea Aguilar Bravo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "nacimiento": "1991-01-12",
+      "partido": "IND",
+      "subrogante": "true",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Nuevo-Sistema-de-Tierras/subsecretaria-vivienda-urbanismo.jpg",
+      "ficha_url": "https://www.emol.com/noticias/Nacional/2026/12/05/1219196/natalia-aguilar-ministra-subrogante-minvu.html",
+      "fuente": "https://efe.com/mundo/2026-12-05/kast-chile-ministerio-de-vivienda/",
+      "nota": "Subrogante desde el 5 de diciembre de 2026, tras la remoción de Iván Poduje. Emol: ingeniera civil; fue militante UDI y llegó al Minvu como independiente."
+    }
+  },
+  {
+    "id": "0958fff3-c128-53ad-b8ae-34af9b56150b",
+    "nombre": "Natalia Angelica Romero Talguia",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1166",
+      "sexo": "Femenino",
+      "nacimiento": "1985-06-29",
+      "distrito": "15",
+      "region": "O'Higgins",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5241.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/natalia-romero-talguia",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b76c193f-24c0-50cf-8171-19e195e5e9ba",
+    "nombre": "Nelson Venegas Salazar",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1181",
+      "sexo": "Masculino",
+      "nacimiento": "1974-04-27",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5217.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/nelson-venegas-salazar",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "5fdf1bff-b58a-5ded-83da-9d8bbc59f8bf",
+    "nombre": "Omar Rashid Sabat Guzmán",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1249",
+      "sexo": "Masculino",
+      "nacimiento": "1976-07-12",
+      "distrito": "24",
+      "region": "Los Ríos",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7179.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/omar-sabat-guzman",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "be621928-9c84-558c-a500-d1bd92057141",
+    "nombre": "Pamela Jiles Moreno",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1039",
+      "sexo": "Femenino",
+      "nacimiento": "1960-11-30",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4628.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/pamela-jiles-moreno",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "45eccf23-3747-59b9-9285-399d8a1c84cb",
+    "nombre": "Patricio Alfonso Pinilla Valencia",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1241",
+      "sexo": "Masculino",
+      "nacimiento": "1969-03-03",
+      "distrito": "21",
+      "region": "Biobío",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7175.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/patricio-pinilla-valencia",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "e19f7c02-31bf-5a37-9dc6-51b9c9f11bdd",
+    "nombre": "Patricio Antonio Briones Moller",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1193",
+      "sexo": "Masculino",
+      "nacimiento": "1972-03-10",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7191.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/patricio-briones-moller",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "de5c6f41-2a0c-5bcf-80d8-da0f3adc8d5c",
+    "nombre": "Paula Andrea Olmos Contreras",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1236",
+      "sexo": "Femenino",
+      "nacimiento": "1982-11-06",
+      "distrito": "4",
+      "region": "Atacama",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7130.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/paula-olmos-contreras",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "f189bd71-1da8-52ae-8c6b-d83c3659a0d0",
+    "nombre": "Paulina Andrea Muñoz Minte",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1228",
+      "sexo": "Femenino",
+      "nacimiento": "1984-02-28",
+      "distrito": "25",
+      "region": "Los Lagos",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7146.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/paulina-munoz-minte",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "cc5583d1-c6f6-5406-bdf4-142f245e460a",
+    "nombre": "Paulina Núñez Urrutia",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "3",
+      "region": "Antofagasta",
+      "partido": "RN",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DCA0-6F29-E063-5968A8C00BC5/paulina-nunez-urrutia-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/paulina-nunez-urrutia",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "b3776a52-e8f2-56ac-9d7d-0ecaf7113504",
+    "nombre": "Paulina Vodanovic Rojas",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "9",
+      "region": "Maule",
+      "partido": "PS",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC24-6F29-E063-5968A8C00BC5/paulina-vodanovic-rojas-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/paulina-vodanovic-rojas",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "0f5fbae5-2f17-5e88-9233-f9ed5fec0643",
+    "nombre": "Paz Charpentier Rajcevich",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1198",
+      "sexo": "Femenino",
+      "nacimiento": "1989-05-02",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7190.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/paz-charpentier-rajcevich",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "653f763e-9828-5f4c-b749-f59a192bc4d3",
+    "nombre": "Pedro Araya Guerrero",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "3",
+      "region": "Antofagasta",
+      "partido": "PPD",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DBD0-6F29-E063-5968A8C00BC5/pedro-araya-guerrero-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/pedro-araya-guerrero",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato electo como Independiente; militancia vigente: Partido Por la Democracia."
+    }
+  },
+  {
+    "id": "3fe33a69-132d-569d-8306-fb68a6d907c4",
+    "nombre": "Pier Giuseppe Karlezi Hazleby",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1217",
+      "sexo": "Masculino",
+      "nacimiento": "1977-02-20",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7168.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/pier-karlezi-hazleby",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7ac9bca1-e38b-5a50-9e3d-59eac4414e8a",
+    "nombre": "Priscilla Elena Castillo Gerli",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1196",
+      "sexo": "Femenino",
+      "nacimiento": "1970-10-22",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7159.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/priscilla-castillo-gerli",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "5dde9484-0f7e-55aa-a952-c53733942141",
+    "nombre": "Raúl Leiva Carvajal",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1044",
+      "sexo": "Masculino",
+      "nacimiento": "1974-03-24",
+      "distrito": "14",
+      "region": "Metropolitana",
+      "partido": "PS",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4585.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/raul-leiva-carvajal",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0aedfbf1-90cd-5721-b987-0902f98bcb00",
+    "nombre": "Raúl Soto Mardones",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1077",
+      "sexo": "Masculino",
+      "nacimiento": "1987-11-20",
+      "distrito": "15",
+      "region": "O'Higgins",
+      "partido": "PPD",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4629.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/raul-soto-mardones",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8f3f57eb-4cb8-5d91-a352-d61195225069",
+    "nombre": "Renzo Trisotti Martínez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "2",
+      "region": "Tarapacá",
+      "partido": "PREP",
+      "comite": "Partido Republicano e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13BA-0722-E063-5A68A8C08157/renzo-trisotti-martinez-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/renzo-trisotti-martinez",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "83766033-cec9-5937-9fb4-fc31ea1c9036",
+    "nombre": "René Alinco Bustos",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "803",
+      "sexo": "Masculino",
+      "nacimiento": "1958-06-02",
+      "distrito": "27",
+      "region": "Aysén",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/135.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/rene-alinco-bustos",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "df75665c-3be8-5a62-aee0-8afe4b9aa14b",
+    "nombre": "René Manuel García García",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "843",
+      "sexo": "Masculino",
+      "nacimiento": "1950-05-24",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/1470.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/rene-manuel-garcia-garcia",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "4fc93042-551a-58b9-9647-0cb136f2bb26",
+    "nombre": "Ricardo Andrés Neumann Bertín",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1233",
+      "sexo": "Masculino",
+      "nacimiento": "1987-12-13",
+      "distrito": "16",
+      "region": "O'Higgins",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4731.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ricardo-neumann-bertin",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "a21be24a-de9e-50b2-b338-ba14453bba40",
+    "nombre": "Ricardo Celis Araya",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "11",
+      "region": "La Araucanía",
+      "partido": "PPD",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B0-0722-E063-5A68A8C08157/ricardo-celis-araya-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ricardo-celis-araya",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "ce6fc534-2d0e-5dd5-a000-fd633cd2a1ce",
+    "nombre": "Roberto Arroyo Muñoz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1102",
+      "sexo": "Masculino",
+      "nacimiento": "1963-11-29",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5252.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/roberto-arroyo-munoz",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7afcefdb-11f8-56b5-ab06-b8c1aa63d1cc",
+    "nombre": "Roberto Celedón Fernández",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1184",
+      "sexo": "Masculino",
+      "nacimiento": "1947-01-31",
+      "distrito": "17",
+      "region": "Maule",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4740.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/roberto-celedon-fernandez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8be9e0b8-7209-5e8f-b33f-d844c9006d2b",
+    "nombre": "Rodolfo Carter Fernández",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "11",
+      "region": "La Araucanía",
+      "partido": "IND",
+      "comite": "Partido Republicano e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13AF-0722-E063-5A68A8C08157/rodolfo-carter-fernandez-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/rodolfo-carter-fernandez",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "1f8ed3ae-3fd6-5dff-9b88-e69fcb3bc996",
+    "nombre": "Rodrigo Alberto Ramírez Parra",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1242",
+      "sexo": "Masculino",
+      "nacimiento": "1969-09-02",
+      "distrito": "18",
+      "region": "Maule",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7138.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/rodrigo-ramirez-parra",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "97ad07f8-0f75-5311-90d7-4e5a0aa4d8c5",
+    "nombre": "Rojo Edwards",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "7",
+      "region": "Metropolitana",
+      "partido": "IND",
+      "comite": "Partido Renovación Nacional e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC97-6F29-E063-5968A8C00BC5/rojo-edwards-silva-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/rojo-edwards",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "0419b65e-d072-52cd-b544-d51c9a9aed48",
+    "nombre": "Sara Concha Smith",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1119",
+      "sexo": "Femenino",
+      "nacimiento": "1995-09-09",
+      "distrito": "19",
+      "region": "Ñuble",
+      "partido": "PCCH",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5258.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sara-concha-smith",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "9e4c7719-51fe-50be-ab43-21aa45b9c0b5",
+    "nombre": "Sebastián Cristoffanini Jaraquemada",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1203",
+      "sexo": "Masculino",
+      "nacimiento": "1985-04-26",
+      "distrito": "16",
+      "region": "O'Higgins",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7156.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sebastian-cristoffanini-jaraquemada",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8b4ee56e-e6b8-56d5-bf84-d64897ddf313",
+    "nombre": "Sebastián Keitel Bianchi",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "10",
+      "region": "Biobío",
+      "partido": "EVOP",
+      "comite": "Partido Evópoli e Independientes",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9C-6F29-E063-5968A8C00BC5/sebastian-keitel-bianchi-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sebastian-keitel-bianchi",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato electo como Independiente; militancia vigente: Evolución Política."
+    }
+  },
+  {
+    "id": "6199ccc8-b5ff-5265-b692-7f8a6c3de4ca",
+    "nombre": "Sebastián Nicolás Zamora Soto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1263",
+      "sexo": "Masculino",
+      "nacimiento": "1997-12-10",
+      "distrito": "7",
+      "region": "Valparaíso",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7193.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sebastian-zamora-soto",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b15823e6-8fd0-53b5-8c01-b37df0828941",
+    "nombre": "Sebastián Videla Castillo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1182",
+      "sexo": "Masculino",
+      "nacimiento": "1986-04-29",
+      "distrito": "3",
+      "region": "Antofagasta",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5191.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sebastian-videla-castillo",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b23530b3-54c6-5f53-b148-1705cfc70feb",
+    "nombre": "Sergio Bobadilla Muñoz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "815",
+      "sexo": "Masculino",
+      "nacimiento": "1958-03-25",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "UDI",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/2861.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sergio-bobadilla-munoz",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "6f11ef01-9656-51e7-ae3b-de699dbdb9d8",
+    "nombre": "Sergio Gahona Salazar",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "5",
+      "region": "Coquimbo",
+      "partido": "UDI",
+      "comite": "Partido Unión Demócrata Independiente",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC9A-6F29-E063-5968A8C00BC5/sergio-gahona-salazar-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sergio-gahona-salazar",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores"
+    }
+  },
+  {
+    "id": "794d465d-1b6f-5200-b9c9-bc45514e1f48",
+    "nombre": "Sofía Alejandra González Cortés",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1211",
+      "sexo": "Femenino",
+      "nacimiento": "1987-09-29",
+      "distrito": "6",
+      "region": "Valparaíso",
+      "partido": "PC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7125.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/sofia-gonzalez-cortes",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "3442ea4c-2b66-5f11-b279-a574685f4fc2",
+    "nombre": "Stephan Schubert Rubio",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1172",
+      "sexo": "Masculino",
+      "nacimiento": "1977-12-19",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/5229.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/stephan-schubert-rubio",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7b84037e-f78c-5fd8-a67e-3e5885ef7942",
+    "nombre": "Stephanie Jéldrez Ortiz",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1216",
+      "sexo": "Femenino",
+      "nacimiento": "1984-11-12",
+      "distrito": "1",
+      "region": "Arica y Parinacota",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7128.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/stephanie-jeldrez-ortiz",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "40e1f54e-dbb6-58bc-abe1-6f0a6792ad02",
+    "nombre": "Tamara Alejandra Ramírez Ramírez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1243",
+      "sexo": "Femenino",
+      "nacimiento": "1991-01-04",
+      "distrito": "9",
+      "region": "Metropolitana",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7145.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/tamara-ramirez-ramirez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "8c912aca-56c5-5d6b-b194-fbff7cb29344",
+    "nombre": "Tatiana Karina Urrutia Herrera",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1256",
+      "sexo": "Femenino",
+      "nacimiento": "1982-09-17",
+      "distrito": "8",
+      "region": "Metropolitana",
+      "partido": "FA",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4688.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/tatiana-urrutia-herrera",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "b71aa638-d8e0-5a27-a0a5-57c159545dcb",
+    "nombre": "Tomás Andrés Rau Binder",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/TOMAS-RAU.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/tomas-andres-rau-binder",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "5553b422-7273-5909-82eb-7463d7dcf5cf",
+    "nombre": "Tomás Walter Rafael Kast Sommerhoff",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1219",
+      "sexo": "Masculino",
+      "nacimiento": "1979-09-29",
+      "distrito": "23",
+      "region": "La Araucanía",
+      "partido": "EVOP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7182.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/tomas-kast-sommerhoff",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "36f997f8-4429-54ef-a9e7-b4c1eb7317e6",
+    "nombre": "Valentina Belén Cáceres Monsálvez",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1207",
+      "sexo": "Femenino",
+      "nacimiento": "1999-06-08",
+      "distrito": "15",
+      "region": "O'Higgins",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7172.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/valentina-caceres-monsalvez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "7804dc17-939d-5760-bdf9-61000a7a244e",
+    "nombre": "Valentina Juliet Becerra Peña",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1191",
+      "sexo": "Femenino",
+      "nacimiento": "1994-11-26",
+      "distrito": "13",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7177.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/valentina-becerra-pena",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "246cb519-333f-537f-b5de-e1ec540df276",
+    "nombre": "Vanessa Kaiser Barents-Von Hohenhagen",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "11",
+      "region": "La Araucanía",
+      "partido": "PNL",
+      "comite": "Partido Nacional Libertario",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B4-0722-E063-5A68A8C08157/vanessa-kaiser-barents-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/vanessa-kaiser-barents-von-hohenhagen",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "9aae8951-c283-5c29-9334-fef9ebec3348",
+    "nombre": "Vlado Mirosevic Verdugo",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Masculino",
+      "circunscripcion": "1",
+      "region": "Arica y Parinacota",
+      "partido": "PL",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/4CC00500-13B7-0722-E063-5A68A8C08157/vlado-mirosevic-verdugo-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/vlado-mirosevic-verdugo",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "e2a8b62f-fcba-5d36-905d-59b88eaed7fe",
+    "nombre": "Ximena Andrea Naranjo Pinto",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1231",
+      "sexo": "Femenino",
+      "nacimiento": "1974-01-30",
+      "distrito": "2",
+      "region": "Tarapacá",
+      "partido": "IND",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7161.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ximena-naranjo-pinto",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "0e006039-202f-53da-8465-2d6a59938d25",
+    "nombre": "Ximena Cecilia Rincón González",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/XIMENA-RINCON.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ximena-cecilia-rincon-gonzalez",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "f10ce4b3-d3b4-5ead-8eff-8dc2cd53a9fc",
+    "nombre": "Ximena Fabiola Lincolao Pilquián",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "ministro",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "partido": "IND",
+      "foto_url": "https://d3902enfq7h2m2.cloudfront.net/public_files/Ministros-2026/XIMENA-LINCOLAO.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ximena-fabiola-lincolao-pilquian",
+      "fuente": "https://fichapublica.cl/gabinete",
+      "fuente_gabinete": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    }
+  },
+  {
+    "id": "c2b2bcc1-2d6b-5c14-9763-c05cddc6e755",
+    "nombre": "Ximena Ordenes Neira",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "14",
+      "region": "Aysén",
+      "partido": "IND",
+      "comite": "Mixto Partido Socialista, Partido por la Democracia e independientes y Partido Liberal",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC8E-6F29-E063-5968A8C00BC5/ximena-ordenes-neira-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ximena-ordenes-neira",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "64fac356-8786-5210-aa42-87ca11d2d0c4",
+    "nombre": "Ximena Ossandón Irarrázabal",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1059",
+      "sexo": "Femenino",
+      "nacimiento": "1963-12-13",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "RN",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4618.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/ximena-ossandon-irarrazabal",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "960f73d4-212e-5f1b-8b95-99cad42c6113",
+    "nombre": "Yasna Provoste Campillay",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "senador",
+      "corte": "2026-12-05",
+      "sexo": "Femenino",
+      "circunscripcion": "4",
+      "region": "Atacama",
+      "partido": "DC",
+      "comite": "Mixto P. Demócrata Cristiano, Independiente II, PFRVS e independientes, Comunista y Frente Amplio",
+      "foto_url": "https://cdn.senado.cl/portal-senado-produccion/public/parlamentarios/049F997F-DC85-6F29-E063-5968A8C00BC5/yasna-provoste-campillay-sen_450x750.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/yasna-provoste-campillay",
+      "fuente": "https://fichapublica.cl/senado",
+      "fuente_oficial": "https://www.senado.cl/senadoras-y-senadores/listado-de-senadoras-y-senadores",
+      "nota": "Mandato de ocho años de la cohorte elegida en 2025 (11 mar 2026–10 mar 2034)."
+    }
+  },
+  {
+    "id": "89394315-8e57-5d2f-a8e5-98aecdaba038",
+    "nombre": "Zandra Esther Parisi Fernández",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1240",
+      "sexo": "Femenino",
+      "nacimiento": "1963-12-01",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "PDG",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/7192.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/zandra-parisi-fernandez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "df4db198-042f-55fd-8acc-c19b8a43a91d",
+    "nombre": "Álvaro Arturo Jofré Cáceres",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1215",
+      "sexo": "Masculino",
+      "nacimiento": "1971-10-16",
+      "distrito": "2",
+      "region": "Tarapacá",
+      "partido": "PNL",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4652.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alvaro-jofre-caceres",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "c79f22be-78e8-598e-b052-7cfef99921fb",
+    "nombre": "Álvaro Carter Fernández",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1017",
+      "sexo": "Masculino",
+      "nacimiento": "1980-10-09",
+      "distrito": "12",
+      "region": "Metropolitana",
+      "partido": "PREP",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4558.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alvaro-carter-fernandez",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  },
+  {
+    "id": "67f9e535-94f8-54dc-8c90-38825d5f6b99",
+    "nombre": "Álvaro Ándrés Ortiz Vera",
+    "external_ids": {
+      "pais": "CL",
+      "rol": "diputado",
+      "corte": "2026-12-05",
+      "camara_id": "1238",
+      "sexo": "Masculino",
+      "nacimiento": "1977-10-24",
+      "distrito": "20",
+      "region": "Biobío",
+      "partido": "DC",
+      "periodo": "2026-2030",
+      "foto_url": "https://www.bcn.cl/laborparlamentaria/imagen/4869.jpg",
+      "ficha_url": "https://fichapublica.cl/persona/alvaro-ortiz-vera",
+      "fuente": "https://opendata.camara.cl/camaradiputados/WServices/WSDiputado.asmx/retornarDiputadosPeriodoActual",
+      "fuente_distrito": "https://fichapublica.cl/diputados"
+    }
+  }
+]

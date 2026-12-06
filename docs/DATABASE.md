@@ -28,18 +28,22 @@ data/raw/          (gitignored — crudos / descargas)
 data/processed/*.json   ← fuente de verdad versionada en git
 data/kbs/*.json         ← manifiestos de knowledge bases
        │
-       ▼  pnpm db:seed  /  boot API (seed-if-empty)
+       ▼  pnpm db:seed  /  boot API (seed-if-empty + upsert nómina CL)
    Postgres (tablas Drizzle)
        │
        ▼
    apps/api  →  agentes / factcheck / /dev / sanity-check
 ```
 
+El seed demo (`kbs`, `sources`, `persons`, `claims`, `verdicts`) **solo corre si `kbs` está vacío**.
+La nómina de Chile (`cl-parties.json`, `cl-organs.json`, `cl-persons.json`, `cl-terms.json`) se **upserta en cada boot y en cada `pnpm db:seed`**, aunque la base ya tenga el demo. Así un deploy a `main` la carga en Render sin vaciar la BD.
+
 Reglas:
 
 1. La verdad del contenido demo es el **repo** (`data/`), no inserts manuales en Render.
-2. El seed **solo corre si `kbs` está vacío** (`seedIfEmpty`).
-3. Cambios de forma de tablas → migraciones Drizzle; cambios de filas demo → JSON en `data/processed/`.
+2. El seed demo **solo corre si `kbs` está vacío** (`seedIfEmpty`).
+3. La nómina chilena se re-aplica siempre (`upsertChileRoster`), con `ON CONFLICT DO UPDATE`. No toca claims ni las personas demo.
+4. Cambios de forma de tablas → migraciones Drizzle; cambios de filas demo → JSON en `data/processed/`.
 
 ---
 
@@ -143,10 +147,33 @@ Actores (políticos, etc.). PK UUID.
 | `nombre` | text | |
 | `external_ids` | jsonb | ej. `{ "parlamento": "..." }` |
 
-Seed: `data/processed/persons.json`
+Seed demo: `data/processed/persons.json` (2 filas de prueba).  
+Nómina Chile (upsert): `data/processed/cl-persons.json`.
 
 #### `parties` / `organs`
-Partidos y órganos (Cámara, Senado, ministerios…). PK text. Sin seed demo aún.
+Partidos y órganos (Cámara, Senado, Presidencia, ministerios). PK text.
+
+| Columna | Tipo | Notas |
+|---------|------|--------|
+| `id` | text PK | |
+| `nombre` | text | |
+| `abbreviation` | text? | solo `parties` |
+| `kind` | text? | solo `organs` |
+| `logo_url` | text? | solo `parties`; URL del emblema |
+| `program_emphasis` | text? | solo `parties`; percepción liberal → conservador |
+
+Seed: `data/processed/cl-parties.json`, `data/processed/cl-organs.json`. `logo_url` vacío en Independiente (no tiene emblema). `0002_party_logo_url.sql` agrega el logo. `0003_party_program_emphasis.sql` agrega la percepción.
+
+`program_emphasis` es una **percepción** para ordenar y mostrar porcentajes, no una medición. El eje va de más liberal a más conservador. Las claves viven en `@veria/shared` (`PROGRAM_EMPHASES`): `mas_liberal`, `liberal`, `centro`, `conservador`, `mas_conservador`. Independiente queda vacío. El PDG va en `centro` porque la percepción habitual lo ubica ahí.
+
+| Clave | Etiqueta | Partidos |
+|-------|----------|----------|
+| `mas_liberal` | Más liberal | PC, FA, PAH, FRVS |
+| `liberal` | Liberal | PS, PPD, PR, PL |
+| `centro` | Centro | DC, DEM, PDG |
+| `conservador` | Conservador | EVOP, RN, UDI, PCCH |
+| `mas_conservador` | Más conservador | PREP, PNL |
+| vacío | | IND |
 
 #### `terms`
 Mandatos / cargos de una persona en un órgano/partido.
@@ -158,7 +185,9 @@ Mandatos / cargos de una persona en un órgano/partido.
 | `organ_id` | text? FK → organs |
 | `party_id` | text? FK → parties |
 | `cargo` | text |
-| `start_date` / `end_date` | date? |
+| `start_date` / `end_date` | date? (fin vacío = mandato abierto) |
+
+Seed: `data/processed/cl-terms.json`. Un diputado/senador/presidente tiene un término; un biministro tiene dos.
 
 #### `relations`
 Aristas del grafo (co-votación, afiliación, etc.).
@@ -233,14 +262,14 @@ docker compose up -d
 # Migraciones Drizzle
 pnpm db:migrate
 
-# Seed desde data/processed (si kbs vacío)
+# Seed demo (si kbs vacío) + upsert de la nómina chilena
 pnpm db:seed
 
 # Generar migración nueva tras editar schema.ts
 pnpm --filter @veria/db db:generate
 ```
 
-Boot de `veria-api`: `ensureMigratedAndSeeded` (migrate + seed-if-empty). Si la DB no está, el API igual sirve `/health` y, con `VERIA_DATA_SOURCE=auto`, `/dev` cae a archivos.
+Boot de `veria-api`: `ensureMigratedAndSeeded` (migrate + seed-if-empty + upsert de la nómina chilena). Si la DB no está, el API igual sirve `/health` y, con `VERIA_DATA_SOURCE=auto`, `/dev` cae a archivos (incluye los JSON `cl-*`).
 
 Env relevantes (ver `.env.example`):
 
@@ -262,7 +291,7 @@ Antes de cambiar nada:
 5. **Actualizá este `docs/DATABASE.md`** (tablas, columnas, seed, diagrama) en el **mismo commit/PR**.
 6. Unit tests si hay mappers/parsers/helpers nuevos; `pnpm typecheck` / tests del paquete.
 7. No inventes SQLite ni otro motor. No loguees `DATABASE_URL` con secrets. No trates Render como fuente de verdad.
-8. Recordá: seed-if-empty **no** re-aplica JSON si `kbs` ya tiene filas (local o Render).
+8. Recordá: seed-if-empty **no** re-aplica el demo si `kbs` ya tiene filas (local o Render). La nómina `cl-*.json` sí se upserta en cada boot.
 
 ---
 
@@ -272,9 +301,15 @@ Antes de cambiar nada:
 |---------|-------|----------------|
 | `kbs.json` | `kbs` | ≥1 (`kb-demo-uy`) |
 | `sources.json` | `sources` | ≥2 (ley + news) |
-| `persons.json` | `persons` | ≥2 |
+| `persons.json` | `persons` | 2 (demo; no se pisan) |
+| `cl-persons.json` | `persons` | 228 (Chile, corte 2026-12-05) |
+| `cl-parties.json` | `parties` | partidos de esa nómina |
+| `cl-organs.json` | `organs` | Cámara, Senado, Presidencia y 25 ministerios |
+| `cl-terms.json` | `terms` | mandatos vigentes (biministros = 2 filas) |
 | `claims.json` | `claims` | ≥1 |
 | `verdicts.json` | `verdicts` | ≥1 |
-| — | `source_chunks`, grafo (`parties`/`organs`/`terms`/`relations`) | vacías / listas para poblar |
+| — | `source_chunks`, `relations` | vacías / listas para poblar |
+
+Corte de la nómina: **5 de diciembre de 2026**. 155 diputados (periodo 2026-2030), 50 senadores en ejercicio, presidente José Antonio Kast y el gabinete de esa fecha. Vivienda está en subrogación de Natalia Aguilar desde ese día. Fuentes y campos viven en `external_ids` de cada persona (sin RUT).
 
 Última revisión alineada al schema en repo: mantener este doc sincronizado en cada PR de DB.
