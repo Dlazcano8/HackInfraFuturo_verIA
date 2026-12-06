@@ -44,7 +44,7 @@ export class VelumLlmClient implements LlmClient {
     const url = `${this.baseUrl.replace(/\/$/, '')}/chat/completions`;
     const res = await fetch(url, {
       method: 'POST',
-      signal: AbortSignal.timeout(45_000),
+      signal: AbortSignal.timeout(options.timeoutMs ?? 45_000),
       headers: {
         Authorization: `Bearer ${this.apiKey}`,
         'Content-Type': 'application/json',
@@ -55,6 +55,7 @@ export class VelumLlmClient implements LlmClient {
         temperature: options.temperature ?? 0.2,
         // Inkling spends many tokens on hidden reasoning; keep headroom for content.
         max_tokens: options.maxTokens ?? 2048,
+        ...(options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}),
       }),
     });
 

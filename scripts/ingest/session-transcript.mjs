@@ -357,6 +357,7 @@ export async function reviewSessionTranscript({ html, url, roster, chat, batchSi
   const pending = attributed.filter((turn) => turn.person && !isPassingRemark(turn.text));
   const decisions = new Map();
   for (const group of batches(pending, batchSize)) {
+    console.log(`Revisando intervenciones ${group[0].id}–${group.at(-1).id}.`);
     for (const [id, decision] of parseDecisions(await chat(classificationMessages(group)))) {
       decisions.set(id, decision);
     }

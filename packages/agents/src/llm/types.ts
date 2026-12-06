@@ -10,6 +10,9 @@ export type ChatOptions = {
   model?: 'judge' | 'fast' | (string & {});
   temperature?: number;
   maxTokens?: number;
+  /** Inkling default is high and can spend the whole budget before any answer. */
+  reasoningEffort?: 'none' | 'minimal' | 'low' | 'medium' | 'high';
+  timeoutMs?: number;
 };
 
 export interface LlmClient {

@@ -56,7 +56,14 @@ try {
         url,
         roster,
         batchSize: 4,
-        chat: (messages) => client.chat(messages, { model: 'fast', temperature: 0, maxTokens: 4096 }),
+        chat: (messages) =>
+          client.chat(messages, {
+            model: 'fast',
+            temperature: 0,
+            maxTokens: 8192,
+            reasoningEffort: 'none',
+            timeoutMs: 120_000,
+          }),
       });
       const drafts = statements.map((statement) => ({
         ...statement,
