@@ -15,3 +15,9 @@ export {
 export * from './schema.js';
 export { findPersonPosts, indexCuratedXPosts, readCuratedXPosts } from './x-posts.js';
 export { getMockXTimeline } from './x-demo.js';
+export {
+  attendanceFromCatalog,
+  findPersonAttendance,
+  indexCongressAttendance,
+  readCongressAttendance,
+} from './attendance.js';

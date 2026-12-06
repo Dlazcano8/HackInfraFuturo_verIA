@@ -8,7 +8,7 @@ import {
 import { chat, type ChatMessage, type ChatOptions } from '../llm/client.js';
 import type { SearchKbHit } from '../tools/search-kb.js';
 import { judgeEvidence } from './judge.js';
-import { claimsPastSpeech } from './sentence-screen.js';
+import { claimsAttendance, claimsPastSpeech } from './sentence-screen.js';
 
 const planOptions: ChatOptions = { model: 'fast', maxTokens: 4096, temperature: 0 };
 
@@ -17,10 +17,12 @@ Si lo es, elegí uno o más tipos de fuente que puedan contener el dato. Podés 
 - law: Constitución y leyes
 - ministry_doc: documentos de ministerio y presupuesto
 - chamber_session: votaciones y sesiones del Congreso
+- serve_record: asistencia a sala y otros registros públicos de un parlamentario
 - news: noticias
 - social_post: publicaciones en X de ese político
 - statement: declaraciones ya guardadas de ese político
 Si afirma, niega o retoma algo que ese político dijo, publicó o tuiteó antes, marca pastSpeech true. En ese caso hay que mirar sus declaraciones y sus publicaciones.
+Si habla de asistencia, inasistencia o presencia en el Congreso, incluye serve_record.
 Devuelve solo JSON {"checkable": false} o {"checkable": true, "kinds": ["law"], "pastSpeech": false}.`;
 
 function parseJson(raw: string): unknown {
@@ -74,7 +76,7 @@ const missingPastSpeech =
   'No aparece en las declaraciones ni en las publicaciones guardadas de ese político.';
 
 const spokenGuidance =
-  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite.';
+  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite. Una fuente serve_record de asistencia de esa misma persona sirve para comprobar su presencia en sala: si dice 100% o todas las sesiones y el registro muestra menos, usa false; si coincide, usa true. No uses la asistencia de otra persona.';
 
 function foldWords(value: string): string {
   return value
@@ -110,13 +112,19 @@ export async function factcheckSpokenSentence(
       planOptions,
     ),
   );
-  const plan = claimsPastSpeech(sentence)
+  const pastSpeech = claimsPastSpeech(sentence) || (planned.checkable && planned.pastSpeech);
+  const attendance = claimsAttendance(sentence);
+  const plan = pastSpeech || attendance
     ? {
         checkable: true as const,
         kinds: [
-          ...new Set([...(planned.checkable ? planned.kinds : []), ...pastSpeechKinds]),
+          ...new Set([
+            ...(planned.checkable ? planned.kinds : []),
+            ...(pastSpeech ? pastSpeechKinds : []),
+            ...(attendance ? (['serve_record'] as const) : []),
+          ]),
         ].slice(0, 6),
-        pastSpeech: true,
+        pastSpeech,
       }
     : planned;
   if (!plan.checkable) return { checkable: false };

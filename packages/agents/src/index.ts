@@ -45,7 +45,13 @@ export {
 } from './orchestrator/index.js';
 
 export { extractClaims, type ExtractorInput } from './agents/extractor.js';
-export { classifySentence, screenSentence, suggestSentenceSource } from './agents/sentence-screen.js';
+export {
+  claimsAttendance,
+  claimsPastSpeech,
+  classifySentence,
+  screenSentence,
+  suggestSentenceSource,
+} from './agents/sentence-screen.js';
 export { evidenceForSpokenClaim, factcheckSpokenSentence, parseSentencePlan } from './agents/spoken-factcheck.js';
 export { assembleChatEvidence, declarationTitle, foldName, personIdsNamed, type NamedPerson } from './declarations.js';
 export { analyzeNews } from './agents/news.js';

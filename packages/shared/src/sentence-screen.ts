@@ -21,6 +21,7 @@ export const FACTCHECK_KINDS = [
   'law',
   'ministry_doc',
   'chamber_session',
+  'serve_record',
   'news',
   'social_post',
   'statement',
