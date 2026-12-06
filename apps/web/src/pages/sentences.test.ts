@@ -100,6 +100,41 @@ describe('live transcript', () => {
     assert.deepEqual(replay.fresh, []);
   });
 
+  it('collapses a sentence the recognizer split early and then rephrased', () => {
+    const cut = 'Eh, en la Convención se prohibió la bandera cristiana evangélica.';
+    const tail = 'Y se discriminó.';
+    const joined = 'Eh, en la Convención se prohibió la bandera cristiana evangélica y se discriminó.';
+    const comma = 'Eh, en la Convención se prohibió la bandera cristiana evangélica, y se discriminó.';
+
+    const held = notePartial(empty, cut);
+    assert.deepEqual(held.fresh, []);
+
+    const split = notePartial(held.state, `${cut} ${tail}`);
+    assert.deepEqual(split.fresh, [cut]);
+
+    const committed = noteCommit(split.state, `${cut} ${tail}`);
+    assert.deepEqual(committed.fresh, [tail]);
+    assert.deepEqual(committed.state.lines, [cut, tail]);
+
+    const growing = notePartial(committed.state, `${joined} Y yo creo que siguen`);
+    assert.deepEqual(growing.fresh, []);
+
+    const revised = notePartial(growing.state, `${joined} Y yo creo que siguen todas`);
+    assert.deepEqual(revised.fresh, []);
+    assert.deepEqual(revised.removed, [1]);
+    assert.deepEqual(revised.state.lines, [joined]);
+    assert.equal(revised.state.partial, 'Y yo creo que siguen todas');
+
+    const edited = noteCommit(revised.state, comma);
+    assert.deepEqual(edited.fresh, []);
+    assert.deepEqual(edited.removed, []);
+    assert.deepEqual(edited.state.lines, [comma]);
+
+    const again = noteCommit(edited.state, comma);
+    assert.deepEqual(again.fresh, []);
+    assert.deepEqual(again.state.lines, [comma]);
+  });
+
   it('holds a sentence that only repeats the previous commit until the next one closes', () => {
     const committed = noteCommit(empty, 'Hola, soy el Diego.');
     const next = notePartial(committed.state, 'Hola, soy el Diego. Otra frase cerrada.');

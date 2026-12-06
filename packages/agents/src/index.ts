@@ -48,6 +48,7 @@ export { extractClaims, type ExtractorInput } from './agents/extractor.js';
 export {
   claimsAttendance,
   claimsPastSpeech,
+  claimsUniversal,
   classifySentence,
   screenSentence,
   suggestSentenceSource,

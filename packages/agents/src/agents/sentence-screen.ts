@@ -14,12 +14,20 @@ const classifyPrompt =
 const pastSpeechClaim =
   /\b(?:nunca|jamas)\s+(?:he\s+)?(?:dicho|dije|publique|tuitee|afirme)\b|\bno\s+(?:he\s+)?(?:dicho|dije|publique|tuitee)\b|\b(?:yo\s+)?(?:he dicho|dije|publique|tuitee)\b/;
 
+/** «Yo siempre» o «yo nunca»: hace falta un caso que lo niegue, no una fuente que lo confirme. */
+const universalClaim = /\b(?:yo\s+)?(?:siempre|nunca|jamas)\s+he\b|\byo\s+(?:siempre|nunca|jamas)\b/;
+
 const attendanceClaim =
   /\b(?:asist(?:i|ido|encia|encias)|inasist(?:i|ido|encia)|presente(?:s)? en (?:el )?congreso|sesiones de (?:la )?sala|sesiones de la camara)\b/;
 
 export function claimsPastSpeech(text: string): boolean {
   const folded = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   return pastSpeechClaim.test(folded);
+}
+
+export function claimsUniversal(text: string): boolean {
+  const folded = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  return universalClaim.test(folded);
 }
 
 export function claimsAttendance(text: string): boolean {
@@ -44,7 +52,7 @@ export async function classifySentence(
 ): Promise<boolean> {
   const sentence = text.trim();
   if (!sentence) return false;
-  if (claimsPastSpeech(sentence) || claimsAttendance(sentence)) return true;
+  if (claimsPastSpeech(sentence) || claimsAttendance(sentence) || claimsUniversal(sentence)) return true;
 
   const verdict = await runChat(
     [

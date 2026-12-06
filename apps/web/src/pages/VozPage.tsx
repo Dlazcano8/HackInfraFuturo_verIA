@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import type { Politician } from '../politicos/model';
 import { downsample, pcm16ToBase64, sttSocketUrl, TARGET_RATE } from './live-audio';
 import { PoliticoPicker } from './PoliticoPicker';
-import { noteCommit, notePartial, type LiveTranscript } from './sentences';
+import { noteCommit, notePartial, type LiveTranscript, type TranscriptUpdate } from './sentences';
 import { VodFeed } from './VodFeed';
 import {
   apiBase,
   FactcheckPanel,
+  mergeSpokenSentences,
   SentenceTranscript,
   verifySpokenSentence,
   type LiveSentence,
@@ -29,22 +30,23 @@ export function VozPage() {
   const politicianRef = useRef(politician);
   politicianRef.current = politician;
   const transcriptRef = useRef<LiveTranscript>({ lines: [], partial: '', segment: [], held: [], committed: '' });
+  const sentencesRef = useRef<LiveSentence[]>([]);
 
-  function patchSentence(id: string, patch: Partial<LiveSentence>) {
-    setSentences((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+  function commitSentences(next: LiveSentence[]) {
+    sentencesRef.current = next;
+    setSentences(next);
   }
 
-  function publish(fresh: string[]) {
-    if (fresh.length === 0) return;
+  function patchSentence(id: string, patch: Partial<LiveSentence>) {
+    commitSentences(sentencesRef.current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+  }
+
+  function publish(update: TranscriptUpdate) {
+    if (update.fresh.length === 0 && update.revised.length === 0 && update.removed.length === 0) return;
     const speaker = politicianRef.current;
-    const next = fresh.map((text) => ({
-      id: crypto.randomUUID(),
-      text,
-      checking: false,
-      factcheck: null,
-    }));
-    setSentences((current) => [...current, ...next]);
-    for (const sentence of next) {
+    const merged = mergeSpokenSentences(sentencesRef.current, update);
+    commitSentences(merged.sentences);
+    for (const sentence of merged.verify) {
       void verifySpokenSentence(
         sentence.id,
         sentence.text,
@@ -94,7 +96,7 @@ export function VozPage() {
     setStatus('Pidiendo token…');
     setPartial('');
     transcriptRef.current = {
-      lines: sentences.map((sentence) => sentence.text),
+      lines: sentencesRef.current.map((sentence) => sentence.text),
       partial: '',
       segment: [],
       held: [],
@@ -134,13 +136,13 @@ export function VozPage() {
         const result = notePartial(transcriptRef.current, data.text ?? '');
         transcriptRef.current = result.state;
         setPartial(result.state.partial);
-        publish(result.fresh);
+        publish(result);
       }
       if (data.message_type === 'committed_transcript' && data.text) {
         const result = noteCommit(transcriptRef.current, data.text);
         transcriptRef.current = result.state;
         setPartial('');
-        publish(result.fresh);
+        publish(result);
       }
       if (data.message_type === 'error' || data.message_type === 'auth_error') {
         setStatus(data.error ?? 'ElevenLabs cortó la transcripción.');

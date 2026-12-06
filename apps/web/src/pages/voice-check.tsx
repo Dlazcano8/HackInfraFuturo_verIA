@@ -1,4 +1,5 @@
 import type { FactcheckKind, SpokenFactcheck, VerdictLabel } from '@veria/shared';
+import { sameSpokenWords, type TranscriptUpdate } from './sentences';
 
 export const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
 
@@ -18,7 +19,7 @@ const VERDICT_LABEL: Record<VerdictLabel, string> = {
   mixture: 'Mixto',
   mostly_false: 'Casi falso',
   false: 'Falso',
-  unverifiable: 'No verificable',
+  unverifiable: 'Incompleto',
 };
 
 export type LiveSentence = {
@@ -57,8 +58,34 @@ async function factcheckLive(text: string, speaker: SpokenSpeaker): Promise<Spok
   }
 }
 
+export function mergeSpokenSentences(
+  current: LiveSentence[],
+  update: TranscriptUpdate,
+): { sentences: LiveSentence[]; verify: LiveSentence[] } {
+  const removed = new Set(update.removed);
+  const revised = new Map(update.revised.map((item) => [item.index, item.text]));
+  const verify: LiveSentence[] = [];
+  const kept = current.flatMap((sentence, index) => {
+    if (removed.has(index)) return [];
+    const text = revised.get(index);
+    if (!text || text === sentence.text) return [sentence];
+    if (sameSpokenWords(text, sentence.text)) return [{ ...sentence, text }];
+    const next = { ...sentence, id: crypto.randomUUID(), text, checking: false, factcheck: null };
+    verify.push(next);
+    return [next];
+  });
+  const added = update.fresh.map((text) => ({
+    id: crypto.randomUUID(),
+    text,
+    checking: false,
+    factcheck: null,
+  }));
+  verify.push(...added);
+  return { sentences: [...kept, ...added], verify };
+}
+
 export function shownVerdict(sentence: LiveSentence) {
-  if (!sentence.factcheck?.checkable || sentence.factcheck.label === 'unverifiable') return null;
+  if (!sentence.factcheck?.checkable) return null;
   return sentence.factcheck;
 }
 
@@ -106,7 +133,8 @@ export function SentenceTranscript({ sentences, partial }: { sentences: LiveSent
               </span>
             ) : shownVerdict(sentence) ? (
               <span className={`voice-flag voice-flag-${shownVerdict(sentence)!.label}`}>
-                {VERDICT_LABEL[shownVerdict(sentence)!.label]} {shownVerdict(sentence)!.score}
+                {VERDICT_LABEL[shownVerdict(sentence)!.label]}
+                {shownVerdict(sentence)!.label === 'unverifiable' ? '' : ` ${shownVerdict(sentence)!.score}`}
               </span>
             ) : null}
           </div>
@@ -122,7 +150,7 @@ export function FactcheckPanel({ sentences, framed = true }: { sentences: LiveSe
   return (
     <section className={framed ? 'voice-box' : 'voice-checks'} aria-label="Fact-check">
       <h2>Fact-check</h2>
-      {checks.length === 0 ? <p className="muted">Las oraciones verificables aparecen acá.</p> : null}
+      {checks.length === 0 ? <p className="muted">Las oraciones con veredicto aparecen acá.</p> : null}
       {checks.map((sentence) => {
         const verdict = shownVerdict(sentence);
         return (
@@ -136,7 +164,9 @@ export function FactcheckPanel({ sentences, framed = true }: { sentences: LiveSe
             ) : (
               <>
                 <p className={`voice-score voice-flag-${verdict.label}`}>
-                  {VERDICT_LABEL[verdict.label]} · {verdict.score}/100
+                  {verdict.label === 'unverifiable'
+                    ? VERDICT_LABEL[verdict.label]
+                    : `${VERDICT_LABEL[verdict.label]} · ${verdict.score}/100`}
                 </p>
                 <p className="muted">{verdict.kinds.map((kind) => KIND_LABEL[kind]).join(', ')}</p>
                 <p>{verdict.rationale}</p>
