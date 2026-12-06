@@ -1,5 +1,5 @@
 import { billSchema, billSummarySchema, type BillVote } from '@veria/shared';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { BillProgress } from '../components/BillProgress';
 import { BillTimeline } from '../components/BillTimeline';
@@ -13,12 +13,75 @@ import '../legislation.css';
 
 const listing = billSummarySchema.array();
 const sentences = new Intl.Segmenter('es-CL', { granularity: 'sentence' });
+function firstSentence(text: string) {
+  return sentences.segment(text)[Symbol.iterator]().next().value?.segment.trim() ?? text;
+}
+
 function projectHeadline(text: string) {
-  const first = sentences.segment(text)[Symbol.iterator]().next().value?.segment.trim() ?? text;
+  const first = firstSentence(text);
   if (first.length <= 140) return first;
   return first.slice(0, 140).replace(/\s+\S*$/, '') + '…';
 }
 const normalized = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+const symbols = {
+  timeline: 'M6 5v14m0-12h3m-3 5h3m-3 5h3m3-10h6m-6 5h6m-6 5h6',
+  vote: 'M5 12h14l2 4v4H3v-4l2-4Zm-2 4h18M8 7l3 3 6-6',
+  debate:
+    'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 5h10m-10 3h7',
+  news: 'M5 4h14v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7h2m0-3v14a2 2 0 0 1-2 2m6-12h6m-6 4h6m-6 4h4',
+  external: 'M13 5h6v6m0-6-9 9m6-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h5',
+  back: 'm10 6-6 6 6 6m-6-6h16',
+  chevron: 'm6 9 6 6 6-6',
+} as const;
+
+function BillIcon({ name }: { name: keyof typeof symbols }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={symbols[name]} />
+    </svg>
+  );
+}
+
+const sections = [
+  { id: 'tramitacion', title: 'Tramitación', icon: 'timeline' },
+  { id: 'votaciones', title: 'Votaciones', icon: 'vote' },
+  { id: 'debate', title: 'Pronunciamientos', icon: 'debate' },
+  { id: 'noticias', title: 'Noticias', icon: 'news' },
+] as const;
+
+function BillSection({
+  section,
+  children,
+}: {
+  section: (typeof sections)[number];
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={section.id}
+      className="bill-detail-section"
+      aria-labelledby={`${section.id}-titulo`}
+    >
+      <header className="bill-section-heading">
+        <span className="bill-section-icon">
+          <BillIcon name={section.icon} />
+        </span>
+        <h2 id={`${section.id}-titulo`}>{section.title}</h2>
+      </header>
+      {children}
+    </section>
+  );
+}
 
 export function ProjectsPage() {
   const state = useLegislation('/proyectos', listing);
@@ -57,116 +120,209 @@ export function ProjectsPage() {
 
 export function ProjectPage() {
   const { bulletin = '' } = useParams();
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
   const state = useLegislation(`/proyectos/${encodeURIComponent(bulletin)}`, billSchema);
   const bill = state?.data;
   const parties = useLegislativeParties();
 
   useEffect(() => {
     if (bill && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [bill, hash]);
+  }, [bill, hash, key]);
+
+  const sectionCounts = bill && {
+    tramitacion: new Set(bill.timeline.map(({ date }) => date)).size,
+    votaciones: bill.votes.length,
+    debate: bill.statements.length,
+    noticias: bill.news.length,
+  };
+  const activeSection = bill?.votes.some(({ id }) => hash === `#${id}`) ? '#votaciones' : hash;
+  const headline =
+    bill &&
+    (bill.title === bill.summary ? projectHeadline(bill.title) : firstSentence(bill.summary));
+  const introduction =
+    bill && bill.title !== bill.summary && headline
+      ? bill.summary.slice(headline.length).trim()
+      : '';
 
   return (
-    <article className="legislative-page">
-      <Link to="/proyectos">← Proyectos de ley</Link>
+    <article className="legislative-page bill-detail">
+      <Link to="/proyectos" className="bill-back">
+        <BillIcon name="back" /> Proyectos de ley
+      </Link>
       {!state && <p role="status">Cargando proyecto…</p>}
       {state?.error && <p role="status">{state.error}</p>}
       {bill && (
         <>
           <header className="bill-heading">
-            <p className="legislative-meta">
-              Boletín {bill.bulletin} · {bill.origin}
-            </p>
-            <h1>{bill.title === bill.summary ? projectHeadline(bill.title) : bill.summary}</h1>
-            {bill.title !== bill.summary || projectHeadline(bill.title) !== bill.title ? (
-              <details className="bill-official-title">
-                <summary>Ver título oficial</summary>
-                <p>{bill.title}</p>
-              </details>
-            ) : null}
-            <p>
-              <strong>Estado informado</strong> · {bill.status}
-            </p>
-            <a href={bill.url} target="_blank" rel="noreferrer">
-              Ver datos oficiales del proyecto
-            </a>
-          </header>
-          <nav aria-label="Contenido del proyecto" className="legislative-links">
-            <a href="#tramitacion">Tramitación</a>
-            <a href="#votaciones">Votaciones</a>
-            <a href="#debate">Debate</a>
-            <a href="#noticias">Noticias</a>
-          </nav>
-          <section id="tramitacion" className="legislative-section">
-            <h2>Tramitación</h2>
-            <BillTimeline key={bill.bulletin} events={bill.timeline} />
-          </section>
-          <section id="votaciones" className="legislative-section">
-            <h2>Votaciones</h2>
-            {bill.votes.length === 0 && <p>Sin votaciones nominales en el registro consultado.</p>}
-            {bill.votes.map((vote) => (
-              <article id={vote.id} key={vote.id} className="legislative-entry">
-                <p>
-                  {vote.chamber} · {formatDay(vote.date)}
-                </p>
-                <VoteHeading vote={vote} />
-                <p>
-                  {vote.totals.for} a favor · {vote.totals.against} en contra ·{' '}
-                  {vote.totals.abstentions} abstenciones · {vote.totals.excused} dispensados
-                </p>
-                <details open={hash === `#${vote.id}`}>
-                  <summary>Votos por partido</summary>
-                  {vote.sourceLabel && (
-                    <p>Agrupación según la afiliación publicada por la fuente.</p>
-                  )}
-                  <BallotBreakdown ballots={vote.ballots} parties={parties} />
+            <p className="bill-heading-reference">Boletín {bill.bulletin}</p>
+            <h1>{headline}</h1>
+            {introduction && <p className="bill-introduction">{introduction}</p>}
+            <dl className="bill-facts">
+              <div>
+                <dt>Estado informado</dt>
+                <dd>{bill.status}</dd>
+              </div>
+              <div>
+                <dt>Cámara de origen</dt>
+                <dd>{bill.origin}</dd>
+              </div>
+              <div>
+                <dt>Último hito</dt>
+                <dd>
+                  <time dateTime={bill.activityAt}>{formatDay(bill.activityAt)}</time>
+                </dd>
+              </div>
+            </dl>
+            <div className="bill-heading-actions">
+              <a className="bill-source-link" href={bill.url} target="_blank" rel="noreferrer">
+                Ver datos oficiales del proyecto <BillIcon name="external" />
+              </a>
+              {(bill.title !== bill.summary || projectHeadline(bill.title) !== bill.title) && (
+                <details className="bill-official-title">
+                  <summary>
+                    Ver título oficial <BillIcon name="chevron" />
+                  </summary>
+                  <p>{bill.title}</p>
                 </details>
-                <p>
-                  <a href={vote.url} target="_blank" rel="noreferrer">
-                    {vote.sourceLabel ?? 'Ver votación oficial'}
-                  </a>
-                </p>
-              </article>
-            ))}
-          </section>
-          <section id="debate" className="legislative-section">
-            <h2>Pronunciamientos</h2>
-            {bill.statements.length === 0 && <p>Sin pronunciamientos vinculados.</p>}
-            {bill.statements.map((statement) => (
-              <article key={`${statement.url}-${statement.name}`} className="legislative-entry">
-                <h3>
-                  {statement.personId ? (
-                    <Link to={`/politicos/${statement.personId}`}>{statement.name}</Link>
-                  ) : (
-                    statement.name
-                  )}
-                </h3>
-                {statement.date && <p>{formatDay(statement.date)}</p>}
-                <p>{statement.summary}</p>
-                <a href={statement.url} target="_blank" rel="noreferrer">
-                  {statement.title}
-                </a>
-              </article>
-            ))}
-          </section>
-          <section id="noticias" className="legislative-section">
-            <h2>Noticias</h2>
-            {bill.news.length === 0 && <p>Sin noticias vinculadas.</p>}
-            {bill.news.map((item) => (
-              <article className="legislative-entry" key={item.url}>
-                <h3>
-                  <a href={item.url} target="_blank" rel="noreferrer">
-                    {item.title}
-                  </a>
-                </h3>
-                {item.date && <p>{formatDay(item.date)}</p>}
-                <p>{item.summary}</p>
-              </article>
-            ))}
-          </section>
+              )}
+            </div>
+          </header>
+          <div className="bill-detail-layout">
+            <nav aria-label="Contenido del proyecto" className="bill-section-nav">
+              {sections.map(({ id, icon, title }) => (
+                <Link
+                  key={id}
+                  to={`#${id}`}
+                  aria-current={activeSection === `#${id}` ? 'location' : undefined}
+                >
+                  <BillIcon name={icon} />
+                  <span>{title}</span>
+                  <span className="bill-section-count">{sectionCounts?.[id]}</span>
+                </Link>
+              ))}
+            </nav>
+            <div className="bill-detail-content">
+              <BillSection section={sections[0]}>
+                <BillTimeline key={bill.bulletin} events={bill.timeline} />
+              </BillSection>
+              <BillSection section={sections[1]}>
+                {bill.votes.length === 0 && (
+                  <p className="bill-empty">Sin votaciones nominales en el registro consultado.</p>
+                )}
+                {bill.votes.map((vote) => (
+                  <article id={vote.id} key={vote.id} className="bill-vote">
+                    <p className="bill-item-meta">
+                      {vote.chamber} <span aria-hidden="true">·</span>{' '}
+                      <time dateTime={vote.date}>{formatDay(vote.date)}</time>
+                    </p>
+                    <VoteHeading vote={vote} />
+                    <VoteTotals vote={vote} />
+                    <details className="bill-party-details" open={hash === `#${vote.id}`}>
+                      <summary>
+                        <BillIcon name="vote" /> Votos por partido <BillIcon name="chevron" />
+                      </summary>
+                      {vote.sourceLabel && (
+                        <p>Agrupación según la afiliación publicada por la fuente.</p>
+                      )}
+                      <BallotBreakdown ballots={vote.ballots} parties={parties} />
+                    </details>
+                    <a
+                      className="bill-source-link"
+                      href={vote.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {vote.sourceLabel ?? 'Ver votación oficial'} <BillIcon name="external" />
+                    </a>
+                  </article>
+                ))}
+              </BillSection>
+              <BillSection section={sections[2]}>
+                {bill.statements.length === 0 && (
+                  <p className="bill-empty">Sin pronunciamientos vinculados.</p>
+                )}
+                {bill.statements.map((statement) => (
+                  <article key={`${statement.url}-${statement.name}`} className="bill-reference">
+                    <h3>
+                      {statement.personId ? (
+                        <Link to={`/politicos/${statement.personId}`}>{statement.name}</Link>
+                      ) : (
+                        statement.name
+                      )}
+                    </h3>
+                    {statement.date && (
+                      <time className="bill-item-meta" dateTime={statement.date}>
+                        {formatDay(statement.date)}
+                      </time>
+                    )}
+                    <p>{statement.summary}</p>
+                    <a
+                      className="bill-source-link"
+                      href={statement.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {statement.title} <BillIcon name="external" />
+                    </a>
+                  </article>
+                ))}
+              </BillSection>
+              <BillSection section={sections[3]}>
+                {bill.news.length === 0 && <p className="bill-empty">Sin noticias vinculadas.</p>}
+                {bill.news.map((item) => (
+                  <article className="bill-reference" key={item.url}>
+                    <h3>
+                      <a
+                        className="bill-source-link"
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {item.title} <BillIcon name="external" />
+                      </a>
+                    </h3>
+                    {item.date && (
+                      <time className="bill-item-meta" dateTime={item.date}>
+                        {formatDay(item.date)}
+                      </time>
+                    )}
+                    <p>{item.summary}</p>
+                  </article>
+                ))}
+              </BillSection>
+            </div>
+          </div>
         </>
       )}
     </article>
+  );
+}
+
+function VoteTotals({ vote }: { vote: BillVote }) {
+  const totals = [
+    { label: 'A favor', key: 'support', count: vote.totals.for },
+    { label: 'En contra', key: 'oppose', count: vote.totals.against },
+    { label: 'Abstenciones', key: 'abstain', count: vote.totals.abstentions },
+    { label: 'Dispensados', key: 'other', count: vote.totals.excused },
+  ];
+  return (
+    <div className="bill-vote-results">
+      <div className="vote-distribution-bar" aria-hidden="true">
+        {totals
+          .filter(({ count }) => count > 0)
+          .map(({ key, count }) => (
+            <span key={key} data-tone={key} style={{ flexGrow: count }} />
+          ))}
+      </div>
+      <dl className="bill-vote-totals">
+        {totals.map(({ label, key, count }) => (
+          <div key={key} data-tone={key}>
+            <dt>{label}</dt>
+            <dd>{count}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -183,9 +339,7 @@ function VoteHeading({ vote }: { vote: BillVote }) {
   return (
     <>
       <div className="vote-section-heading">
-        <h3>
-          {vote.label} · {vote.result}
-        </h3>
+        <h3>{vote.label}</h3>
         <button
           type="button"
           className="vote-guide-toggle"
@@ -196,6 +350,9 @@ function VoteHeading({ vote }: { vote: BillVote }) {
         >
           ?
         </button>
+        <p className="bill-vote-outcome" data-result={normalized(vote.result)}>
+          {vote.result}
+        </p>
       </div>
       <div id={detailsId} className="vote-guide" hidden={!expanded}>
         {explanation && <p>{explanation}</p>}
