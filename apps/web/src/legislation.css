@@ -26,13 +26,6 @@
   scroll-margin-top: 1rem;
 }
 
-.legislative-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
 .legislative-entry summary {
   cursor: pointer;
 }
@@ -201,21 +194,352 @@
   }
 }
 
+.bill-detail {
+  --bill-line: #dce8e2;
+  --bill-green: #0e694c;
+  --bill-text: #172c24;
+  max-width: 70rem;
+  color: var(--bill-text);
+}
+
+.bill-detail svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.bill-back,
+.bill-source-link,
+.bill-official-title summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: fit-content;
+  color: var(--bill-green);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.bill-back:hover,
+.bill-source-link:hover,
+.bill-official-title summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .bill-heading {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
+  padding: clamp(1.15rem, 4vw, 2.6rem);
+  border: 1px solid var(--bill-line);
+  border-radius: 1rem;
+  background: #edf6f1;
+}
+
+.bill-heading-reference {
+  margin: 0;
+  color: var(--bill-green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
 }
 
 .bill-heading h1 {
-  max-width: 45rem;
-  margin-block: 0.45rem 0.8rem;
-  font-size: clamp(1.45rem, 3.15vw, 2rem);
-  line-height: 1.27;
+  max-width: 58rem;
+  margin: 0.55rem 0 1.35rem;
+  font-size: clamp(1.55rem, 3.8vw, 2.5rem);
+  font-weight: 720;
+  line-height: 1.17;
+  letter-spacing: -0.026em;
   text-wrap: pretty;
 }
 
-.bill-official-title summary {
+.bill-introduction {
+  max-width: 48rem;
+  margin: -0.65rem 0 1.3rem;
+  color: #405b4e;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.bill-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.4rem;
+  max-width: 56rem;
+  margin: 0;
+  padding: 1rem 0;
+  border-block: 1px solid #d1e3da;
+}
+
+.bill-facts dt,
+.bill-item-meta {
+  color: #506a5e;
+  font-size: 0.82rem;
+}
+
+.bill-facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.bill-heading-actions {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.bill-official-title summary,
+.bill-party-details summary {
+  list-style: none;
   cursor: pointer;
-  width: fit-content;
+}
+
+.bill-official-title summary::-webkit-details-marker,
+.bill-party-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.bill-official-title[open] summary svg:last-child,
+.bill-party-details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.bill-official-title p {
+  max-width: 54rem;
+  margin: 0.55rem 0 0;
+}
+
+.bill-detail-layout {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+
+.bill-section-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  align-self: start;
+  padding: 0.35rem;
+  border: 1px solid var(--bill-line);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.bill-section-nav a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.25rem, 1vw, 0.55rem);
+  min-height: 2.65rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.bill-section-nav a:hover,
+.bill-section-nav a[aria-current] {
+  color: var(--bill-green);
+  background: #edf6f1;
+}
+
+.bill-section-nav svg {
+  color: var(--bill-green);
+}
+
+.bill-section-count {
+  color: #4b665a;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-detail-content {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.bill-detail-section {
+  min-width: 0;
+  padding: clamp(0.9rem, 2vw, 1.45rem);
+  border: 1px solid var(--bill-line);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.bill-detail-section,
+.bill-vote {
+  scroll-margin-top: calc(var(--nav-clearance, 6rem) + 0.75rem);
+}
+
+.bill-section-heading,
+.bill-party-details summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bill-section-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.bill-section-icon {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.55rem;
+  background: #edf6f1;
+  color: var(--bill-green);
+}
+
+.bill-vote,
+.bill-reference,
+.bill-empty {
+  margin: 0.85rem 0 0;
+}
+
+.bill-vote {
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  border: 1px solid var(--bill-line);
+  border-radius: 0.7rem;
+}
+
+.bill-vote:target {
+  border-color: #43866d;
+  box-shadow: 0 0 0 2px #d9eee3;
+}
+
+.bill-vote .vote-section-heading {
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.bill-vote h3,
+.bill-vote p,
+.bill-reference h3 {
+  margin: 0;
+}
+
+.bill-vote h3,
+.bill-reference h3 {
+  font-size: 1rem;
+}
+
+.bill-vote .bill-vote-outcome {
+  margin-inline-start: auto;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #f1f4f2;
+  color: #45594f;
+  font-size: 0.79rem;
+  font-weight: 650;
+}
+
+.bill-vote-outcome[data-result='aprobado'] {
+  background: #e7f5ec;
+  color: #145a3d;
+}
+
+.bill-vote-outcome[data-result='rechazado'] {
+  background: #faebec;
+  color: #912e37;
+}
+
+.bill-vote-results {
+  margin-top: 0.85rem;
+}
+
+.bill-vote-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.55rem 0 0.9rem;
+}
+
+.bill-vote-totals > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+  padding: 0.55rem;
+  border: 1px solid var(--bill-line);
+  border-radius: 0.45rem;
+}
+
+.bill-vote-totals dt {
+  color: #4b665a;
+  font-size: 0.77rem;
+  overflow-wrap: anywhere;
+}
+
+.bill-vote-totals dd {
+  margin: 0;
+  font-size: 1.23rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-party-details {
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #f2f7f4;
+}
+
+.bill-party-details summary {
+  min-height: 1.65rem;
+  color: var(--bill-green);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.bill-party-details summary svg:last-child {
+  margin-inline-start: auto;
+}
+
+.bill-reference {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bill-line);
+}
+
+.bill-reference p,
+.bill-vote .vote-guide p + p {
+  margin: 0.45rem 0 0;
+}
+
+.bill-reference > .bill-source-link {
+  margin-top: 0.55rem;
+}
+
+.bill-empty {
+  color: #506a5e;
+}
+
+@media (min-width: 56rem) {
+  .bill-detail-layout {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+
+  .bill-section-nav {
+    position: sticky;
+    top: calc(var(--nav-clearance, 6rem) + 0.75rem);
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
+  .bill-facts,
+  .bill-vote-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bill-facts > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .bill-timeline {
@@ -223,7 +547,7 @@
 }
 
 .timeline-preview {
-  height: 9rem;
+  height: 10rem;
   overflow-y: auto;
   padding: 0.85rem 1rem;
   background: #f3f7f5;
@@ -466,16 +790,16 @@
   flex-basis: 0;
 }
 
-.vote-breakdown [data-tone='support'] {
+:is(.vote-breakdown, .bill-vote-results) [data-tone='support'] {
   --vote-color: #248457;
 }
-.vote-breakdown [data-tone='abstain'] {
+:is(.vote-breakdown, .bill-vote-results) [data-tone='abstain'] {
   --vote-color: #dfb039;
 }
-.vote-breakdown [data-tone='oppose'] {
+:is(.vote-breakdown, .bill-vote-results) [data-tone='oppose'] {
   --vote-color: #c74750;
 }
-.vote-breakdown [data-tone='other'] {
+:is(.vote-breakdown, .bill-vote-results) [data-tone='other'] {
   --vote-color: #869490;
 }
 
