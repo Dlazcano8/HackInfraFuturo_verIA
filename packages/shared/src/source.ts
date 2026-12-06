@@ -8,6 +8,7 @@ export const SOURCE_KINDS = [
   'news',
   'poll',
   'wiki',
+  'statement',
 ] as const;
 
 export type SourceKind = (typeof SOURCE_KINDS)[number];
@@ -65,6 +66,13 @@ const wikiSchema = sourceBaseSchema.extend({
   pageTitle: z.string().min(1),
 });
 
+const statementSchema = sourceBaseSchema.extend({
+  kind: z.literal('statement'),
+  personId: z.string().uuid(),
+  speaker: z.string().min(1),
+  role: z.string().optional(),
+});
+
 export const sourceSchemas = {
   law: lawSchema,
   ministry_doc: ministryDocSchema,
@@ -73,6 +81,7 @@ export const sourceSchemas = {
   news: newsSchema,
   poll: pollSchema,
   wiki: wikiSchema,
+  statement: statementSchema,
 } as const;
 
 export type SourceMap = {
@@ -83,6 +92,7 @@ export type SourceMap = {
   news: z.infer<typeof newsSchema>;
   poll: z.infer<typeof pollSchema>;
   wiki: z.infer<typeof wikiSchema>;
+  statement: z.infer<typeof statementSchema>;
 };
 
 export type Source = SourceMap[SourceKind];
@@ -95,4 +105,5 @@ export const sourceSchema = z.discriminatedUnion('kind', [
   newsSchema,
   pollSchema,
   wikiSchema,
+  statementSchema,
 ]);

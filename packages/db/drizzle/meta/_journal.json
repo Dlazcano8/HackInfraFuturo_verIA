@@ -29,6 +29,20 @@
       "when": 1764983600000,
       "tag": "0003_party_program_emphasis",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1764987200000,
+      "tag": "0004_statement_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1764990800000,
+      "tag": "0005_statement_indexes",
+      "breakpoints": true
     }
   ]
 }

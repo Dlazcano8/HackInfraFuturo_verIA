@@ -118,7 +118,7 @@ Documento / pieza de evidencia dentro de una KB.
 
 `source_kind` (`@veria/shared` → `SOURCE_KINDS`):
 
-`law` · `ministry_doc` · `serve_record` · `chamber_session` · `news` · `poll` · `wiki`
+`law` · `ministry_doc` · `serve_record` · `chamber_session` · `news` · `poll` · `wiki` · `statement`
 
 Seed: `data/processed/sources.json`
 
@@ -132,7 +132,21 @@ Fragmentos para retrieval / embeddings.
 | `content` | text | |
 | `embedding` | vector(1024)? | pgvector; en `/dev` se omite el vector |
 
-Hoy el seed **no** popula chunks (tabla lista para cablear ingest/embeddings).
+Hoy el seed de demo **no** popula chunks. Las declaraciones de voz sí escriben un chunk por oración, con embedding de 1024 dimensiones.
+
+Índices de retrieval (migración `0005_statement_indexes`):
+
+- GIN sobre `to_tsvector('spanish', content)` para la búsqueda de texto que usan los agentes.
+- B-tree de `metadata->>'personId'` para filtrar por político sin recorrer toda la KB.
+- HNSW sobre `embedding` (`vector_cosine_ops`) para el vecino más cercano.
+
+#### Declaraciones (`kind = statement`)
+
+KB propia: `kb-declaraciones`. No se mezcla con `kb-noticias-cl`.
+
+Cada clic en **Guardar declaración** inserta una `source` nueva (no pisa la anterior). `body` es la transcripción de las oraciones ya cerradas. `metadata` guarda `personId`, `nombre` y `cargo`. `authority_tier` es 2: se puede citar y usar como evidencia, por debajo de una ley.
+
+`POST /declarations` con `{ personId, nombre, cargo, sentences }`. El chat del político (`mode: politico` y `personId`, también `/chat?personId=`) pone esas declaraciones antes que las noticias. El chat general solo las recupera si la pregunta nombra a la persona.
 
 ---
 

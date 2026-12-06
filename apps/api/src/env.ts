@@ -21,6 +21,8 @@ const envSchema = z.object({
   VERIA_MODEL_FAST: z.string().optional(),
   EMBEDDING_PROVIDER: z.string().default('placeholder'),
   EMBEDDING_API_KEY: z.string().optional(),
+  /** ElevenLabs speech-to-text. Vacío = POST /stt/token responde 503. */
+  ELEVENLABS_API_KEY: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -50,6 +52,11 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): Env {
     if (env.LLM_PROVIDER === 'velum' && !env.VELUM_API_KEY) {
       console.warn(
         'WARN: VELUM_API_KEY is not set. API will start, but LLM agents will fail until you add it in Render.',
+      );
+    }
+    if (!env.ELEVENLABS_API_KEY?.trim()) {
+      console.warn(
+        'WARN: ELEVENLABS_API_KEY is not set. POST /stt/token will return 503 until you add it in Render.',
       );
     }
   }

@@ -1,7 +1,32 @@
 import cors from '@fastify/cors';
-import { chat, judgeEvidence, models, resetLlmClient, searchKb, verifyChatMessage } from '@veria/agents';
-import { CHILE_NEWS_KB_ID, createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
-import type { Persona } from '@veria/shared';
+import {
+  assembleChatEvidence,
+  chat,
+  classifySentence,
+  createEmbeddingProvider,
+  declarationTitle,
+  judgeEvidence,
+  models,
+  personIdsNamed,
+  resetLlmClient,
+  screenSentence,
+  searchKb,
+  suggestSentenceSource,
+  verifyChatMessage,
+} from '@veria/agents';
+import {
+  CHILE_NEWS_KB_ID,
+  createDb,
+  findStatements,
+  kbs,
+  mergeHits,
+  persons,
+  recentStatements,
+  sanityCounters,
+  saveDeclaration,
+  sources,
+} from '@veria/db';
+import type { Persona, SentenceScreen } from '@veria/shared';
 import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
@@ -15,6 +40,20 @@ import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
 import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
 import type { Env } from './env.js';
 import { formatError } from './errors.js';
+import { elevenLabsApiKey, requestSttToken } from './stt.js';
+
+export type AppDeps = {
+  fetch?: typeof fetch;
+  screenSentence?: (text: string) => Promise<SentenceScreen>;
+  classifySentence?: (text: string) => Promise<boolean>;
+  suggestSentenceSource?: (text: string) => Promise<string>;
+  saveDeclaration?: (input: {
+    personId: string;
+    nombre: string;
+    cargo: string;
+    sentences: string[];
+  }) => Promise<{ id: string; title: string }>;
+};
 
 const SANITY_PERSON_ID = '22222222-2222-2222-2222-222222222222';
 const SANITY_COUNTER_ID = 'demo';
@@ -42,7 +81,7 @@ function resolveKbsDir(): string {
   return path.resolve(__dirname, '../../../data/kbs');
 }
 
-export async function buildApp(env: Env): Promise<FastifyInstance> {
+export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyInstance> {
   const app = Fastify({
     logger: {
       level: env.NODE_ENV === 'production' ? 'info' : 'debug',
@@ -52,6 +91,7 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
         'MISTRAL_API_KEY',
         'VELUM_API_KEY',
         'EMBEDDING_API_KEY',
+        'ELEVENLABS_API_KEY',
       ],
     },
   });
@@ -391,6 +431,107 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
     return reply.send(persona);
   });
 
+  app.post('/stt/token', async (_req, reply) => {
+    const apiKey = elevenLabsApiKey(env);
+    if (!apiKey) {
+      return reply.status(503).send({
+        error: 'ELEVENLABS_API_KEY no está configurada. La transcripción en vivo queda deshabilitada.',
+      });
+    }
+
+    const result = await requestSttToken(apiKey, deps.fetch ?? fetch);
+    if (!result.ok) return reply.status(502).send({ error: result.error });
+    reply.header('Cache-Control', 'no-store');
+    return reply.send({ token: result.token });
+  });
+
+  const sentenceBodySchema = z.object({
+    text: z.string().trim().min(1).max(1000),
+  });
+
+  app.post('/sentences/screen', async (req, reply) => {
+    const body = sentenceBodySchema.safeParse(req.body);
+    if (!body.success) {
+      return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
+    }
+    try {
+      const result = await (deps.screenSentence ?? screenSentence)(body.data.text);
+      return reply.send(result);
+    } catch {
+      return reply.status(502).send({ error: 'No se pudo clasificar la oración.' });
+    }
+  });
+
+  app.post('/sentences/check', async (req, reply) => {
+    const body = sentenceBodySchema.safeParse(req.body);
+    if (!body.success) {
+      return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
+    }
+    try {
+      const checkable = await (deps.classifySentence ?? classifySentence)(body.data.text);
+      return reply.send({ checkable });
+    } catch {
+      return reply.status(502).send({ error: 'No se pudo clasificar la oración.' });
+    }
+  });
+
+  app.post('/sentences/source', async (req, reply) => {
+    const body = sentenceBodySchema.safeParse(req.body);
+    if (!body.success) {
+      return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
+    }
+    try {
+      const source = await (deps.suggestSentenceSource ?? suggestSentenceSource)(body.data.text);
+      return reply.send({ source });
+    } catch {
+      return reply.status(502).send({ error: 'No se pudo elegir la fuente.' });
+    }
+  });
+
+  async function storeSpokenDeclaration(input: {
+    personId: string;
+    nombre: string;
+    cargo: string;
+    sentences: string[];
+  }): Promise<{ id: string; title: string }> {
+    const publishedAt = new Date();
+    const id = `decl-${randomUUID()}`;
+    const title = declarationTitle(input.nombre, publishedAt);
+    const embeddings = await createEmbeddingProvider().embed(input.sentences);
+    const { db, sql } = createDb(env.DATABASE_URL!);
+    try {
+      await saveDeclaration(db, { ...input, id, title, embeddings, publishedAt });
+      return { id, title };
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  }
+
+  const declarationBodySchema = z.object({
+    personId: z.string().uuid(),
+    nombre: z.string().trim().min(1).max(200),
+    cargo: z.string().trim().min(1).max(200),
+    sentences: z.array(z.string().trim().min(1).max(2000)).min(1).max(200),
+  });
+
+  app.post('/declarations', async (req, reply) => {
+    const body = declarationBodySchema.safeParse(req.body);
+    if (!body.success) {
+      return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
+    }
+    if (!env.DATABASE_URL && !deps.saveDeclaration) {
+      return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
+    }
+    try {
+      const saved = deps.saveDeclaration
+        ? await deps.saveDeclaration(body.data)
+        : await storeSpokenDeclaration(body.data);
+      return reply.send(saved);
+    } catch {
+      return reply.status(502).send({ error: 'No se pudo guardar la declaración.' });
+    }
+  });
+
   app.post('/chat', async (req, reply) => {
     const body = chatBodySchema.safeParse(req.body);
     if (!body.success) {
@@ -403,12 +544,27 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
     }
     const { db, sql } = createDb(env.DATABASE_URL);
     try {
+      const people = await db.select({ id: persons.id, nombre: persons.nombre }).from(persons);
       const answer = await verifyChatMessage(
         { message, ...(previousClaim ? { previousClaim } : {}) },
-        (query) => searchKb({ query }, db),
+        async (query) => {
+          const speakerIds =
+            mode === 'politico' && personId ? [personId] : personIdsNamed(`${message}\n${query}`, people);
+          const statements = speakerIds.length
+            ? await loadStatements(db, {
+                query,
+                personIds: speakerIds,
+                recentPersonId: mode === 'politico' ? personId : undefined,
+              })
+            : [];
+          const news = await searchKb({ query }, db);
+          return assembleChatEvidence({ mode, statements, news });
+        },
       );
       return reply.send({ mode, personId: personId ?? null, ...answer });
-    } catch {
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'unknown';
+      req.log.error({ message }, 'chat failed');
       return reply.status(502).send({ error: 'No se pudo verificar la información. Intenta de nuevo.' });
     } finally {
       await sql.end({ timeout: 5 });
@@ -460,4 +616,26 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
   });
 
   return app;
+}
+
+async function loadStatements(
+  db: ReturnType<typeof createDb>['db'],
+  args: { query: string; personIds: string[]; recentPersonId?: string },
+) {
+  let embedding: number[] | undefined;
+  try {
+    const [vector] = await createEmbeddingProvider().embed([args.query]);
+    embedding = vector;
+  } catch {
+    embedding = undefined;
+  }
+  const found = await findStatements(db, {
+    query: args.query,
+    personIds: args.personIds,
+    ...(embedding ? { embedding } : {}),
+    limit: 5,
+  });
+  if (!args.recentPersonId) return found;
+  const recent = await recentStatements(db, args.recentPersonId, 6);
+  return mergeHits(found, recent, 8);
 }

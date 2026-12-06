@@ -45,6 +45,8 @@ export {
 } from './orchestrator/index.js';
 
 export { extractClaims, type ExtractorInput } from './agents/extractor.js';
+export { classifySentence, screenSentence, suggestSentenceSource } from './agents/sentence-screen.js';
+export { assembleChatEvidence, declarationTitle, foldName, personIdsNamed, type NamedPerson } from './declarations.js';
 export { analyzeNews } from './agents/news.js';
 export { verifyChatMessage } from './agents/verification-chat.js';
 export { gatherEvidence, type EvidenceInput, type EvidenceResult } from './agents/evidence.js';

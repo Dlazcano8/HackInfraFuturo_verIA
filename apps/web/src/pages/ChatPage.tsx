@@ -5,6 +5,7 @@ import {
   type VerdictLabel,
 } from '@veria/shared';
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
 const example =
@@ -19,6 +20,11 @@ const verdictText: Record<VerdictLabel, string> = {
 };
 
 export function ChatPage() {
+  const [params] = useSearchParams();
+  const personParam = params.get('personId') ?? '';
+  const personId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(personParam)
+    ? personParam
+    : undefined;
   const [turns, setTurns] = useState<{ message: string; answer: VerificationChatResponse }[]>([]);
   const [draft, setDraft] = useState('');
   const [previousClaim, setPreviousClaim] = useState<string>();
@@ -36,7 +42,11 @@ export function ChatPage() {
       const response = await fetch(`${apiBase}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, previousClaim }),
+        body: JSON.stringify({
+          message,
+          previousClaim,
+          ...(personId ? { mode: 'politico', personId } : {}),
+        }),
       });
       const data: unknown = await response.json();
       if (!response.ok) {
@@ -85,11 +95,15 @@ export function ChatPage() {
               )}
               {answer.sources.length > 0 && (
                 <ul aria-label="Fuentes">
-                  {answer.sources.map(({ title, url }) => (
-                    <li key={url}>
-                      <a href={url} target="_blank" rel="noreferrer">
-                        {title}
-                      </a>
+                  {answer.sources.map(({ title, url }, sourceIndex) => (
+                    <li key={`${title}-${sourceIndex}`}>
+                      {url ? (
+                        <a href={url} target="_blank" rel="noreferrer">
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
                     </li>
                   ))}
                 </ul>

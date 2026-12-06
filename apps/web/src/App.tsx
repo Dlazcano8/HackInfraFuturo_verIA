@@ -10,6 +10,7 @@ import { PoliticoPage } from './pages/PoliticoPage';
 import { PoliticosPage } from './pages/PoliticosPage';
 import { RedesPage } from './pages/RedesPage';
 import { SanityCheckPage } from './pages/SanityCheckPage';
+import { VozPage } from './pages/VozPage';
 
 function PoliticoRedirect() {
   const { id } = useParams();
@@ -28,6 +29,7 @@ export function App() {
         <Route path="politicos/:id" element={<PoliticoPage />} />
         <Route path="politico/:id" element={<PoliticoRedirect />} />
         <Route path="chat" element={<ChatPage />} />
+        <Route path="voz" element={<VozPage />} />
         <Route path="redes" element={<RedesPage />} />
         <Route path="encuesta" element={<EncuestaPage />} />
         <Route path="sanity-check" element={<SanityCheckPage />} />

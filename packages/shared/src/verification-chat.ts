@@ -12,7 +12,7 @@ export const verificationChatResponseSchema = z.object({
       missingEvidence: z.string().min(1),
     })
     .optional(),
-  sources: z.array(z.object({ title: z.string(), url: z.string().url() })),
+  sources: z.array(z.object({ title: z.string().min(1), url: z.string().url().nullable() })),
 });
 
 export type VerificationChatResponse = z.infer<typeof verificationChatResponseSchema>;
