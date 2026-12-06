@@ -1,10 +1,12 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createVelumClient } from '../../packages/agents/dist/index.js';
 import { createDb, readSessionStatements, replaceSessionStatements } from '../../packages/db/dist/index.js';
 import { laborParlamentariaUrl, reviewSessionTranscript, sessionUrlsToImport } from './session-transcript.mjs';
 
 const catalog = process.argv.includes('--catalogo');
 const skipExisting = process.argv.includes('--si-falta');
+const snapshot = process.argv.includes('--snapshot');
+const snapshotFile = new URL('../../data/processed/sesiones-declaraciones-cl.json', import.meta.url);
 const pageUrl = process.argv.find((arg) => arg.startsWith('--url='))?.slice('--url='.length);
 if (!catalog && !pageUrl) {
   throw new Error('Indicá --url=https://www.bcn.cl/laborparlamentaria/documento?id=… o --catalogo.');
@@ -42,6 +44,7 @@ try {
       await readFile(new URL('../../data/processed/cl-persons.json', import.meta.url), 'utf8'),
     );
     const client = createVelumClient();
+    const saved = [];
     for (const url of urls) {
       const response = await fetch(url, {
         signal: AbortSignal.timeout(30_000),
@@ -55,12 +58,18 @@ try {
         batchSize: 4,
         chat: (messages) => client.chat(messages, { model: 'fast', temperature: 0, maxTokens: 4096 }),
       });
+      const drafts = statements.map((statement) => ({
+        ...statement,
+        publishedAt: statement.date ? new Date(`${statement.date}T15:00:00.000Z`).toISOString() : null,
+      }));
+      saved.push(...drafts);
+      if (snapshot) await writeFile(snapshotFile, `${JSON.stringify(saved, null, 2)}\n`);
       await replaceSessionStatements(
         connection.db,
         session.documentId,
-        statements.map((statement) => ({
+        drafts.map((statement) => ({
           ...statement,
-          publishedAt: statement.date ? new Date(`${statement.date}T15:00:00.000Z`) : null,
+          publishedAt: statement.publishedAt ? new Date(statement.publishedAt) : null,
         })),
       );
       console.log(

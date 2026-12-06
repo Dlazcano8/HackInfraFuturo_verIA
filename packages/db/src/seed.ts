@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { storeBill } from './bills.js';
+import { replaceSessionStatements, type SessionStatementDraft } from './statements.js';
 import { createDb } from './client.js';
 import { indexCongressAttendance } from './attendance.js';
 import { storePollEdition } from './polls.js';
@@ -317,6 +318,7 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await seedPolls(databaseUrl);
   await seedBills(databaseUrl);
   await seedNewsSnapshot(databaseUrl);
+  await seedSessionStatements(databaseUrl);
 }
 
 async function seedNewsSnapshot(databaseUrl: string): Promise<void> {
@@ -422,6 +424,42 @@ async function main(): Promise<void> {
   await seedPolls(databaseUrl);
   await seedBills(databaseUrl);
   await seedNewsSnapshot(databaseUrl);
+  await seedSessionStatements(databaseUrl);
+}
+
+async function seedSessionStatements(databaseUrl: string): Promise<void> {
+  const file = path.join(resolveProcessedDir(), 'sesiones-declaraciones-cl.json');
+  let raw: string;
+  try {
+    raw = await fs.readFile(file, 'utf8');
+  } catch {
+    console.log('Sin snapshot de intervenciones de sala.');
+    return;
+  }
+  const parsed = JSON.parse(raw) as Array<Omit<SessionStatementDraft, 'publishedAt'> & { publishedAt: string | null }>;
+  if (!Array.isArray(parsed) || !parsed.length) {
+    console.log('El snapshot de intervenciones de sala está vacío.');
+    return;
+  }
+  const byDocument = new Map<string, SessionStatementDraft[]>();
+  for (const row of parsed) {
+    const documentId = row.session?.documentId;
+    if (!documentId) continue;
+    const drafts = byDocument.get(documentId) ?? [];
+    drafts.push({ ...row, publishedAt: row.publishedAt ? new Date(row.publishedAt) : null });
+    byDocument.set(documentId, drafts);
+  }
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    let count = 0;
+    for (const [documentId, drafts] of byDocument) {
+      await replaceSessionStatements(db, documentId, drafts);
+      count += drafts.length;
+    }
+    console.log(`Intervenciones de sala incorporadas: ${count}.`);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 const isDirectRun =

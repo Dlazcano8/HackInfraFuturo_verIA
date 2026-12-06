@@ -1,5 +1,6 @@
 import { config as loadDotenv } from 'dotenv';
-import { ensureMigratedAndSeeded } from '@veria/db';
+import { createDb, ensureMigratedAndSeeded, sanityCounters } from '@veria/db';
+import { eq } from 'drizzle-orm';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,11 +33,27 @@ async function main(): Promise<void> {
   indexSessionsOnDeploy(rootDir);
 }
 
+const SESSION_IMPORT_ONCE = 'once-sesion-bcn';
+
 function indexSessionsOnDeploy(repoRoot: string): void {
   if (process.env.RENDER !== 'true') return;
-  if (!process.env.DATABASE_URL || !process.env.VELUM_API_KEY) {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl || !process.env.VELUM_API_KEY) {
     console.warn('WARN: deploy sin DATABASE_URL o VELUM_API_KEY; no se indexan las sesiones de la BCN.');
     return;
+  }
+  void runSessionImportOnce(repoRoot, databaseUrl);
+}
+
+async function runSessionImportOnce(repoRoot: string, databaseUrl: string): Promise<void> {
+  try {
+    if (await sessionImportAlreadyRan(databaseUrl)) {
+      console.log('La indexación de sesiones de la BCN ya corrió. Este deploy no la repite.');
+      return;
+    }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn(`WARN: no pude leer la marca de la indexación (${message}). Se intenta igual.`);
   }
   const child = spawn(process.execPath, ['scripts/ingest/run-session.mjs', '--catalogo', '--si-falta'], {
     cwd: repoRoot,
@@ -44,7 +61,38 @@ function indexSessionsOnDeploy(repoRoot: string): void {
     env: process.env,
   });
   child.on('error', (err) => console.warn(`WARN: no partió la indexación de sesiones (${err.message}).`));
-  child.on('exit', (code) => console.log(`Indexación de sesiones de la BCN terminó con código ${code ?? 'sin código'}.`));
+  child.on('exit', (code) => {
+    console.log(`Indexación de sesiones de la BCN terminó con código ${code ?? 'sin código'}.`);
+    if (code !== 0) return;
+    void markSessionImportDone(databaseUrl);
+  });
+}
+
+async function sessionImportAlreadyRan(databaseUrl: string): Promise<boolean> {
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    const rows = await db
+      .select({ id: sanityCounters.id })
+      .from(sanityCounters)
+      .where(eq(sanityCounters.id, SESSION_IMPORT_ONCE))
+      .limit(1);
+    return rows.length > 0;
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
+
+async function markSessionImportDone(databaseUrl: string): Promise<void> {
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    await db.insert(sanityCounters).values({ id: SESSION_IMPORT_ONCE, value: 1 }).onConflictDoNothing();
+    console.log('Indexación de sesiones marcada como hecha. Los próximos deploys no la repiten.');
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn(`WARN: la indexación terminó, pero no quedó marcada (${message}).`);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 main().catch((err: unknown) => {
