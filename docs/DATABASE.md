@@ -55,7 +55,7 @@ Las fuentes oficiales curadas se versionan en `data/processed/sources-oficiales-
 
 La muestra de X se versiona en `data/processed/publicaciones-x-cl.json`. Cada registro vincula el ID de la publicación con el UUID de la persona e incluye fecha, cuenta, resumen y una referencia de verificación. El arranque y `pnpm db:seed` indexan estos resúmenes como `social_post` con ID `x-<postId>`. El perfil los consulta mediante `GET /politicos/:id/publicaciones`. Una publicación sirve para atribuir lo que publicó la cuenta. Para comprobar los hechos se usan fuentes independientes, como la votación 52944 de la Cámara para el caso de Meza. Este catálogo es curado y se puede cargar sin un token de X.
 
-La asistencia a sesiones de sala de diputados y senadores se versiona en `data/processed/asistencias-congreso-cl.json`. Se recolecta desde las páginas de Ficha Pública (`/persona/<slug>/asistencia`), con respaldo del JSON abierto de Congreso Visible. Cada ficha guarda presente, justificados, ausentes, tasa, detalle mensual y justificaciones. El arranque y `pnpm db:seed` la indexan como `serve_record` con ID `asistencia-<personId>` y `metadata.contentType = attendance`. El perfil la muestra con `GET /politicos/:id/asistencias`. Los agentes pueden leerla con la tool `get_attendance` o al buscar `serve_record` en la KB. Recargar con `pnpm kb:import:attendance`.
+La asistencia a sesiones de sala de diputados y senadores se versiona en `data/processed/asistencias-congreso-cl.json`. Se recolecta desde las páginas de Ficha Pública (`/persona/<slug>/asistencia`), con respaldo del JSON abierto de Congreso Visible. Cada ficha guarda presente, justificados, ausentes, tasa, detalle mensual y justificaciones. El arranque y `pnpm db:seed` la indexan como `serve_record` con ID `asistencia-<personId>` y `metadata.contentType = attendance`. El perfil la muestra con `GET /politicos/:id/asistencias`. Los agentes leen una ficha con `get_attendance` y, en chat general o de perfil, cuando la pregunta pide rankings o “más/menos inasistencias”, usan `rank_attendance` / `loadAttendanceRankingEvidence` sobre el catálogo (totales o último mes). Recargar con `pnpm kb:import:attendance`.
 
 ### Demo de la API de X
 
@@ -69,9 +69,15 @@ Tras aplicar las migraciones, configura `DATABASE_URL` y `VELUM_API_KEY` en `.en
 
 ### Respaldo web en Voz
 
-Configura `FIRECRAWL_API_KEY` en el entorno de la API para habilitar el respaldo web de `POST /sentences/factcheck`. Cuando la KB no alcanza, la API envía una consulta de texto a Firecrawl, limitada a fuentes oficiales chilenas, y extrae hasta dos páginas por afirmación con un presupuesto total de ocho segundos para la búsqueda y extracción. El juez contrasta esos fragmentos con la evidencia indexada. Un dicho anterior requiere evidencia atribuible a la persona y, si la evidencia no alcanza, el resultado es **No verificable**.
+Configura `FIRECRAWL_API_KEY` en el entorno de la API. En Voz, chat general y chat de perfil, el switch **Permite buscar en la web** envía `allowWebSearch: true` (`POST /sentences/factcheck` o `POST /chat`). El orden es KB primero; si el juez deja la afirmación incompleta / no verificable y el flag está activo, corre el pipeline único de Firecrawl:
 
-Una fuente web citada en un veredicto respaldado se guarda con su URL, título, fecha de publicación si está disponible y el fragmento utilizado. Se escribe en `sources` y `source_chunks` de `kb-noticias-cl` con `metadata.ingestedBy = firecrawl` y la fecha de recuperación. El ID se deriva de la URL normalizada y del fragmento, de modo que repetir la ingesta no duplica la misma evidencia. Voz puede recuperar esos fragmentos aunque el clasificador haya seleccionado otro tipo de fuente.
+1. LLM (`VERIA_MODEL_FAST` / Velum) define el **objetivo** de investigación y la query de búsqueda.
+2. Firecrawl busca y scrapea hasta dos páginas.
+3. El mismo LLM lee cada página (infoboxes incluidos) y extrae evidencia alineada al objetivo; si no aporta, se descarta.
+
+Si no queda evidencia usable, el veredicto sigue incompleto.
+
+Una fuente web citada en un veredicto respaldado se indexa en `sources` / `source_chunks` de `kb-noticias-cl` con el `kind` correcto (`law` / `chamber_session` / `ministry_doc` para dominios oficiales; `news` para el resto), `authority_tier` acorde, `metadata.ingestedBy = firecrawl` y `retrievedAt`. Las leyes y documentos ministeriales no llevan `personId`. Noticias y sesiones pueden guardar `personId` / `nombre` si hay político seleccionado. El ID se deriva de la URL normalizada y del fragmento (reingesta sin duplicar). Si el scrapeo no cierra el veredicto, no se indexa.
 
 La pantalla de Voz solicita `application/x-ndjson` para recibir el estado **Buscando fuentes en la web…** y el resultado en la misma conexión. Los clientes que solicitan JSON reciben el resultado final.
 

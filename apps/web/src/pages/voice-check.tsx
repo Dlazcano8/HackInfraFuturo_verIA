@@ -40,6 +40,7 @@ export type LiveSentence = {
 export type SpokenSpeaker = {
   personId?: string;
   speakerName?: string;
+  allowWebSearch?: boolean;
 };
 
 async function factcheckLive(
@@ -55,6 +56,7 @@ async function factcheckLive(
         text,
         ...(speaker.personId ? { personId: speaker.personId } : {}),
         ...(speaker.speakerName ? { speakerName: speaker.speakerName } : {}),
+        allowWebSearch: speaker.allowWebSearch === true,
       }),
     });
     if (!response.ok) {
