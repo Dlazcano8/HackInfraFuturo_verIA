@@ -15,7 +15,8 @@ const kb = { id: 'kb-proyectos-cl', nombre: 'Proyectos de ley de Chile' };
 
 function voteText(vote: BillVote) {
   const { for: yes, against, abstentions, excused } = vote.totals;
-  return `${vote.chamber}, ${vote.date}. ${vote.label}. ${vote.subject}. Resultado: ${vote.result}. ${yes} a favor, ${against} en contra, ${abstentions} abstenciones y ${excused} dispensados.`;
+  const result = vote.result.startsWith('Resultado no informado') ? vote.result : `Resultado: ${vote.result}`;
+  return `${vote.chamber}, ${vote.date}. ${vote.label}. ${vote.subject}. ${result}. Detalle nominal publicado: ${yes} a favor, ${against} en contra, ${abstentions} abstenciones y ${excused} dispensados.`;
 }
 
 export function storeBill(db: Db, bill: Bill, refresh = false) {
@@ -104,6 +105,11 @@ export function billEvidence(bills: Bill[], query: string, personIds: string[] =
     ...query.matchAll(/\b(\d{2})[.\s]?(\d{3})\s*-\s*(\d{2})\b|\b(\d{3,6})\s*-\s*(\d{2})\b/g),
   ].map(([, a, b, c, d, e]) => (a ? `${a}${b}-${c}` : `${d}-${e}`));
   const words = keywords(query);
+  const asksParty =
+    /partido|bancada|dividi[oó]|republican|frente amplio|\budi\b|\bpc\b|\bprep\b|\bppd\b|\brn\b/i.test(
+      query,
+    );
+  const chamber = /\bsenado\b/i.test(query) && !/\bc[aá]mara\b/i.test(query) ? 'Senado' : null;
   const wantsList =
     !identifiers.length &&
     !personIds.length &&
@@ -162,7 +168,9 @@ export function billEvidence(bills: Bill[], query: string, personIds: string[] =
         )}. ${bill.votes.length ? 'Votaciones registradas: ' + bill.votes.length : 'Sin votaciones nominales registradas en nuestra fuente'}.`,
     );
     if (wantsList) continue;
-    const latest = [...bill.votes].sort((a, b) => b.date.localeCompare(a.date));
+    const latest = bill.votes
+      .filter((vote) => !chamber || vote.chamber === chamber)
+      .sort((a, b) => b.date.localeCompare(a.date));
     const preferred = /\ben general\b|votaci[oó]n general/i.test(query)
       ? 'general'
       : /\ben particular\b|art[ií]culo/i.test(query)
@@ -175,13 +183,15 @@ export function billEvidence(bills: Bill[], query: string, personIds: string[] =
         ]
       : latest;
     for (const vote of votes.slice(0, 6)) {
-      const totals = groupBillBallots(vote.ballots).map(
-        ({ partyCode, partyName, counts }) =>
-          `${partyName ? `${partyName} (${partyCode})` : (partyCode ?? 'Partido sin confirmar')}: ${counts
-            .filter(({ count }) => count)
-            .map(({ option, count }) => `${option} ${count}`)
-            .join(', ')}`,
-      );
+      const totals = asksParty
+        ? groupBillBallots(vote.ballots).map(
+            ({ partyCode, partyName, counts }) =>
+              `${partyName ? `${partyName} (${partyCode})` : (partyCode ?? 'Partido sin confirmar')}: ${counts
+                .filter(({ count }) => count)
+                .map(({ option, count }) => `${option} ${count}`)
+                .join(', ')}`,
+          )
+        : [];
       const individual = vote.ballots
         .filter(({ personId }) => personId && personIds.includes(personId))
         .map(
@@ -198,8 +208,7 @@ export function billEvidence(bills: Bill[], query: string, personIds: string[] =
           voteText(vote),
           vote.sourceLabel,
           ...individual,
-          'Votos registrados agrupados por partido:',
-          ...totals,
+          ...(totals.length ? ['Votos registrados agrupados por partido:', ...totals] : []),
           ...(personIds.length && !individual.length
             ? ['El registro no consigna voto para las personas consultadas.']
             : []),

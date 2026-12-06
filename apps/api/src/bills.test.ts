@@ -40,3 +40,13 @@ test('un proyecto sin votos y una consulta sobre otro boletín no crean evidenci
   assert(hits.some(({ content }) => content.includes('Sin votaciones nominales')));
   assert(!hits.some(({ sourceId }) => sourceId.startsWith('votacion-')));
 });
+
+test('acota la evidencia de un voto al Senado y conserva el desglose cuando piden el partido', async () => {
+  const projects = await bills();
+  const senate = billEvidence(projects, '¿Cuántos votos a favor tuvo en el Senado el 18189-14?');
+  assert(senate.some(({ sourceId, content }) => sourceId === 'votacion-senado-2394' && content.includes('44 a favor')));
+  assert(!senate.some(({ sourceId }) => sourceId.startsWith('votacion-camara-')));
+  assert(!senate.some(({ content }) => content.includes('agrupados por partido')));
+  const party = billEvidence(projects, '¿Cómo votó el Partido Republicano en el 16397-15?');
+  assert(party.some(({ content }) => content.includes('agrupados por partido') && content.includes('(PREP)')));
+});
