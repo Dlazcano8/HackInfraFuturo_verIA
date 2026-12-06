@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readAffiliations, readVote, discoverChamberBills } from './bills.mjs';
-import { readSenateVote, senateVoteLinks } from './bills-senate.mjs';
+import {
+  linkChamberProfiles,
+  readAffiliations,
+  readVote,
+  discoverChamberBills,
+  readChamberBill,
+} from './bills.mjs';
+import { readSenateVote, refreshSenateVotes, senateVoteLinks } from './bills-senate.mjs';
 import { citedBillNews, discoverBillNews, mergeBillNews } from './bill-news.mjs';
 
 const affiliationXml = `<DiputadosPeriodoColeccion><DiputadoPeriodo><Diputado><Id>23</Id><Militancias>
@@ -13,6 +19,29 @@ const member = (id, option) =>
   `<Voto><Diputado><Id>${id}</Id><Nombre>Persona</Nombre></Diputado><OpcionVoto>${option}</OpcionVoto></Voto>`;
 const voteXml = (date, votes) =>
   `<Votacion><Id>12</Id><Fecha>${date}</Fecha><Resultado>Aprobado</Resultado><TotalSi>1</TotalSi><TotalNo>0</TotalNo><TotalAbstencion>0</TotalAbstencion><TotalDispensado>0</TotalDispensado><Votos>${votes}</Votos></Votacion>`;
+
+test('vincula votos históricos a perfiles actuales y omite coincidencias no inequívocas', () => {
+  const ballots = [
+    { legislatorId: '12', name: 'ANA PÉREZ MORA' },
+    { legislatorId: '13', name: 'Juan Soto Díaz' },
+    { legislatorId: '14', name: 'Luisa Rojas Vera' },
+    { legislatorId: '15', name: 'Sin perfil en nómina' },
+    { legislatorId: '16', name: 'Elena Silva Ríos' },
+    { legislatorId: '17', name: 'Elena Silva Ríos' },
+  ];
+  const roster = [
+    { id: 'ana', nombre: 'Ana Pérez Mora', external_ids: { rol: 'senador' } },
+    { id: 'juan1', nombre: 'Juan Soto Díaz' },
+    { id: 'juan2', nombre: 'Juan Soto Díaz' },
+    { id: 'luisa', nombre: 'Luisa Rojas Vera', external_ids: { camara_id: '50' } },
+    { id: 'elena', nombre: 'Elena Silva Ríos' },
+  ];
+  linkChamberProfiles({ votes: [{ chamber: 'Cámara', ballots }] }, roster);
+  assert.deepEqual(
+    ballots.map(({ personId }) => personId),
+    ['ana', undefined, undefined, undefined, undefined, undefined],
+  );
+});
 
 test('fecha la militancia y conserva No Vota separado de una abstención', () => {
   const affiliates = readAffiliations(affiliationXml);
@@ -119,4 +148,51 @@ test('la búsqueda de noticias confirma el vínculo en el contenido de la págin
   assert.equal(hits[0].date, '2026-12-02');
   assert.equal(requests[0].body.limit, 2);
   assert(requests[0].body.query.includes('18189-14'));
+});
+
+test('un hito antiguo del respaldo no reemplaza la etapa del último voto de Cámara', async () => {
+  const bill = {
+    bulletin: '17737-14',
+    status: 'Tercer trámite',
+    votes: [{ id: 'camara-91792', chamber: 'Cámara', date: '2026-12-01' }],
+    timeline: [{ date: '2026-12-01', label: 'Votación', url: 'https://www.camara.cl/' }],
+  };
+  const html =
+    '<link href="https://fichapublica.cl/proyectos/17737-14">' +
+    '<dl><dt>Etapa</dt><dd>Segundo trámite</dd></dl>' +
+    '<h2>Tramitación</h2><ol><li><p>23-09-2026 · Senado</p><p>Discusión general</p></li></ol>';
+  await refreshSenateVotes(bill, async () => html, { persons: new Map(), names: new Map() });
+  assert.equal(bill.status, 'Tercer trámite');
+  assert.equal(bill.activityAt, '2026-12-01');
+  assert.equal(bill.timeline.length, 2);
+});
+
+test('extrae el objetivo de un título normativo y conserva un resumen durante el refresco', async () => {
+  const title =
+    'Modifica la ley N° 21.442, que aprueba nueva Ley de Copropiedad Inmobiliaria, a fin de facultar a los administradores de condominios para emitir certificados de residencia';
+  const xml =
+    '<ProyectoLey><NumeroBoletin>17737-14</NumeroBoletin><Nombre>' +
+    title +
+    '</Nombre><FechaIngreso>2026-08-01</FechaIngreso><CamaraOrigen>Cámara de Diputados</CamaraOrigen></ProyectoLey>';
+  const fetcher = async () => xml;
+  const initial = await readChamberBill('17737-14', fetcher, new Map(), new Map());
+  assert.equal(initial.title, title);
+  assert.equal(
+    initial.summary,
+    'Busca facultar a los administradores de condominios para emitir certificados de residencia.',
+  );
+  const refreshed = await readChamberBill(
+    '17737-14',
+    fetcher,
+    new Map(),
+    new Map(),
+    {},
+    {
+      ...initial,
+      summary:
+        'Propone que los administradores de condominios puedan emitir certificados de residencia.',
+    },
+  );
+  assert.match(refreshed.summary, /^Propone/);
+  assert.equal(refreshed.title, title);
 });

@@ -11,6 +11,8 @@ const parser = new XMLParser({
 const list = (value) => (value == null || value === '' ? [] : [value].flat());
 const value = (node) => (typeof node === 'string' ? node.trim() : (node?.['#text']?.trim() ?? ''));
 const day = (node) => value(node).slice(0, 10);
+const nameKey = (name) =>
+  name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ');
 const chamberUrl = (method, params) =>
   `${base}/WSLegislativo.asmx/${method}?${new URLSearchParams(params)}`;
 
@@ -126,6 +128,50 @@ export function readVote(xml, vote, people, affiliations) {
   };
 }
 
+function billPurpose(title) {
+  const purpose = title
+    .match(/,\s*(?:a fin de|con el objeto de|con la finalidad de|para)\s+(.+)$/i)?.[1]
+    ?.trim();
+  return purpose && purpose.length >= 15 && purpose.length <= 170
+    ? `Busca ${purpose.replace(/\.$/, '')}.`
+    : title;
+}
+
+function uniqueNames(entries, getName) {
+  const names = new Map();
+  for (const entry of entries) {
+    const key = nameKey(getName(entry));
+    names.set(key, names.has(key) ? null : entry);
+  }
+  return names;
+}
+
+export function linkChamberProfiles(bill, roster) {
+  const byName = uniqueNames(roster, ({ nombre }) => nombre);
+  const byChamberId = new Map(
+    roster
+      .filter((person) => person.external_ids?.camara_id)
+      .map((person) => [String(person.external_ids.camara_id), person]),
+  );
+  for (const vote of bill.votes) {
+    if (vote.chamber !== 'Cámara') continue;
+    const byBallotName = uniqueNames(vote.ballots, ({ name }) => name);
+    const linked = new Set(vote.ballots.map(({ personId }) => personId).filter(Boolean));
+    for (const ballot of vote.ballots) {
+      if (ballot.personId) continue;
+      const key = nameKey(ballot.name);
+      const exactName = byBallotName.get(key) ? byName.get(key) : undefined;
+      const person =
+        byChamberId.get(ballot.legislatorId) ??
+        (exactName?.external_ids?.camara_id ? undefined : exactName);
+      if (!person || linked.has(person.id)) continue;
+      ballot.personId = person.id;
+      ballot.name = person.nombre;
+      linked.add(person.id);
+    }
+  }
+}
+
 export async function readChamberBill(
   bulletin,
   fetchXml,
@@ -181,7 +227,11 @@ export async function readChamberBill(
   return {
     bulletin,
     title,
-    summary: editorial.summary ?? title,
+    summary:
+      editorial.summary ??
+      (previous?.title === title && previous.summary !== title
+        ? previous.summary
+        : billPurpose(title)),
     status:
       previous && previous.activityAt > (votes[0]?.date ?? introducedAt)
         ? previous.status

@@ -157,7 +157,10 @@ export async function refreshSenateVotes(bill, fetchPage, { persons, names }) {
   const events = new Map(
     bill.timeline.filter((event) => event.url !== projectUrl).map((event) => [event.url, event]),
   );
-  const milestones = readBillTimeline(html, projectUrl).slice(0, 30);
+  const milestones = readBillTimeline(html, projectUrl)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 30);
+  const latestChamberVote = bill.votes.find((vote) => vote.chamber === 'Cámara');
   for (const url of links.slice(0, 6)) {
     const voteId = `senado-${new URL(url).pathname.split('/').at(-1)}`;
     if (existing.has(voteId)) continue;
@@ -169,5 +172,12 @@ export async function refreshSenateVotes(bill, fetchPage, { persons, names }) {
   bill.timeline = [...events.values(), ...milestones].sort((a, b) => b.date.localeCompare(a.date));
   bill.activityAt = bill.timeline[0].date;
   const stage = html.match(/>Etapa<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/i)?.[1];
-  if (stage && text(stage) && milestones.length) bill.status = text(stage);
+  if (
+    stage &&
+    text(stage) &&
+    milestones[0] &&
+    (!latestChamberVote || milestones[0].date > latestChamberVote.date)
+  ) {
+    bill.status = text(stage);
+  }
 }

@@ -1,11 +1,22 @@
-import { billSchema, billSummarySchema } from '@veria/shared';
+import { billSchema, billSummarySchema, type BillVote } from '@veria/shared';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { BallotBreakdown, useLegislation } from '../components/LegislativeVotes';
+import { BillTimeline } from '../components/BillTimeline';
+import {
+  BallotBreakdown,
+  useLegislation,
+  useLegislativeParties,
+} from '../components/LegislativeVotes';
 import { formatDay } from '../politicos/model';
 import '../legislation.css';
 
 const listing = billSummarySchema.array();
+const sentences = new Intl.Segmenter('es-CL', { granularity: 'sentence' });
+function projectHeadline(text: string) {
+  const first = sentences.segment(text)[Symbol.iterator]().next().value?.segment.trim() ?? text;
+  if (first.length <= 140) return first;
+  return first.slice(0, 140).replace(/\s+\S*$/, '') + '…';
+}
 const normalized = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function ProjectsPage() {
@@ -29,11 +40,11 @@ export function ProjectsPage() {
       {results?.length === 0 && <p>Sin proyectos para esta búsqueda.</p>}
       {results?.map((bill) => (
         <article className="legislative-entry" key={bill.bulletin}>
-          <p>
+          <p className="legislative-meta">
             Boletín {bill.bulletin} · Último hito {formatDay(bill.activityAt)}
           </p>
           <h2>
-            <Link to={`/proyectos/${bill.bulletin}`}>{bill.title}</Link>
+            <Link to={`/proyectos/${bill.bulletin}`}>{projectHeadline(bill.summary)}</Link>
           </h2>
           <p>{bill.status}</p>
         </article>
@@ -47,6 +58,7 @@ export function ProjectPage() {
   const { hash } = useLocation();
   const state = useLegislation(`/proyectos/${encodeURIComponent(bulletin)}`, billSchema);
   const bill = state?.data;
+  const parties = useLegislativeParties();
 
   useEffect(() => {
     if (bill && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -59,12 +71,17 @@ export function ProjectPage() {
       {state?.error && <p role="status">{state.error}</p>}
       {bill && (
         <>
-          <header>
-            <p>
+          <header className="bill-heading">
+            <p className="legislative-meta">
               Boletín {bill.bulletin} · {bill.origin}
             </p>
-            <h1>{bill.title}</h1>
-            <p>{bill.summary}</p>
+            <h1>{bill.title === bill.summary ? projectHeadline(bill.title) : bill.summary}</h1>
+            {bill.title !== bill.summary || projectHeadline(bill.title) !== bill.title ? (
+              <details className="bill-official-title">
+                <summary>Ver título oficial</summary>
+                <p>{bill.title}</p>
+              </details>
+            ) : null}
             <p>
               <strong>Estado informado</strong> · {bill.status}
             </p>
@@ -80,16 +97,7 @@ export function ProjectPage() {
           </nav>
           <section id="tramitacion" className="legislative-section">
             <h2>Tramitación</h2>
-            <ol>
-              {bill.timeline.map((event) => (
-                <li key={`${event.date}-${event.url}-${event.label}`}>
-                  {formatDay(event.date)} ·{' '}
-                  <a href={event.url} target="_blank" rel="noreferrer">
-                    {event.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <BillTimeline key={bill.bulletin} events={bill.timeline} />
           </section>
           <section id="votaciones" className="legislative-section">
             <h2>Votaciones</h2>
@@ -99,10 +107,7 @@ export function ProjectPage() {
                 <p>
                   {vote.chamber} · {formatDay(vote.date)}
                 </p>
-                <h3>
-                  {vote.label} · {vote.result}
-                </h3>
-                <p>{vote.subject}</p>
+                <VoteHeading vote={vote} />
                 <p>
                   {vote.totals.for} a favor · {vote.totals.against} en contra ·{' '}
                   {vote.totals.abstentions} abstenciones · {vote.totals.excused} dispensados
@@ -112,7 +117,7 @@ export function ProjectPage() {
                   {vote.sourceLabel && (
                     <p>Agrupación según la afiliación publicada por la fuente.</p>
                   )}
-                  <BallotBreakdown ballots={vote.ballots} />
+                  <BallotBreakdown ballots={vote.ballots} parties={parties} />
                 </details>
                 <p>
                   <a href={vote.url} target="_blank" rel="noreferrer">
@@ -160,5 +165,44 @@ export function ProjectPage() {
         </>
       )}
     </article>
+  );
+}
+
+function VoteHeading({ vote }: { vote: BillVote }) {
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = `vote-guide-${vote.id}`;
+  const explanation =
+    vote.label.toLowerCase() === 'general'
+      ? 'En general se vota si se acepta la idea de legislar sobre el tema.'
+      : vote.label.toLowerCase() === 'particular'
+        ? 'En particular se vota el contenido concreto, como un artículo o una modificación.'
+        : undefined;
+
+  return (
+    <>
+      <div className="vote-section-heading">
+        <h3>
+          {vote.label} · {vote.result}
+        </h3>
+        <button
+          type="button"
+          className="vote-guide-toggle"
+          aria-label="Qué se votó en esta votación"
+          aria-expanded={expanded}
+          aria-controls={detailsId}
+          onClick={() => setExpanded(!expanded)}
+        >
+          ?
+        </button>
+      </div>
+      <div id={detailsId} className="vote-guide" hidden={!expanded}>
+        {explanation && <p>{explanation}</p>}
+        {vote.subject !== vote.label ? (
+          <p>{vote.subject}</p>
+        ) : (
+          !explanation && <p>El registro solo indica el tipo de votación.</p>
+        )}
+      </div>
+    </>
   );
 }
