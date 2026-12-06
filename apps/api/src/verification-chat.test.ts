@@ -65,6 +65,86 @@ test('returns an unverifiable verdict with no citations when the KB is empty', a
   assert.equal(answer.inference, undefined);
 });
 
+test('searches the web when chat evidence is incomplete and indexes cited pages', async () => {
+  const webHit: SearchKbHit = {
+    sourceId: 'web-news',
+    chunkId: 'web-news-0',
+    title: 'Nota sobre el aumento',
+    url: 'https://www.emol.com/nota/',
+    references: null,
+    kind: 'news',
+    authorityTier: 2,
+    publishedAt: null,
+    content: 'La cifra oficial subió un 6,68 %.',
+    score: 0,
+  };
+  const indexed: string[] = [];
+  const responses = [
+    { claim: 'La cifra subió.', followUp: false },
+    {
+      label: 'true',
+      confidence: 0.9,
+      rationale: 'La nota registra el aumento.',
+      evidenceSourceIds: ['S1'],
+    },
+  ];
+  const answer = await verifyChatMessage(
+    { message: '¿Subió la cifra?', profile: 'Persona de Prueba' },
+    async () => [],
+    async () => JSON.stringify(responses.shift()),
+    {
+      search: async ({ sentence, speakerName }) => {
+        assert.match(sentence, /cifra/);
+        assert.equal(speakerName, 'Persona de Prueba');
+        return [webHit];
+      },
+      index: async (hits) => {
+        indexed.push(...hits.map(({ sourceId }) => sourceId));
+      },
+    },
+  );
+  assert.equal(answer.verdict, 'true');
+  assert.equal(answer.webSearch, 'searched');
+  assert.deepEqual(indexed, ['web-news']);
+  assert.deepEqual(answer.sources, [{ title: webHit.title, url: webHit.url }]);
+});
+
+test('skips Firecrawl in chat when the KB already backs the claim', async () => {
+  const source: SearchKbHit = {
+    sourceId: 'kb-1',
+    chunkId: 'kb-1-0',
+    title: 'Fuente KB',
+    url: 'https://www.bcn.cl/ley',
+    references: null,
+    kind: 'law',
+    authorityTier: 5,
+    publishedAt: null,
+    content: 'La norma fija el aumento.',
+    score: 1,
+  };
+  const answer = await verifyChatMessage(
+    { message: '¿Subió?' },
+    async () => [source],
+    async (messages) => {
+      if (messages[0]?.content.includes('Identifica')) {
+        return JSON.stringify({ claim: 'La cifra subió.', followUp: false });
+      }
+      return JSON.stringify({
+        label: 'true',
+        confidence: 0.95,
+        rationale: 'La norma lo confirma.',
+        evidenceSourceIds: ['S1'],
+      });
+    },
+    {
+      search: async () => assert.fail('backed chat answers must skip Firecrawl'),
+      index: async () => assert.fail('no web fragment to index'),
+    },
+  );
+  assert.equal(answer.verdict, 'true');
+  assert.equal(answer.webSearch, undefined);
+});
+
 test('shows a cited inference for a new natural question when evidence is partial', async () => {
   const claim = '¿Podrá FONASA financiar más prestaciones después del aumento de presupuesto?';
   const hit: SearchKbHit = {

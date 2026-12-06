@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { attendanceEvidence, getAttendance } from '@veria/agents';
+import {
+  attendanceEvidence,
+  getAttendance,
+  parseAttendanceRankQuery,
+  rankAttendance,
+} from '@veria/agents';
 import { readCongressAttendance } from '@veria/db';
 import { buildApp } from './app.js';
 import type { Env } from './env.js';
@@ -31,6 +36,34 @@ describe('congress attendance catalog', () => {
     const evidence = attendanceEvidence(row);
     assert.equal(evidence.kind, 'serve_record');
     assert.match(evidence.content, /Presente/);
+  });
+
+  it('parses a ranking question about unjustified absences last month', () => {
+    const query = parseAttendanceRankQuery(
+      'cuál es el diputado con más inasistencias injustificadas el último mes',
+    );
+    assert.deepEqual(query, {
+      role: 'diputado',
+      chamber: 'camara',
+      metric: 'absent',
+      scope: { kind: 'latest_month' },
+      limit: 8,
+    });
+  });
+
+  it('ranks deputies by unjustified absences in the latest indexed month', async () => {
+    const rows = await readCongressAttendance();
+    const ranked = rankAttendance(rows, {
+      role: 'diputado',
+      chamber: 'camara',
+      metric: 'absent',
+      scope: { kind: 'latest_month' },
+      limit: 3,
+    });
+    assert.equal(ranked.length, 3);
+    assert.ok(ranked[0]!.month);
+    assert.ok(ranked[0]!.value >= ranked[1]!.value);
+    assert.ok(ranked.some((item) => item.row.nombre.includes('Celis') || item.row.nombre.includes('Mulet')));
   });
 });
 

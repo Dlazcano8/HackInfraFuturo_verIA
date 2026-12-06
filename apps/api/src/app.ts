@@ -9,6 +9,7 @@ import {
   factcheckSpokenSentence,
   getAttendance,
   judgeEvidence,
+  loadAttendanceRankingEvidence,
   models,
   personIdsNamed,
   resetLlmClient,
@@ -16,6 +17,8 @@ import {
   searchKb,
   suggestSentenceSource,
   verifyChatMessage,
+  wantsAttendanceData,
+  type SearchKbHit,
 } from '@veria/agents';
 import {
   CHILE_NEWS_KB_ID,
@@ -35,6 +38,7 @@ import {
   sources,
   storeChileSource,
   terms,
+  type Db,
 } from '@veria/db';
 import type { FactcheckKind, PatrimonyDeclaration, Persona, SentenceScreen, SpokenFactcheck, SpokenFactcheckEvent } from '@veria/shared';
 import { personaSchema, SPOKEN_FACTCHECK_STREAM, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
@@ -72,6 +76,7 @@ export type AppDeps = {
     text: string,
     personId?: string,
     onWebSearch?: () => void,
+    allowWebSearch?: boolean,
   ) => Promise<SpokenFactcheck>;
   saveDeclaration?: (input: {
     personId: string;
@@ -98,7 +103,40 @@ const chatBodySchema = z.object({
   previousClaim: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT).optional(),
   mode: z.enum(['general', 'politico']).default('general'),
   personId: z.string().uuid().optional(),
+  allowWebSearch: z.boolean().optional(),
 });
+
+async function storeFirecrawlHits(
+  db: Db,
+  hits: SearchKbHit[],
+  opts: { personId?: string; speakerName?: string } = {},
+) {
+  await Promise.all(
+    hits.map(async (hit) => {
+      // Laws and ministry docs stay institutional; other kinds may point at a politician.
+      const aboutPerson = hit.kind !== 'law' && hit.kind !== 'ministry_doc';
+      await storeChileSource(
+        db,
+        {
+          id: hit.sourceId,
+          title: hit.title,
+          kind: hit.kind,
+          url: hit.url,
+          body: hit.content,
+          publishedAt: hit.publishedAt,
+          authorityTier: hit.authorityTier,
+          metadata: {
+            ingestedBy: 'firecrawl',
+            retrievedAt: new Date().toISOString(),
+            ...(aboutPerson && opts.personId ? { personId: opts.personId } : {}),
+            ...(aboutPerson && opts.speakerName ? { nombre: opts.speakerName } : {}),
+          },
+        },
+        [hit.content],
+      );
+    }),
+  );
+}
 
 const politicoParamsSchema = z.object({
   id: z.string().uuid(),
@@ -606,6 +644,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     text: z.string().trim().min(1).max(1000),
     personId: z.string().uuid().optional(),
     speakerName: z.string().trim().min(1).max(120).optional(),
+    allowWebSearch: z.boolean().optional(),
   });
 
   async function retrieveFactcheckHits(text: string, kinds: FactcheckKind[], personId?: string) {
@@ -648,38 +687,29 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     if (!env.DATABASE_URL && !deps.factcheckSpokenSentence) {
       return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
     }
-    const { text, personId, speakerName } = body.data;
+    const { text, personId, speakerName, allowWebSearch } = body.data;
     const firecrawlKey = env.FIRECRAWL_API_KEY;
     const databaseUrl = env.DATABASE_URL;
+    const useWeb = allowWebSearch === true && Boolean(firecrawlKey && databaseUrl);
     const check = async (onWebSearch?: () => void) => {
       const result = deps.factcheckSpokenSentence
-        ? await deps.factcheckSpokenSentence(text, personId, onWebSearch)
+        ? await deps.factcheckSpokenSentence(text, personId, onWebSearch, allowWebSearch === true)
         : await factcheckSpokenSentence(
             text,
             (kinds) => retrieveFactcheckHits(text, kinds, personId),
             chat,
             speakerName,
-            firecrawlKey && databaseUrl ? {
+            useWeb ? {
               async search(claim) {
                 onWebSearch?.();
-                return searchOfficialEvidence(firecrawlKey, claim, deps.fetch ?? fetch);
+                return searchOfficialEvidence(firecrawlKey!, claim, deps.fetch ?? fetch);
               },
               async index(hits) {
-                const { db, sql } = createDb(databaseUrl);
+                const { db, sql } = createDb(databaseUrl!);
                 try {
-                  const stored = await Promise.allSettled(hits.map((hit) => storeChileSource(db, {
-                    id: hit.sourceId,
-                    title: hit.title,
-                    kind: hit.kind,
-                    url: hit.url,
-                    body: hit.content,
-                    publishedAt: hit.publishedAt,
-                    authorityTier: hit.authorityTier,
-                    metadata: { ingestedBy: 'firecrawl', retrievedAt: new Date().toISOString() },
-                  }, [hit.content])));
-                  if (stored.some((item) => item.status === 'rejected')) {
-                    req.log.warn('voz: no se pudo indexar toda la evidencia web');
-                  }
+                  await storeFirecrawlHits(db, hits, { personId, speakerName });
+                } catch {
+                  req.log.warn('voz: no se pudo indexar toda la evidencia web');
                 } finally {
                   await sql.end({ timeout: 5 });
                 }
@@ -818,13 +848,15 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
       return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
     }
 
-    const { message, mode, personId, previousClaim } = body.data;
+    const { message, mode, personId, previousClaim, allowWebSearch } = body.data;
     if (mode === 'politico' && !personId) {
       return reply.status(400).send({ error: 'Selecciona un perfil para iniciar el chat.' });
     }
     if (!env.DATABASE_URL) {
       return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
     }
+    const firecrawlKey = env.FIRECRAWL_API_KEY;
+    const useWeb = allowWebSearch === true && Boolean(firecrawlKey);
     const { db, sql } = createDb(env.DATABASE_URL);
     try {
       const people = await db
@@ -873,16 +905,44 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             : {}),
         },
         async (query) => {
-          const wantsPatrimony = patrimonyQuestion.test(`${message}\n${query}`);
+          const asked = `${message}\n${query}`;
+          const wantsPatrimony = patrimonyQuestion.test(asked);
+          const attendanceRank = wantsAttendanceData(asked)
+            ? await loadAttendanceRankingEvidence(asked)
+            : [];
           if (!profile) {
-            const speakerIds = personIdsNamed(`${message}\n${query}`, people);
-            const subjects = wantsPatrimony ? politicianMentions(`${message}\n${query}`, roster).ids : [];
-            const [statements, news, patrimony] = await Promise.all([
+            const speakerIds = personIdsNamed(asked, people);
+            const subjects = wantsPatrimony ? politicianMentions(asked, roster).ids : [];
+            const [statements, news, ownAttendance, patrimony] = await Promise.all([
               speakerIds.length ? loadStatements(db, { query, personIds: speakerIds }) : [],
-              searchKb({ query }, db),
+              searchKb({ query, includeFirecrawl: true }, db),
+              speakerIds.length && wantsAttendanceData(asked) && !attendanceRank.length
+                ? Promise.all(
+                    speakerIds.map(async (id) => {
+                      const row = await getAttendance({ personId: id }, db);
+                      return row ? attendanceEvidence(row) : null;
+                    }),
+                  )
+                : Promise.resolve([]),
               Promise.all(subjects.map((id) => findPatrimonyEvidence(db, query, id))),
             ]);
-            return assembleChatEvidence({ mode, statements, news: [...patrimony.flat(), ...news] });
+            const assembled = assembleChatEvidence({
+              mode,
+              statements: [
+                ...ownAttendance.filter((hit): hit is NonNullable<typeof hit> => hit !== null),
+                ...statements,
+              ],
+              news: [...patrimony.flat(), ...news],
+            });
+            // Rankings answer comparative questions; keep them ahead of generic news hits.
+            return attendanceRank.length
+              ? [
+                  ...attendanceRank,
+                  ...assembled.filter(
+                    (hit) => !attendanceRank.some((rank) => rank.chunkId === hit.chunkId),
+                  ),
+                ]
+              : assembled;
           }
 
           // A reformulated query can keep an earlier subject, but cannot introduce new speakers.
@@ -893,27 +953,24 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             ...previousPeople.filter((id) => queryIds.includes(id)),
           ]);
           const profiles = roster.filter((person) => speakerIds.has(person.id));
-          const wantsAttendance = /asistenc|inasistenc|presente en (?:el )?congreso|sesiones de sala/i.test(
-            `${message}\n${query}`,
-          );
           const [statements, posts, attendance, news, patrimony] = await Promise.all([
             loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
             Promise.all(profiles.map((person) => searchKb(
               { query, scope: { socialBy: person.id }, topK: 4 },
               db,
             ))),
-            wantsAttendance
+            wantsAttendanceData(asked) && !attendanceRank.length
               ? Promise.all(profiles.map(async (person) => {
                   const row = await getAttendance({ personId: person.id }, db);
                   return row ? attendanceEvidence(row) : null;
                 }))
               : Promise.resolve([]),
-            searchKb({ query, scope: 'independent' }, db),
+            searchKb({ query, scope: 'independent', includeFirecrawl: true }, db),
             wantsPatrimony
               ? Promise.all(profiles.map(({ id }) => findPatrimonyEvidence(db, query, id)))
               : [],
           ]);
-          return assembleChatEvidence({
+          const assembled = assembleChatEvidence({
             mode,
             statements: [
               ...patrimony.flat(),
@@ -924,7 +981,37 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             ],
             news,
           });
+          return attendanceRank.length
+            ? [
+                ...attendanceRank,
+                ...assembled.filter(
+                  (hit) => !attendanceRank.some((rank) => rank.chunkId === hit.chunkId),
+                ),
+              ]
+            : assembled;
         },
+        chat,
+        useWeb
+          ? {
+              async search(claim) {
+                return searchOfficialEvidence(firecrawlKey!, claim, deps.fetch ?? fetch);
+              },
+              async index(hits) {
+                try {
+                  await storeFirecrawlHits(db, hits, {
+                    personId: profile?.id ?? personId,
+                    speakerName: profile?.nombre,
+                  });
+                } catch {
+                  req.log.warn('chat: no se pudo indexar toda la evidencia web');
+                }
+              },
+            }
+          : undefined,
+      );
+      req.log.info(
+        { mode, personId, verdict: answer.verdict, webSearch: answer.webSearch },
+        'chat: verify',
       );
       return reply.send({ mode, personId: personId ?? null, ...answer });
     } catch (err) {

@@ -25,10 +25,13 @@ export function VozPage() {
   const [partial, setPartial] = useState('');
   const [listening, setListening] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [allowWebSearch, setAllowWebSearch] = useState(false);
   const [politician, setPolitician] = useState<Politician | null>(null);
   const captureRef = useRef<Capture | null>(null);
   const politicianRef = useRef(politician);
+  const allowWebSearchRef = useRef(allowWebSearch);
   politicianRef.current = politician;
+  allowWebSearchRef.current = allowWebSearch;
   const transcriptRef = useRef<LiveTranscript>({ lines: [], partial: '', segment: [], held: [], committed: '' });
   const sentencesRef = useRef<LiveSentence[]>([]);
 
@@ -50,7 +53,11 @@ export function VozPage() {
       void verifySpokenSentence(
         sentence.id,
         sentence.text,
-        { personId: speaker?.id, speakerName: speaker?.nombre },
+        {
+          personId: speaker?.id,
+          speakerName: speaker?.nombre,
+          allowWebSearch: allowWebSearchRef.current,
+        },
         patchSentence,
       );
     }
@@ -218,12 +225,23 @@ export function VozPage() {
             >
               Guardar declaración
             </button>
+            <label className="voice-web-toggle">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={allowWebSearch}
+                onChange={(event) => setAllowWebSearch(event.target.checked)}
+                aria-checked={allowWebSearch}
+              />
+              <span className="voice-web-slider" aria-hidden="true" />
+              Permite buscar en la web
+            </label>
           </div>
           <p>{status}</p>
           <SentenceTranscript sentences={sentences} partial={partial} />
         </section>
         <FactcheckPanel sentences={sentences} />
-        <VodFeed politician={politician} />
+        <VodFeed politician={politician} allowWebSearch={allowWebSearch} />
       </div>
     </section>
   );

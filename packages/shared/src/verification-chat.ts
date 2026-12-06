@@ -6,6 +6,7 @@ export const verificationChatResponseSchema = z.object({
   reply: z.string().min(1),
   claim: z.string().min(1).nullable(),
   verdict: verdictLabelSchema.nullable(),
+  webSearch: z.enum(['searched', 'unavailable']).optional(),
   inference: z
     .object({
       conclusion: z.string().min(1),

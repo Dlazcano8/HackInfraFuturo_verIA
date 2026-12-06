@@ -25,6 +25,7 @@ export function ChatConversation({ personId }: { personId?: string }) {
   const [turns, setTurns] = useState(() => (personId ? (profileChats.get(personId) ?? []) : []));
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState<string | null>(null);
+  const [allowWebSearch, setAllowWebSearch] = useState(false);
   const [error, setError] = useState('');
   const example = personId ? '¿Qué ha dicho públicamente y sobre qué temas?' : generalExample;
 
@@ -44,6 +45,7 @@ export function ChatConversation({ personId }: { personId?: string }) {
         body: JSON.stringify({
           message,
           previousClaim,
+          allowWebSearch,
           ...(personId ? { mode: 'politico', personId } : {}),
         }),
       });
@@ -85,6 +87,12 @@ export function ChatConversation({ personId }: { personId?: string }) {
               <strong>{answer.verdict ? verdictText[answer.verdict] : 'VerIA'}</strong>
               {answer.claim && <p className="muted">{answer.claim}</p>}
               <p>{answer.reply}</p>
+              {answer.webSearch === 'unavailable' ? (
+                <p className="muted">La búsqueda web no estuvo disponible.</p>
+              ) : null}
+              {answer.webSearch === 'searched' ? (
+                <p className="muted">Se consultaron fuentes web.</p>
+              ) : null}
               {answer.inference && (
                 <div>
                   <strong>Inferencia</strong>
@@ -117,7 +125,9 @@ export function ChatConversation({ personId }: { personId?: string }) {
             <p className="chat-user">
               <strong>Tú</strong> {pending}
             </p>
-            <p role="status">Consultando la base de evidencia…</p>
+            <p role="status">
+              {allowWebSearch ? 'Consultando evidencias y la web…' : 'Consultando la base de evidencia…'}
+            </p>
           </>
         )}
       </div>
@@ -136,6 +146,18 @@ export function ChatConversation({ personId }: { personId?: string }) {
           <button type="submit" disabled={pending !== null || !draft.trim()}>
             {personId ? 'Enviar' : 'Verificar'}
           </button>
+          <label className="voice-web-toggle">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={allowWebSearch}
+              disabled={pending !== null}
+              onChange={(event) => setAllowWebSearch(event.target.checked)}
+              aria-checked={allowWebSearch}
+            />
+            <span className="voice-web-slider" aria-hidden="true" />
+            Permite buscar en la web
+          </label>
           {!turns.length && !pending && !draft && (
             <button type="button" onClick={() => setDraft(example)}>
               {personId ? 'Usar pregunta de ejemplo' : 'Usar ejemplo de FONASA'}
