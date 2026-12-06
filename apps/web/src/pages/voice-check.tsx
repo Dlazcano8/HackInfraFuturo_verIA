@@ -161,69 +161,82 @@ export async function verifySpokenSentence(
   update(id, { checking: false, searchingWeb: false, factcheck });
 }
 
-export function SentenceTranscript({ sentences, partial }: { sentences: LiveSentence[]; partial: string }) {
+export function SentenceTranscript({
+  sentences,
+  partial,
+  placeholder,
+}: {
+  sentences: LiveSentence[];
+  partial: string;
+  placeholder?: string;
+}) {
+  if (sentences.length === 0 && !partial) {
+    return placeholder ? <p className="fc-empty">{placeholder}</p> : null;
+  }
   return (
-    <>
-      <div className="chat-reply voice-sentences">
-        {sentences.map((sentence) => (
-          <div key={sentence.id} className="voice-sentence">
-            <p>{sentence.text}</p>
-            {sentence.checking ? (
-              <span className="voice-checking">
-                <span className="voice-checking-label">
-                  {sentence.searchingWeb ? 'Buscando fuentes en la web…' : 'Verificando'}
-                </span>
-                <span className="voice-spinner" aria-hidden="true" />
+    <div className="fc-transcript">
+      {sentences.map((sentence) => (
+        <div key={sentence.id} className="fc-line">
+          <p>{sentence.text}</p>
+          {sentence.checking ? (
+            <span className="voice-checking">
+              <span className="voice-checking-label">
+                {sentence.searchingWeb ? 'Buscando en la web…' : 'Verificando'}
               </span>
-            ) : shownVerdict(sentence) ? (
-              <span className={`voice-flag voice-flag-${shownVerdict(sentence)!.label}`}>
-                {VERDICT_LABEL[shownVerdict(sentence)!.label]}
-                {shownVerdict(sentence)!.label === 'unverifiable' ? '' : ` ${shownVerdict(sentence)!.score}`}
-              </span>
-            ) : null}
-          </div>
-        ))}
-      </div>
-      <p className="muted">{partial}</p>
-    </>
+              <span className="voice-spinner" aria-hidden="true" />
+            </span>
+          ) : shownVerdict(sentence) ? (
+            <span className={`voice-flag voice-flag-${shownVerdict(sentence)!.label}`}>
+              {VERDICT_LABEL[shownVerdict(sentence)!.label]}
+              {shownVerdict(sentence)!.label === 'unverifiable' ? '' : ` ${shownVerdict(sentence)!.score}`}
+            </span>
+          ) : null}
+        </div>
+      ))}
+      {partial ? <p className="fc-partial">{partial}</p> : null}
+    </div>
   );
 }
 
-export function FactcheckPanel({ sentences, framed = true }: { sentences: LiveSentence[]; framed?: boolean }) {
+export function FactcheckPanel({ sentences }: { sentences: LiveSentence[] }) {
   const checks = [...sentences].reverse().filter((sentence) => sentence.checking || shownVerdict(sentence));
   return (
-    <section className={framed ? 'voice-box' : 'voice-checks'} aria-label="Fact-check">
-      <h2>Fact-check</h2>
-      {checks.length === 0 ? <p className="muted">Las oraciones con veredicto aparecen acá.</p> : null}
+    <section className="fc-verdicts" aria-label="Veredictos">
+      <h2 className="fc-kicker">Veredictos</h2>
+      {checks.length === 0 ? <p className="fc-empty">Cuando haya una frase verificable, el resultado aparece acá.</p> : null}
       {checks.map((sentence) => {
         const verdict = shownVerdict(sentence);
         return (
-          <article key={sentence.id} className="voice-check">
-            <p>{sentence.text}</p>
+          <article key={sentence.id} className="fc-verdict">
+            <p className="fc-claim">{sentence.text}</p>
             {sentence.checking || !verdict ? (
               <span className="voice-checking">
                 <span className="voice-checking-label">
-                  {sentence.searchingWeb ? 'Buscando fuentes en la web…' : 'Verificando'}
+                  {sentence.searchingWeb ? 'Buscando en la web…' : 'Verificando'}
                 </span>
                 <span className="voice-spinner" aria-hidden="true" />
               </span>
             ) : (
               <>
-                <p className={`voice-score voice-flag-${verdict.label}`}>
-                  {verdict.label === 'unverifiable'
-                    ? VERDICT_LABEL[verdict.label]
-                    : `${VERDICT_LABEL[verdict.label]} · ${verdict.score}/100`}
+                <p>
+                  <span className={`voice-flag voice-flag-${verdict.label}`}>
+                    {verdict.label === 'unverifiable'
+                      ? VERDICT_LABEL[verdict.label]
+                      : `${VERDICT_LABEL[verdict.label]} · ${verdict.score}`}
+                  </span>
                 </p>
-                <p className="muted">{verdict.kinds.map((kind) => KIND_LABEL[kind]).join(', ')}</p>
+                {verdict.kinds.length ? (
+                  <p className="fc-kinds">{verdict.kinds.map((kind) => KIND_LABEL[kind]).join(' · ')}</p>
+                ) : null}
                 <p>{verdict.rationale}</p>
-                {verdict.webSearch === 'unavailable' ? <p className="muted">La búsqueda web no estuvo disponible.</p> : null}
-                {verdict.webSearch === 'searched' ? <p className="muted">Se consultaron fuentes web.</p> : null}
+                {verdict.webSearch === 'unavailable' ? <p className="fc-note">La búsqueda web no estuvo disponible.</p> : null}
+                {verdict.webSearch === 'searched' ? <p className="fc-note">Incluye fuentes de la web.</p> : null}
                 {verdict.sources.length ? (
                   <ul className="voice-sources">
                     {verdict.sources.map((source) => (
                       <li key={source.title}>
                         {source.url ? <a href={source.url}>{source.title}</a> : source.title}
-                        <span className="muted"> · {KIND_LABEL[source.kind]}</span>
+                        <span className="fc-note"> · {KIND_LABEL[source.kind]}</span>
                       </li>
                     ))}
                   </ul>

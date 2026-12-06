@@ -1,6 +1,7 @@
 import { billSchema, billSummarySchema, type BillVote } from '@veria/shared';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { BillProgress } from '../components/BillProgress';
 import { BillTimeline } from '../components/BillTimeline';
 import {
   BallotBreakdown,
@@ -39,14 +40,15 @@ export function ProjectsPage() {
       {state?.error && <p role="status">{state.error}</p>}
       {results?.length === 0 && <p>Sin proyectos para esta búsqueda.</p>}
       {results?.map((bill) => (
-        <article className="legislative-entry" key={bill.bulletin}>
-          <p className="legislative-meta">
-            Boletín {bill.bulletin} · Último hito {formatDay(bill.activityAt)}
-          </p>
+        <article className="bill-card" key={bill.bulletin}>
           <h2>
             <Link to={`/proyectos/${bill.bulletin}`}>{projectHeadline(bill.summary)}</Link>
           </h2>
-          <p>{bill.status}</p>
+          <BillProgress
+            status={bill.status}
+            activityAt={bill.activityAt}
+            bulletin={bill.bulletin}
+          />
         </article>
       ))}
     </section>

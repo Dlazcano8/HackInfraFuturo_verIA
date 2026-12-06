@@ -119,11 +119,11 @@ export function hemicycleCanvas(
 export function cabinetCanvas(
   presidentId: string,
   ministerIds: string[],
-  options: { presidentPhoto: number; photo: number; label: number },
+  options: { presidentPhoto: number; photo: number; label: number; cols?: number },
 ): ChamberCanvas {
   const { presidentPhoto, photo, label } = options;
-  const cols = Math.min(6, Math.max(ministerIds.length, 1));
-  const cellW = Math.max(photo + 88, 168);
+  const cols = Math.min(options.cols ?? 6, Math.max(ministerIds.length, 1));
+  const cellW = Math.max(photo + (options.cols && options.cols <= 3 ? 64 : 88), options.cols && options.cols <= 3 ? 120 : 168);
   const cellH = photo + label + 36;
   const presidentBlock = presidentPhoto + label + 56;
   const rows = Math.ceil(ministerIds.length / cols);

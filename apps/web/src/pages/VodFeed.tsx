@@ -38,14 +38,16 @@ type ResolvedVideo = {
 export function VodFeed({
   politician,
   allowWebSearch = false,
+  active = true,
 }: {
   politician: Politician | null;
   allowWebSearch?: boolean;
+  active?: boolean;
 }) {
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [videoId, setVideoId] = useState<string | null>(null);
-  const [status, setStatus] = useState('Pegá un enlace de YouTube.');
+  const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
   const [sentences, setSentences] = useState<LiveSentence[]>([]);
   const [partial, setPartial] = useState('');
@@ -124,6 +126,10 @@ export function VodFeed({
   }, []);
 
   useEffect(() => {
+    if (!active) videoRef.current?.pause();
+  }, [active]);
+
+  useEffect(() => {
     const video = videoRef.current;
     if (!video || !videoId) return;
     const onPlay = () => {
@@ -154,7 +160,7 @@ export function VodFeed({
   async function startStt(generation: number) {
     const video = videoRef.current;
     if (!video) return;
-    setStatus('Pidiendo token…');
+    setStatus('Conectando…');
 
     let token = '';
     try {
@@ -293,7 +299,7 @@ export function VodFeed({
           setStatus((current) =>
             current.startsWith('Transcribiendo')
               ? `${current} YouTube solo entregó el comienzo.`
-              : 'Listo. Dale play. YouTube solo entregó el comienzo.',
+              : 'Dale play. YouTube solo entregó el comienzo.',
           );
         },
       });
@@ -304,7 +310,7 @@ export function VodFeed({
       await playback.ready;
       if (generationRef.current === generation) {
         setStatus((current) =>
-          current.includes('comienzo') || current.startsWith('Transcribiendo') ? current : 'Listo. Dale play.',
+          current.includes('comienzo') || current.startsWith('Transcribiendo') ? current : 'Dale play para fact-chequear.',
         );
       }
     } catch (err: unknown) {
@@ -317,31 +323,29 @@ export function VodFeed({
   }
 
   return (
-    <section className="voice-box voice-box-wide" aria-label="VOD feed">
-      <h2>VOD feed</h2>
-      <form className="vod-url" onSubmit={(event) => void load(event)}>
-        <input
-          value={url}
-          onChange={(event) => setUrl(event.target.value)}
-          placeholder="https://www.youtube.com/watch?v=…"
-          aria-label="URL de YouTube"
+    <>
+      <div className="fc-source">
+        <form className="fc-url" onSubmit={(event) => void load(event)}>
+          <input
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
+            placeholder="Pegá un enlace de YouTube"
+            aria-label="URL de YouTube"
+          />
+          <button type="submit" disabled={loading || !url.trim()}>
+            {loading ? 'Cargando…' : 'Cargar'}
+          </button>
+        </form>
+        <video ref={videoRef} className="vod-player" hidden={!videoId} controls playsInline />
+        {title ? <p className="fc-video-title">{title}</p> : null}
+        {status ? <p className="fc-status">{status}</p> : null}
+        <SentenceTranscript
+          sentences={sentences}
+          partial={partial}
+          placeholder={!videoId && !status ? 'El video y la transcripción aparecen acá.' : undefined}
         />
-        <button type="submit" disabled={loading}>
-          Cargar
-        </button>
-      </form>
-      <p className="muted">
-        {politician ? `Hablante: ${politician.nombre}` : 'Sin hablante elegido.'} El fact-check avanza con el audio del video.
-      </p>
-      <div className="vod-layout">
-        <div>
-          <video ref={videoRef} className="vod-player" controls playsInline />
-          {title ? <p>{title}</p> : null}
-          <p>{status}</p>
-          <SentenceTranscript sentences={sentences} partial={partial} />
-        </div>
-        <FactcheckPanel sentences={sentences} framed={false} />
       </div>
-    </section>
+      <FactcheckPanel sentences={sentences} />
+    </>
   );
 }

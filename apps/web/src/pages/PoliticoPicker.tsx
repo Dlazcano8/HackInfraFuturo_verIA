@@ -78,112 +78,113 @@ export function PoliticoPicker({
     });
   }, [people, query, rol, party]);
 
+  const filtersOn = rol !== 'todos' || party !== 'todos';
+
   return (
-    <div className="voice-picker" ref={rootRef}>
-      <div className="voice-picker-row">
-        <div className="voice-picker-field">
-          <span className="voice-picker-label">Político</span>
-          <button
-            type="button"
-            className="voice-picker-toggle"
-            aria-expanded={open}
-            onClick={() => setOpen((current) => !current)}
-          >
-            {selected ? `${selected.nombre} · ${selected.cargo}` : 'Elegir político'}
-          </button>
-          {open ? (
-            <div className="voice-picker-menu">
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Buscar"
-                aria-label="Buscar político"
-                autoFocus
-              />
-              {error ? <p className="muted">{error}</p> : null}
-              <ul>
-                {visible.map((person) => (
-                  <li key={person.id}>
-                    <button
-                      type="button"
-                      aria-pressed={selected?.id === person.id}
-                      onClick={() => {
-                        onSelect(person);
-                        setOpen(false);
-                      }}
-                    >
-                      <strong>{person.nombre}</strong>
-                      <span>
-                        {person.cargo} · {person.partyName}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {!error && visible.length === 0 ? <p className="muted">Nadie coincide.</p> : null}
-            </div>
+    <div className="fc-person-wrap" ref={rootRef}>
+      <button
+        type="button"
+        className={selected ? 'fc-person' : 'fc-person is-empty'}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((current) => !current)}
+      >
+        {selected ? <PersonFace person={selected} /> : null}
+        <span className="fc-person-text">
+          {selected ? (
+            <>
+              <strong>{selected.nombre}</strong>
+              <small>{selected.cargo}</small>
+            </>
+          ) : (
+            'Elegir político'
+          )}
+        </span>
+        <span className="fc-caret" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+      {open ? (
+        <div className="fc-menu">
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Buscar por nombre"
+            aria-label="Buscar político"
+            autoFocus
+          />
+          <div className="fc-menu-filters">
+            <select
+              value={rol}
+              aria-label="Filtrar por cargo"
+              onChange={(event) => setRol(event.target.value as (typeof FILTERS)[number]['id'])}
+            >
+              {FILTERS.map((filter) => (
+                <option key={filter.id} value={filter.id}>
+                  {filter.label}
+                </option>
+              ))}
+            </select>
+            <select value={party} aria-label="Filtrar por partido" onChange={(event) => setParty(event.target.value)}>
+              <option value="todos">Todos los partidos</option>
+              {parties.map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+          {filtersOn ? (
+            <button
+              type="button"
+              className="fc-quiet"
+              onClick={() => {
+                setRol('todos');
+                setParty('todos');
+              }}
+            >
+              Limpiar filtros
+            </button>
           ) : null}
+          {error ? <p className="fc-empty">{error}</p> : null}
+          <ul>
+            {visible.map((person) => (
+              <li key={person.id}>
+                <button
+                  type="button"
+                  aria-pressed={selected?.id === person.id}
+                  onClick={() => {
+                    onSelect(person);
+                    setOpen(false);
+                  }}
+                >
+                  <PersonFace person={person} />
+                  <span>
+                    <strong>{person.nombre}</strong>
+                    <small>
+                      {person.cargo} · {person.partyName}
+                    </small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {!error && visible.length === 0 ? <p className="fc-empty">Nadie coincide.</p> : null}
         </div>
-        <label className="voice-picker-filter">
-          Cargo
-          <select
-            value={rol}
-            aria-label="Filtrar por cargo"
-            onChange={(event) => setRol(event.target.value as (typeof FILTERS)[number]['id'])}
-          >
-            {FILTERS.map((filter) => (
-              <option key={filter.id} value={filter.id}>
-                {filter.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="voice-picker-filter">
-          Partido
-          <select
-            value={party}
-            aria-label="Filtrar por partido"
-            onChange={(event) => setParty(event.target.value)}
-          >
-            <option value="todos">Todos</option>
-            {parties.map(([code, name]) => (
-              <option key={code} value={code}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          className="voice-picker-clear"
-          disabled={rol === 'todos' && party === 'todos'}
-          onClick={() => {
-            setRol('todos');
-            setParty('todos');
-          }}
-        >
-          Limpiar filtros
-        </button>
-      </div>
-      {selected ? <SelectedBanner person={selected} /> : null}
+      ) : null}
     </div>
   );
 }
 
-function SelectedBanner({ person }: { person: Politician }) {
+function PersonFace({ person }: { person: Politician }) {
   const [broken, setBroken] = useState(false);
   return (
-    <div className="voice-banner">
-      <span className="voice-banner-photo" style={{ borderColor: person.color }}>
-        {person.foto && !broken ? (
-          <img src={person.foto} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
-        ) : (
-          person.label.slice(0, 1)
-        )}
-      </span>
-      <span className="voice-banner-text">
-        {person.nombre} — {person.cargo}
-      </span>
-    </div>
+    <span className="fc-face" style={{ borderColor: person.color }}>
+      {person.foto && !broken ? (
+        <img src={person.foto} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+      ) : (
+        person.label.slice(0, 1)
+      )}
+    </span>
   );
 }

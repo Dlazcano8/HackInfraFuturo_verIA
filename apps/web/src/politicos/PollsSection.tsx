@@ -4,7 +4,15 @@ import { formatDay } from './model';
 
 const percent = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 2 });
 
-export function PollsSection({ apiBase, personId }: { apiBase: string; personId: string }) {
+export function PollsSection({
+  apiBase,
+  personId,
+  heading = 'Encuestas',
+}: {
+  apiBase: string;
+  personId: string;
+  heading?: string;
+}) {
   const [state, setState] = useState<{ personId: string; polls: PersonPoll[] | null }>();
   useEffect(() => {
     const controller = new AbortController();
@@ -28,7 +36,7 @@ export function PollsSection({ apiBase, personId }: { apiBase: string; personId:
 
   return (
     <section className="profile-polls" aria-labelledby="profile-polls-title">
-      <h2 id="profile-polls-title">Encuestas</h2>
+      <h2 id="profile-polls-title">{heading}</h2>
       {polls === undefined && <p role="status">Cargando encuestas…</p>}
       {polls === null && <p role="status">No se pudieron cargar las encuestas.</p>}
       {polls?.length === 0 && <p>Este perfil aún no tiene mediciones indexadas.</p>}

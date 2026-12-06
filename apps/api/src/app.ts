@@ -1,5 +1,6 @@
 import cors from '@fastify/cors';
 import {
+  answerGeneralChat,
   assembleChatEvidence,
   attendanceEvidence,
   chat,
@@ -65,6 +66,7 @@ import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-
 import type { Env } from './env.js';
 import { formatError } from './errors.js';
 import { searchOfficialEvidence } from './firecrawl.js';
+import { runGeneralTools } from './general-chat-tools.js';
 import { politicianMentions, profileEvidence } from './politician-chat.js';
 import { elevenLabsApiKey, requestSttToken } from './stt.js';
 import {
@@ -110,6 +112,15 @@ const factcheckBodySchema = z.object({
 const chatBodySchema = z.object({
   message: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT),
   previousClaim: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT).optional(),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        content: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT),
+      }),
+    )
+    .max(8)
+    .optional(),
   mode: z.enum(['general', 'politico']).default('general'),
   personId: z.string().uuid().optional(),
   allowWebSearch: z.boolean().optional(),
@@ -917,6 +928,74 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           sources: [],
         });
       }
+      const webFallback = !useWeb
+        ? undefined
+        : {
+            async search(claim: { sentence: string; speakerName?: string; pastSpeech: boolean }) {
+              const fetcher = deps.fetch ?? fetch;
+              const ids = politicianMentions(claim.sentence, roster, knownPeople).ids;
+              const subjects = ids.length ? ids : profile ? [profile.id] : [];
+              const importBill = async (bulletin: string, confirmTitle = false) => {
+                try {
+                  const deadline = AbortSignal.timeout(16_000);
+                  const bill = await storeMissingWebBill(bulletin, {
+                    find: (id) => readBill(db, id),
+                    load: async (id) => {
+                      const importer = await createBillImporter({
+                        fetchDocument: (url) => fetchLegislativeDocument(url, fetcher, deadline),
+                      });
+                      const snapshot = await importer.read(id);
+                      return importer.editorialIds.includes(id) ? snapshot : summarizeWebBill(snapshot);
+                    },
+                    save: (snapshot) => storeBill(db, snapshot),
+                  }, confirmTitle ? (snapshot) => confirmsBillTitle(snapshot, `${message} ${claim.sentence}`) : undefined);
+                  return bill ? billEvidence([bill], `${bulletin} ${message} ${claim.sentence}`, subjects) : [];
+                } catch (error) {
+                  req.log.warn({ bulletin, message: formatError(error) }, 'chat: no se pudo cargar el proyecto desde la fuente oficial');
+                  return [];
+                }
+              };
+
+              if (requestedBill) {
+                const legislation = await importBill(requestedBill);
+                if (legislation.length) return legislation;
+              }
+              if (!firecrawlKey) return [];
+              const external = await searchOfficialEvidence(firecrawlKey, claim, fetcher);
+              if (!requested.length && /\b(?:proyecto de ley|moci[oó]n|bolet[ií]n)\b/i.test(`${message} ${claim.sentence}`)) {
+                const candidates = officialBillCandidates(external);
+                if (candidates.length === 1) {
+                  return [...await importBill(candidates[0]!, true), ...external];
+                }
+              }
+              return external;
+            },
+            async index(hits: SearchKbHit[]) {
+              try {
+                await storeFirecrawlHits(db, hits.filter((hit) => hit.sourceId.startsWith('firecrawl-')), {
+                  personId: profile?.id ?? personId,
+                  speakerName: profile?.nombre,
+                });
+              } catch {
+                req.log.warn('chat: no se pudo indexar toda la evidencia web');
+              }
+            },
+          };
+
+      if (mode === 'general') {
+        const answer = await answerGeneralChat(
+          { message, history: body.data.history },
+          (calls) => runGeneralTools(db, calls, roster, message),
+          chat,
+          webFallback,
+        );
+        req.log.info(
+          { mode, verdict: answer.verdict, webSearch: answer.webSearch, claim: answer.claim },
+          'chat: general',
+        );
+        return reply.send({ mode, personId: null, ...answer });
+      }
+
       const candidates = [...new Set([...(mentions?.ids ?? []), ...previousPeople])];
       const answer = await verifyChatMessage(
         {
@@ -1033,59 +1112,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             : assembled;
         },
         chat,
-        useWeb
-          ? {
-              async search(claim) {
-                const fetcher = deps.fetch ?? fetch;
-                const ids = politicianMentions(claim.sentence, roster, knownPeople).ids;
-                const subjects = ids.length ? ids : profile ? [profile.id] : [];
-                const importBill = async (bulletin: string, confirmTitle = false) => {
-                  try {
-                    const deadline = AbortSignal.timeout(16_000);
-                    const bill = await storeMissingWebBill(bulletin, {
-                      find: (id) => readBill(db, id),
-                      load: async (id) => {
-                        const importer = await createBillImporter({
-                          fetchDocument: (url) => fetchLegislativeDocument(url, fetcher, deadline),
-                        });
-                        const snapshot = await importer.read(id);
-                        return importer.editorialIds.includes(id) ? snapshot : summarizeWebBill(snapshot);
-                      },
-                      save: (snapshot) => storeBill(db, snapshot),
-                    }, confirmTitle ? (snapshot) => confirmsBillTitle(snapshot, `${message} ${claim.sentence}`) : undefined);
-                    return bill ? billEvidence([bill], `${bulletin} ${message} ${claim.sentence}`, subjects) : [];
-                  } catch (error) {
-                    req.log.warn({ bulletin, message: formatError(error) }, 'chat: no se pudo cargar el proyecto desde la fuente oficial');
-                    return [];
-                  }
-                };
-
-                if (requestedBill) {
-                  const legislation = await importBill(requestedBill);
-                  if (legislation.length) return legislation;
-                }
-                if (!firecrawlKey) return [];
-                const external = await searchOfficialEvidence(firecrawlKey, claim, fetcher);
-                if (!requested.length && /\b(?:proyecto de ley|moci[oó]n|bolet[ií]n)\b/i.test(`${message} ${claim.sentence}`)) {
-                  const candidates = officialBillCandidates(external);
-                  if (candidates.length === 1) {
-                    return [...await importBill(candidates[0]!, true), ...external];
-                  }
-                }
-                return external;
-              },
-              async index(hits) {
-                try {
-                  await storeFirecrawlHits(db, hits.filter((hit) => hit.sourceId.startsWith('firecrawl-')), {
-                    personId: profile?.id ?? personId,
-                    speakerName: profile?.nombre,
-                  });
-                } catch {
-                  req.log.warn('chat: no se pudo indexar toda la evidencia web');
-                }
-              },
-            }
-          : undefined,
+        webFallback,
       );
       req.log.info(
         { mode, personId, verdict: answer.verdict, webSearch: answer.webSearch },

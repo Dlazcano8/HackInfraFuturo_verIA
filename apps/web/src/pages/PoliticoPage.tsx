@@ -103,16 +103,18 @@ function Profile({ person }: { person: Politician }) {
     return stopFollowing;
   }, [hash]);
 
-  const facts = [
-    person.nacimiento ? ['Nacimiento', formatDay(person.nacimiento)] : null,
-    person.sexo ? ['Sexo', person.sexo] : null,
-    person.distrito ? ['Distrito', person.distrito] : null,
-    person.circunscripcion ? ['Circunscripción', person.circunscripcion] : null,
-    person.region ? ['Región', person.region] : null,
-    person.periodo ? ['Período', person.periodo] : null,
-    person.comite ? ['Comité', person.comite] : null,
-    person.subrogante ? ['Situación', 'Subrogante'] : null,
-  ].filter((fact): fact is [string, string] => fact !== null);
+  const smallInfo = [
+    person.partyName,
+    person.sexo,
+    person.nacimiento ? formatDay(person.nacimiento) : null,
+    person.distrito ? `Distrito ${person.distrito}` : null,
+    person.circunscripcion ? `Circunscripción ${person.circunscripcion}` : null,
+    person.region,
+    person.periodo,
+    person.comite,
+    person.subrogante ? 'Subrogante' : null,
+    person.nota,
+  ].filter((item): item is string => Boolean(item));
 
   return (
     <article className="profile">
@@ -128,37 +130,14 @@ function Profile({ person }: { person: Politician }) {
           <span>{person.label.slice(0, 1)}</span>
         )}
       </div>
-      <div>
-        <p className="profile-kicker">{person.partyName}</p>
+      <div className="profile-head">
         <h1>{person.nombre}</h1>
         <p className="profile-role">{person.cargo}</p>
-        <p className="profile-party">
-          {person.partyLogo ? <img src={person.partyLogo} alt="" /> : null}
-          <span>{person.partyName}</span>
-        </p>
-        <p className="profile-bio">{person.blurb}</p>
-        {person.nota ? <p className="profile-note">{person.nota}</p> : null}
-        {facts.length > 0 ? (
-          <dl className="facts">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-        {person.ficha ? (
-          <p className="profile-link">
-            <a href={person.ficha} target="_blank" rel="noreferrer">
-              Ficha pública
-            </a>
-          </p>
-        ) : null}
-        <p className="profile-link">
-          <Link to="#chat">Ir al chat</Link>
-        </p>
-        <div ref={beforeChatRef}>
+        {smallInfo.length > 0 ? <p className="profile-meta">{smallInfo.join(' · ')}</p> : null}
+      </div>
+      <div className="profile-columns" ref={beforeChatRef}>
+        <div className="profile-col">
+          <XPublications personId={person.id} />
           {person.rol === 'diputado' || person.rol === 'senador' ? (
             <>
               <AttendanceSection personId={person.id} />
@@ -166,10 +145,16 @@ function Profile({ person }: { person: Politician }) {
               <PatrimonySection personId={person.id} />
             </>
           ) : null}
-          <XPublications personId={person.id} />
-          <PollsSection apiBase={apiBase} personId={person.id} />
         </div>
-        <section className="profile-chat" id="chat" ref={chatRef} aria-labelledby="profile-chat-title">
+        <div className="profile-col">
+          <PollsSection apiBase={apiBase} personId={person.id} heading="Noticias y Encuestas" />
+        </div>
+        <section
+          className="profile-chat-card"
+          id="chat"
+          ref={chatRef}
+          aria-labelledby="profile-chat-title"
+        >
           <h2 id="profile-chat-title">Chat</h2>
           <ChatConversation personId={person.id} />
         </section>
@@ -275,12 +260,12 @@ function AttendanceSection({ personId }: { personId: string }) {
 }
 
 function XPublications({ personId }: { personId: string }) {
-  const [posts, setPosts] = useState<CuratedXPost[]>([]);
+  const [posts, setPosts] = useState<CuratedXPost[] | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
-    setPosts([]);
+    setPosts(null);
     setError(false);
     fetch(`${apiBase}/politicos/${encodeURIComponent(personId)}/publicaciones`, {
       signal: controller.signal,
@@ -298,17 +283,19 @@ function XPublications({ personId }: { personId: string }) {
     return () => controller.abort();
   }, [personId]);
 
-  if (error)
-    return (
-      <p className="profile-note" role="status">
-        No se pudieron cargar las publicaciones de X.
-      </p>
-    );
-  if (!posts.length) return null;
   return (
-    <section className="profile-publications" aria-label="Publicaciones de X">
-      <h2>Publicaciones de X</h2>
-      {posts.map((post) => (
+    <section className="profile-publications" aria-label="Declaraciones Públicas">
+      <h2>Declaraciones Públicas</h2>
+      {posts === null && !error ? <p className="profile-note">Cargando declaraciones…</p> : null}
+      {error ? (
+        <p className="profile-note" role="status">
+          No se pudieron cargar las declaraciones públicas.
+        </p>
+      ) : null}
+      {posts?.length === 0 ? (
+        <p className="profile-note">Sin declaraciones públicas indexadas.</p>
+      ) : null}
+      {posts?.map((post) => (
         <XPostCard key={post.postId} post={post} />
       ))}
     </section>

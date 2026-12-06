@@ -85,7 +85,9 @@ El seed offline carga `data/processed/proyectos-cl.json` en el arranque y con `p
 
 La ingesta vincula noticias de la KB que mencionan el boletín. Opcionalmente, configura `FIRECRAWL_API_KEY` para buscar hasta dos noticias por boletín del catálogo revisado y enlazar solo páginas que identifican expresamente la iniciativa. `--sin-web` desactiva ese respaldo. Los pronunciamientos se incorporan con atribución verificada en el catálogo editorial. Las rutas son `GET /proyectos`, `GET /proyectos/:bulletin`, `GET /politicos/:id/votaciones` y `GET /partidos/:code/votaciones`.
 
-Con «Permite buscar en la web» activado, el chat general y el de perfil también pueden cargar un boletín ausente consultando su ficha oficial de la Cámara. Para consultas por título, Firecrawl debe identificar un único boletín en una fuente de la Cámara o el Senado y el título debe coincidir con la pregunta. El chat valida el registro con el mismo importador que el cron y lo guarda por boletín en `kb-proyectos-cl`. El proyecto queda disponible para el listado, su ficha y las consultas posteriores desde la KB. El chat guarda una explicación breve basada en el título oficial para el listado y la cabecera de la ficha. El título oficial se conserva íntegro y los refrescos de la ingesta mantienen la explicación mientras el título siga siendo el mismo. Una consulta repetida reutiliza la misma fila. Con la opción desactivada, el chat consulta los proyectos guardados.
+El chat general de la landing identifica primero la misión del mensaje y elige tools (`lookup_person`, `search_kb`, `search_bills`, `search_polls`, `search_patrimony`, `search_statements`, `search_posts`, `get_attendance`, `rank_attendance`). Responde con esos fragmentos. Si no alcanzan y «Buscar en la web» está activo, recién ahí corre Firecrawl e interpreta el resultado. Si tampoco alcanza, dice que no lo sabe. El chat de perfil sigue el flujo de verificación.
+
+Con «Buscar en la web» activado, el chat general y el de perfil también pueden cargar un boletín ausente consultando su ficha oficial de la Cámara. Para consultas por título, Firecrawl debe identificar un único boletín en una fuente de la Cámara o el Senado y el título debe coincidir con la pregunta. El chat valida el registro con el mismo importador que el cron y lo guarda por boletín en `kb-proyectos-cl`. El proyecto queda disponible para el listado, su ficha y las consultas posteriores desde la KB. El chat guarda una explicación breve basada en el título oficial para el listado y la cabecera de la ficha. El título oficial se conserva íntegro y los refrescos de la ingesta mantienen la explicación mientras el título siga siendo el mismo. Una consulta repetida reutiliza la misma fila. Con la opción desactivada, el chat consulta los proyectos guardados.
 
 ### Demo de la API de X
 
@@ -99,7 +101,7 @@ Tras aplicar las migraciones, configura `DATABASE_URL` y `VELUM_API_KEY` en `.en
 
 ### Respaldo web en Voz
 
-Configura `FIRECRAWL_API_KEY` en el entorno de la API. En Voz, chat general y chat de perfil, el switch **Permite buscar en la web** envía `allowWebSearch: true` (`POST /sentences/factcheck` o `POST /chat`). El orden es KB primero; si el juez deja la afirmación incompleta / no verificable y el flag está activo, corre el pipeline único de Firecrawl:
+Configura `FIRECRAWL_API_KEY` en el entorno de la API. En Voz y en el chat de perfil, el switch **Permite buscar en la web** envía `allowWebSearch: true` (`POST /sentences/factcheck` o `POST /chat`). El orden es KB primero; si el juez deja la afirmación incompleta / no verificable y el flag está activo, corre el pipeline único de Firecrawl. En el chat general el mismo switch (activo por defecto en la landing) dispara ese pipeline solo cuando las tools de la KB no cumplen la misión:
 
 1. LLM (`VERIA_MODEL_FAST` / Velum) define el **objetivo** de investigación y la query de búsqueda.
 2. Firecrawl busca y scrapea hasta dos páginas.

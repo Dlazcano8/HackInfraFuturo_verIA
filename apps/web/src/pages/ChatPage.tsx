@@ -1,5 +1,5 @@
 import { Navigate, useSearchParams } from 'react-router-dom';
-import { ChatConversation } from '../components/ChatConversation';
+import { GeneralChat } from '../components/GeneralChat';
 
 export function ChatPage() {
   const [params] = useSearchParams();
@@ -7,9 +7,8 @@ export function ChatPage() {
   if (personId) return <Navigate to={`/politicos/${encodeURIComponent(personId)}#chat`} replace />;
 
   return (
-    <section className="page">
-      <h1>Chat</h1>
-      <ChatConversation />
+    <section className="page landing-chat">
+      <GeneralChat />
     </section>
   );
 }

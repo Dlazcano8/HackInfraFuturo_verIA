@@ -49,6 +49,10 @@ describe('congress attendance catalog', () => {
       scope: { kind: 'latest_month' },
       limit: 8,
     });
+    assert.equal(
+      parseAttendanceRankQuery('¿Quién tiene más inasistencias en el Senado?')?.role,
+      'senador',
+    );
   });
 
   it('ranks deputies by unjustified absences in the latest indexed month', async () => {

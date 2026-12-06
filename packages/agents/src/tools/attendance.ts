@@ -89,9 +89,9 @@ export function parseAttendanceRankQuery(text: string): AttendanceRankQuery | nu
     .normalize('NFD')
     .replace(/\p{M}/gu, '');
 
-  const role = /\bdiputad/i.test(folded)
+  const role = /\bdiputad|\bcamara\b/i.test(folded)
     ? ('diputado' as const)
-    : /\bsenador/i.test(folded)
+    : /\bsenad/i.test(folded)
       ? ('senador' as const)
       : undefined;
   const chamber = role === 'diputado' ? ('camara' as const) : role === 'senador' ? ('senado' as const) : undefined;

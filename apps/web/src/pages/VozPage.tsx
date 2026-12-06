@@ -20,13 +20,14 @@ type Capture = {
 };
 
 export function VozPage() {
-  const [status, setStatus] = useState('Listo.');
+  const [status, setStatus] = useState('');
   const [sentences, setSentences] = useState<LiveSentence[]>([]);
   const [partial, setPartial] = useState('');
   const [listening, setListening] = useState(false);
   const [saving, setSaving] = useState(false);
   const [allowWebSearch, setAllowWebSearch] = useState(false);
   const [politician, setPolitician] = useState<Politician | null>(null);
+  const [mode, setMode] = useState<'live' | 'video'>('live');
   const captureRef = useRef<Capture | null>(null);
   const politicianRef = useRef(politician);
   const allowWebSearchRef = useRef(allowWebSearch);
@@ -100,7 +101,7 @@ export function VozPage() {
 
   async function listen() {
     if (listening) return;
-    setStatus('Pidiendo token…');
+    setStatus('Conectando…');
     setPartial('');
     transcriptRef.current = {
       lines: sentencesRef.current.map((sentence) => sentence.text),
@@ -195,36 +196,38 @@ export function VozPage() {
     };
 
     setListening(true);
-    setStatus('Escuchando…');
+    setStatus('Escuchando');
   }
 
   return (
-    <section className="page">
-      <div className="voice-boxes">
-        <section className="voice-box">
-          <h2>En vivo</h2>
-          <PoliticoPicker selected={politician} onSelect={setPolitician} />
-          <h3>Voz</h3>
-          <div className="chat-actions">
-            <button type="button" onClick={() => void listen()} disabled={listening}>
-              Escuchar
+    <section className="page fc">
+      <div className="fc-card">
+        <header className="fc-card-head">
+          <div className="fc-switch" role="tablist" aria-label="Fuente">
+            <button
+              type="button"
+              role="tab"
+              id="fc-tab-live"
+              aria-selected={mode === 'live'}
+              aria-controls="fc-live"
+              onClick={() => setMode('live')}
+            >
+              En vivo
+              {listening ? <span className="fc-dot" aria-hidden="true" /> : null}
             </button>
             <button
               type="button"
-              onClick={() => {
-                stop();
-                setStatus('Detenido.');
-              }}
+              role="tab"
+              id="fc-tab-video"
+              aria-selected={mode === 'video'}
+              aria-controls="fc-video"
+              onClick={() => setMode('video')}
             >
-              Parar
+              Video
             </button>
-            <button
-              type="button"
-              onClick={() => void saveDeclaration()}
-              disabled={listening || saving || !politician || sentences.length === 0}
-            >
-              Guardar declaración
-            </button>
+          </div>
+          <div className="fc-card-tools">
+            <PoliticoPicker selected={politician} onSelect={setPolitician} />
             <label className="voice-web-toggle">
               <input
                 type="checkbox"
@@ -234,14 +237,69 @@ export function VozPage() {
                 aria-checked={allowWebSearch}
               />
               <span className="voice-web-slider" aria-hidden="true" />
-              Permite buscar en la web
+              Buscar en la web
             </label>
           </div>
-          <p>{status}</p>
-          <SentenceTranscript sentences={sentences} partial={partial} />
-        </section>
-        <FactcheckPanel sentences={sentences} />
-        <VodFeed politician={politician} allowWebSearch={allowWebSearch} />
+        </header>
+
+        <div
+          className="fc-stage"
+          role="tabpanel"
+          id="fc-live"
+          aria-labelledby="fc-tab-live"
+          hidden={mode !== 'live'}
+        >
+          <div className="fc-source">
+            <div className="fc-toolbar">
+              <button
+                type="button"
+                className={listening ? 'fc-primary is-live' : 'fc-primary'}
+                onClick={() => {
+                  if (listening) {
+                    stop();
+                    setStatus('');
+                    return;
+                  }
+                  void listen();
+                }}
+              >
+                {listening ? <span className="fc-rec" aria-hidden="true" /> : null}
+                {listening ? 'Detener' : 'Escuchar'}
+              </button>
+              {status ? (
+                <p className={listening ? 'fc-status is-live' : 'fc-status'} role="status">
+                  {status}
+                </p>
+              ) : null}
+              {sentences.length > 0 ? (
+                <button
+                  type="button"
+                  className="fc-quiet"
+                  onClick={() => void saveDeclaration()}
+                  disabled={listening || saving || !politician}
+                >
+                  {saving ? 'Guardando…' : 'Guardar declaración'}
+                </button>
+              ) : null}
+            </div>
+            <SentenceTranscript
+              sentences={sentences}
+              partial={partial}
+              placeholder="Apretá Escuchar. Cada frase queda acá y el veredicto, al lado."
+            />
+          </div>
+          <FactcheckPanel sentences={sentences} />
+        </div>
+
+        <div
+          className="fc-stage"
+          role="tabpanel"
+          id="fc-video"
+          aria-labelledby="fc-tab-video"
+          hidden={mode !== 'video'}
+        >
+          <VodFeed politician={politician} allowWebSearch={allowWebSearch} active={mode === 'video'} />
+        </div>
       </div>
     </section>
   );

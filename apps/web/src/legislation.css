@@ -42,6 +42,165 @@
   font-size: 0.88rem;
 }
 
+.bill-card {
+  padding: 1.15rem 0 1.25rem;
+  border-bottom: 1px solid #e4ece8;
+}
+
+.bill-card h2 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.bill-card h2 a:hover {
+  color: #0f6b4c;
+}
+
+.bill-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin-top: 0.85rem;
+}
+
+.bill-progress {
+  position: relative;
+  height: 1.15rem;
+}
+
+.bill-progress-track {
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  top: 50%;
+  height: 0.28rem;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #d7e4de;
+  overflow: hidden;
+}
+
+.bill-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #14875a;
+}
+
+.bill-milestones {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bill-milestones li {
+  display: grid;
+  place-items: center;
+}
+
+.bill-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  box-sizing: border-box;
+  border: 2px solid #c5d5ce;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.bill-milestones .is-done .bill-dot {
+  border-color: #14875a;
+  background: #14875a;
+}
+
+.bill-milestones .is-current .bill-dot {
+  width: 0.86rem;
+  height: 0.86rem;
+  border-color: #12a36a;
+  background: #1dbe78;
+  box-shadow:
+    0 0 0 4px rgba(18, 163, 106, 0.2),
+    0 0 14px 3px rgba(29, 190, 120, 0.85);
+}
+
+.bill-progress.is-law .bill-milestones li:last-child .bill-dot {
+  box-shadow: 0 0 10px 2px rgba(18, 163, 106, 0.65);
+}
+
+.bill-progress.is-stopped .bill-progress-fill {
+  background: #b7c4be;
+}
+
+.bill-progress.is-stopped .is-done .bill-dot,
+.bill-progress.is-stopped .is-current .bill-dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-color: #8d9e96;
+  background: #8d9e96;
+  box-shadow: none;
+}
+
+.bill-activity,
+.bill-bulletin {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bill-activity {
+  color: #526860;
+  font-size: 0.92rem;
+}
+
+.bill-outcome {
+  margin-right: 0.4rem;
+  color: #6d7c76;
+  font-weight: 700;
+}
+
+.bill-bulletin {
+  color: #9aaba3;
+  font-size: 0.68rem;
+}
+
+.bill-progress .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .bill-progress-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'bar bar'
+      'date bulletin';
+  }
+
+  .bill-progress {
+    grid-area: bar;
+  }
+
+  .bill-activity {
+    grid-area: date;
+  }
+
+  .bill-bulletin {
+    grid-area: bulletin;
+    justify-self: end;
+  }
+}
+
 .bill-heading {
   margin-top: 1.5rem;
 }
