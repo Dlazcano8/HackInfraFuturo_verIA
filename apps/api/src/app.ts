@@ -899,6 +899,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
 
     const { message, mode, personId, previousClaim, allowWebSearch } = body.data;
     if (mode === 'general' && isConvergenceQuestion(message)) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       return reply.send({ mode, personId: null, ...convergenceDemoAnswer() });
     }
     if (mode === 'politico' && !personId) {

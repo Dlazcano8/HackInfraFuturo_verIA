@@ -35,11 +35,13 @@ it('POST /chat entrega la convergencia sin consultar la base ni el modelo', asyn
     EMBEDDING_PROVIDER: 'placeholder',
   });
   try {
+    const started = Date.now();
     const response = await app.inject({
       method: 'POST',
       url: '/chat',
       payload: { message: CONVERGENCE_QUESTION, mode: 'general', allowWebSearch: true },
     });
+    assert.ok(Date.now() - started >= 1800);
     assert.equal(response.statusCode, 200);
     const body = verificationChatResponseSchema.parse(response.json());
     assert.match(body.reply, /rebaja de penas a condenados por menores/);
