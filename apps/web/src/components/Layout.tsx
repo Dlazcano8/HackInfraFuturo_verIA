@@ -8,13 +8,16 @@ const links: { to: string; label: string }[] = [
   { to: '/modelos', label: 'Modelos' },
 ];
 
+const compactAt = 24;
+
 export function Layout() {
-  const [compact, setCompact] = useState(() => window.scrollY > 12);
+  const [compact, setCompact] = useState(() => window.scrollY >= compactAt);
 
   useEffect(() => {
-    let current = window.scrollY > 12;
+    let current = window.scrollY >= compactAt;
     const onScroll = () => {
-      const next = window.scrollY > 12;
+      // Keep the compact state through the last pixels of an upward scroll.
+      const next = current ? window.scrollY > 0 : window.scrollY >= compactAt;
       if (next === current) return;
       current = next;
       setCompact(next);
