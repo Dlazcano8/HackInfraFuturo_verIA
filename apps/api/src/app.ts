@@ -31,13 +31,14 @@ import {
   sanityCounters,
   saveDeclaration,
   sources,
+  storeChileSource,
   terms,
 } from '@veria/db';
-import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck } from '@veria/shared';
-import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
+import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck, SpokenFactcheckEvent } from '@veria/shared';
+import { personaSchema, SPOKEN_FACTCHECK_STREAM, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
-import { Readable } from 'node:stream';
+import { PassThrough, Readable } from 'node:stream';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -48,6 +49,7 @@ import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
 import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
 import type { Env } from './env.js';
 import { formatError } from './errors.js';
+import { searchOfficialEvidence } from './firecrawl.js';
 import { politicianMentions, profileEvidence } from './politician-chat.js';
 import { elevenLabsApiKey, requestSttToken } from './stt.js';
 import {
@@ -63,7 +65,11 @@ export type AppDeps = {
   screenSentence?: (text: string) => Promise<SentenceScreen>;
   classifySentence?: (text: string) => Promise<boolean>;
   suggestSentenceSource?: (text: string) => Promise<string>;
-  factcheckSpokenSentence?: (text: string, personId?: string) => Promise<SpokenFactcheck>;
+  factcheckSpokenSentence?: (
+    text: string,
+    personId?: string,
+    onWebSearch?: () => void,
+  ) => Promise<SpokenFactcheck>;
   saveDeclaration?: (input: {
     personId: string;
     nombre: string;
@@ -110,6 +116,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
         'VELUM_API_KEY',
         'EMBEDDING_API_KEY',
         'ELEVENLABS_API_KEY',
+        'FIRECRAWL_API_KEY',
       ],
     },
   });
@@ -608,18 +615,21 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           !(kind === 'social_post' && ownPosts) &&
           !(kind === 'serve_record' && ownAttendance),
       );
-      const documents = kbKinds.length ? await searchKb({ query: text, kinds: kbKinds, topK: 5 }, db) : [];
+      // Official transcripts and press releases can establish a past public remark.
+      if (kinds.includes('statement') && !kbKinds.includes('ministry_doc')) kbKinds.push('ministry_doc');
+      if (kinds.includes('statement') && !kbKinds.includes('chamber_session')) kbKinds.push('chamber_session');
+      const documents = await searchKb({ query: text, kinds: kbKinds, topK: 5, includeFirecrawl: true }, db);
       const statements =
         kinds.includes('statement') && personId
-          ? await findStatements(db, { query: text, personIds: [personId], limit: 4 })
+          ? await findStatements(db, { query: text, personIds: [personId], limit: 3 })
           : [];
       const posts =
-        ownPosts && personId ? await findPersonPosts(db, { query: text, personId, limit: 4 }) : [];
+        ownPosts && personId ? await findPersonPosts(db, { query: text, personId, limit: 3 }) : [];
       const attendance =
         ownAttendance && personId
           ? await getAttendance({ personId }, db).then((row) => (row ? [attendanceEvidence(row)] : []))
           : [];
-      return [...attendance, ...statements, ...posts, ...documents].slice(0, 8);
+      return [...attendance, ...statements, ...posts, ...documents];
     } finally {
       await sql.end({ timeout: 5 });
     }
@@ -633,28 +643,73 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     if (!env.DATABASE_URL && !deps.factcheckSpokenSentence) {
       return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
     }
-    try {
+    const { text, personId, speakerName } = body.data;
+    const firecrawlKey = env.FIRECRAWL_API_KEY;
+    const databaseUrl = env.DATABASE_URL;
+    const check = async (onWebSearch?: () => void) => {
       const result = deps.factcheckSpokenSentence
-        ? await deps.factcheckSpokenSentence(body.data.text, body.data.personId)
+        ? await deps.factcheckSpokenSentence(text, personId, onWebSearch)
         : await factcheckSpokenSentence(
-            body.data.text,
-            (kinds) => retrieveFactcheckHits(body.data.text, kinds, body.data.personId),
+            text,
+            (kinds) => retrieveFactcheckHits(text, kinds, personId),
             chat,
-            body.data.speakerName,
+            speakerName,
+            firecrawlKey && databaseUrl ? {
+              async search(claim) {
+                onWebSearch?.();
+                return searchOfficialEvidence(firecrawlKey, claim, deps.fetch ?? fetch);
+              },
+              async index(hits) {
+                const { db, sql } = createDb(databaseUrl);
+                try {
+                  const stored = await Promise.allSettled(hits.map((hit) => storeChileSource(db, {
+                    id: hit.sourceId,
+                    title: hit.title,
+                    kind: hit.kind,
+                    url: hit.url,
+                    body: hit.content,
+                    publishedAt: hit.publishedAt,
+                    authorityTier: hit.authorityTier,
+                    metadata: { ingestedBy: 'firecrawl', retrievedAt: new Date().toISOString() },
+                  }, [hit.content])));
+                  if (stored.some((item) => item.status === 'rejected')) {
+                    req.log.warn('voz: no se pudo indexar toda la evidencia web');
+                  }
+                } finally {
+                  await sql.end({ timeout: 5 });
+                }
+              },
+            } : undefined,
           );
       req.log.info(
         {
-          text: body.data.text,
-          speakerName: body.data.speakerName,
           checkable: result.checkable,
           label: result.checkable ? result.label : undefined,
           kinds: result.checkable ? result.kinds : undefined,
+          webSearch: result.checkable ? result.webSearch : undefined,
         },
         'voz: factcheck',
       );
-      return reply.send(result);
+      return result;
+    };
+    if (req.headers.accept === SPOKEN_FACTCHECK_STREAM) {
+      const stream = new PassThrough();
+      const send = (event: SpokenFactcheckEvent) => {
+        if (!stream.destroyed) stream.write(`${JSON.stringify(event)}\n`);
+      };
+      void check(() => send({ type: 'web_search' }))
+        .then((result) => send({ type: 'result', result }))
+        .catch((err: unknown) => {
+          req.log.error({ err }, 'voz: factcheck falló');
+          send({ type: 'error' });
+        })
+        .finally(() => stream.end());
+      return reply.type(SPOKEN_FACTCHECK_STREAM).header('Cache-Control', 'no-store').send(stream);
+    }
+    try {
+      return reply.send(await check());
     } catch (err) {
-      req.log.error({ err, text: body.data.text }, 'voz: factcheck falló');
+      req.log.error({ err }, 'voz: factcheck falló');
       return reply.status(502).send({ error: 'No se pudo verificar la oración.' });
     }
   });

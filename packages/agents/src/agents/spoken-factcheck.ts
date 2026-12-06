@@ -59,12 +59,10 @@ function cleanRationale(rationale: string): string {
 
 function citedSources(hits: SearchKbHit[], evidenceSourceIds: string[]) {
   const cited = new Set(evidenceSourceIds);
-  const chosen = hits.filter((hit) => cited.has(hit.sourceId));
-  const rows = chosen.length ? chosen : hits;
   const sources: Array<{ title: string; url: string | null; kind: FactcheckKind }> = [];
   const seen = new Set<string>();
-  for (const hit of rows) {
-    if (seen.has(hit.sourceId) || !isFactcheckKind(hit.kind)) continue;
+  for (const hit of hits) {
+    if (!cited.has(hit.sourceId) || seen.has(hit.sourceId) || !isFactcheckKind(hit.kind)) continue;
     seen.add(hit.sourceId);
     const url = hit.url && URL.canParse(hit.url) ? hit.url : null;
     sources.push({ title: hit.title, url, kind: hit.kind });
@@ -79,7 +77,7 @@ const incompleteUniversal =
   'No hay una evidencia indexada que contradiga directamente ese «siempre» o «nunca». Sin esa negación, la afirmación queda incompleta.';
 
 const spokenGuidance =
-  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite. Un «siempre» o un «nunca» (o «jamás») no se cierra por falta de respaldo. Buscá solo una evidencia concreta que lo niegue directo: para «nunca», un caso comprobable en que sí lo hizo o lo dijo; para «siempre», un dicho o un hecho específico y comparable que diga lo contrario. Si esa negación no está en los fragmentos, usa unverifiable y no cites fuentes de más. No uses false porque falte una confirmación ni true porque nadie lo haya contradicho. Una fuente serve_record de asistencia de esa misma persona sirve para comprobar su presencia en sala: si dice 100% o todas las sesiones y el registro muestra menos, usa false; si coincide, usa true. No uses la asistencia de otra persona.';
+  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite. Un «siempre» o un «nunca» (o «jamás») no se cierra por falta de respaldo. Buscá solo una evidencia concreta que lo niegue directo: para «nunca», un caso comprobable en que sí lo hizo o lo dijo; para «siempre», un dicho o un hecho específico y comparable que diga lo contrario. Si esa negación no está en los fragmentos, usa unverifiable y no cites fuentes de más. No uses false porque falte una confirmación ni true porque nadie lo haya contradicho. La ausencia de un registro no prueba que un hecho externo sea falso: si los fragmentos no lo contestan, usa unverifiable. Una fuente serve_record de asistencia de esa misma persona sirve para comprobar su presencia en sala: si dice 100% o todas las sesiones y el registro muestra menos, usa false; si coincide, usa true. No uses la asistencia de otra persona.';
 
 function foldWords(value: string): string {
   return value
@@ -94,14 +92,20 @@ function foldWords(value: string): string {
 export function evidenceForSpokenClaim(hits: SearchKbHit[], sentence: string): SearchKbHit[] {
   const said = foldWords(sentence);
   if (said.length < 12) return hits;
-  return hits.filter((hit) => !foldWords(hit.content).includes(said));
+  return hits.filter((hit) => hit.kind !== 'statement' || !foldWords(hit.content).includes(said));
 }
+
+export type SpokenWebFallback = {
+  search: (claim: { sentence: string; speakerName?: string; pastSpeech: boolean }) => Promise<SearchKbHit[]>;
+  index: (hits: SearchKbHit[]) => Promise<void>;
+};
 
 export async function factcheckSpokenSentence(
   text: string,
   retrieve: (kinds: FactcheckKind[]) => Promise<SearchKbHit[]>,
   runChat: (messages: ChatMessage[], options?: ChatOptions) => Promise<string> = chat,
   speakerName?: string,
+  web?: SpokenWebFallback,
 ): Promise<SpokenFactcheck> {
   const sentence = text.trim();
   if (!sentence) return { checkable: false };
@@ -115,7 +119,8 @@ export async function factcheckSpokenSentence(
       planOptions,
     ),
   );
-  const pastSpeech = claimsPastSpeech(sentence) || (planned.checkable && planned.pastSpeech);
+  const firstPersonRemark = claimsPastSpeech(sentence);
+  const pastSpeech = firstPersonRemark || (planned.checkable && planned.pastSpeech);
   const attendance = claimsAttendance(sentence);
   const plan = pastSpeech || attendance
     ? {
@@ -126,52 +131,68 @@ export async function factcheckSpokenSentence(
             ...(pastSpeech ? pastSpeechKinds : []),
             ...(attendance ? (['serve_record'] as const) : []),
           ]),
-        ].slice(0, 6),
+        ],
         pastSpeech,
       }
     : planned;
   if (!plan.checkable) return { checkable: false };
-  const hits = evidenceForSpokenClaim(await retrieve(plan.kinds), sentence);
   const universal = claimsUniversal(sentence);
-  if (!hits.length && (universal || plan.pastSpeech)) {
+  let hits = evidenceForSpokenClaim(await retrieve(plan.kinds), sentence);
+  if (!hits.length && !web && (universal || plan.pastSpeech)) {
     return {
       checkable: true,
       kinds: plan.kinds,
-      score: universal ? 0 : 80,
-      label: universal ? 'unverifiable' : 'false',
+      score: 0,
+      label: 'unverifiable',
       rationale: universal ? incompleteUniversal : missingPastSpeech,
       sources: [],
     };
   }
-  const verdict = await judgeEvidence(
-    {
-      id: randomUUID(),
-      text: speakerName ? `${speakerName} afirma: ${sentence}` : sentence,
-      sourceIds: [],
-    },
-    hits,
-    undefined,
-    runChat,
-    { guidance: spokenGuidance },
-  );
-  if (plan.pastSpeech && !universal && verdict.label === 'unverifiable') {
-    return spokenFactcheckSchema.parse({
-      checkable: true,
-      kinds: plan.kinds,
-      score: Math.max(1, Math.round(verdict.confidence * 100)),
-      label: 'false',
-      rationale: verdict.rationale.includes('no entregó evidencia')
-        ? missingPastSpeech
-        : cleanRationale(verdict.rationale),
-      sources: citedSources(hits, verdict.evidenceSourceIds),
-    });
+
+  const claim = {
+    id: randomUUID(),
+    text: speakerName ? `${speakerName} afirma: ${sentence}` : sentence,
+    sourceIds: [],
+  };
+  const judge = (evidence: SearchKbHit[]) =>
+    judgeEvidence(claim, evidence, undefined, runChat, { guidance: spokenGuidance });
+
+  let verdict = await judge(hits);
+  let webSearch: 'searched' | 'unavailable' | undefined;
+  if (web && verdict.label === 'unverifiable' && (!(firstPersonRemark || attendance) || speakerName)) {
+    let external: SearchKbHit[] = [];
+    try {
+      external = await web.search({
+        sentence,
+        speakerName: firstPersonRemark || attendance ? speakerName : undefined,
+        pastSpeech: plan.pastSpeech,
+      });
+      webSearch = 'searched';
+    } catch {
+      webSearch = 'unavailable';
+    }
+    if (external.length) {
+      hits = [...hits, ...external];
+      verdict = await judge(hits);
+      if (verdict.label !== 'unverifiable') {
+        const cited = new Set(verdict.evidenceSourceIds);
+        const used = external.filter(({ sourceId }) => cited.has(sourceId));
+        if (used.length) await web.index(used);
+      }
+    }
   }
+  const citations = citedSources(hits, verdict.evidenceSourceIds);
+  const missingSupport = verdict.rationale.includes('no entregó evidencia');
   return spokenFactcheckSchema.parse({
     checkable: true,
-    kinds: plan.kinds,
+    kinds: [...new Set([...plan.kinds, ...citations.map(({ kind }) => kind)])],
     score: Math.max(0, Math.min(100, Math.round(verdict.confidence * 100))),
     label: verdict.label,
-    rationale: cleanRationale(verdict.rationale),
-    sources: citedSources(hits, verdict.evidenceSourceIds),
+    rationale:
+      universal && verdict.label === 'unverifiable' && missingSupport
+        ? incompleteUniversal
+        : cleanRationale(verdict.rationale),
+    webSearch,
+    sources: citations,
   });
 }

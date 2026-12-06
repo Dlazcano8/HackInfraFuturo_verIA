@@ -1,4 +1,11 @@
-import type { FactcheckKind, SpokenFactcheck, VerdictLabel } from '@veria/shared';
+import {
+  SPOKEN_FACTCHECK_STREAM,
+  spokenFactcheckEventSchema,
+  spokenFactcheckSchema,
+  type FactcheckKind,
+  type SpokenFactcheck,
+  type VerdictLabel,
+} from '@veria/shared';
 import { sameSpokenWords, type TranscriptUpdate } from './sentences';
 
 export const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
@@ -26,6 +33,7 @@ export type LiveSentence = {
   id: string;
   text: string;
   checking: boolean;
+  searchingWeb: boolean;
   factcheck: SpokenFactcheck | null;
 };
 
@@ -34,24 +42,55 @@ export type SpokenSpeaker = {
   speakerName?: string;
 };
 
-async function factcheckLive(text: string, speaker: SpokenSpeaker): Promise<SpokenFactcheck | null> {
+async function factcheckLive(
+  text: string,
+  speaker: SpokenSpeaker,
+  onWebSearch: () => void,
+): Promise<SpokenFactcheck | null> {
   try {
     const response = await fetch(`${apiBase}/sentences/factcheck`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: SPOKEN_FACTCHECK_STREAM },
       body: JSON.stringify({
         text,
         ...(speaker.personId ? { personId: speaker.personId } : {}),
         ...(speaker.speakerName ? { speakerName: speaker.speakerName } : {}),
       }),
     });
-    const payload = (await response.json().catch(() => null)) as SpokenFactcheck | { error?: string } | null;
     if (!response.ok) {
-      console.warn('[veria] factcheck falló', response.status, payload);
+      console.warn('[veria] factcheck falló', response.status);
       return null;
     }
-    console.info('[veria] factcheck', payload);
-    return payload as SpokenFactcheck;
+    if (!response.headers.get('Content-Type')?.includes(SPOKEN_FACTCHECK_STREAM)) {
+      const payload = spokenFactcheckSchema.parse(await response.json());
+      console.info('[veria] factcheck', payload);
+      return payload;
+    }
+    const reader = response.body?.pipeThrough(new TextDecoderStream()).getReader();
+    if (!reader) return null;
+    try {
+      let buffer = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += value;
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = spokenFactcheckEventSchema.parse(JSON.parse(line));
+          if (event.type === 'web_search') onWebSearch();
+          if (event.type === 'result') {
+            console.info('[veria] factcheck', event.result);
+            return event.result;
+          }
+          if (event.type === 'error') return null;
+        }
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    return null;
   } catch (err) {
     console.warn('[veria] factcheck sin respuesta', err);
     return null;
@@ -70,7 +109,7 @@ export function mergeSpokenSentences(
     const text = revised.get(index);
     if (!text || text === sentence.text) return [sentence];
     if (sameSpokenWords(text, sentence.text)) return [{ ...sentence, text }];
-    const next = { ...sentence, id: crypto.randomUUID(), text, checking: false, factcheck: null };
+    const next = { ...sentence, id: crypto.randomUUID(), text, checking: false, searchingWeb: false, factcheck: null };
     verify.push(next);
     return [next];
   });
@@ -78,6 +117,7 @@ export function mergeSpokenSentences(
     id: crypto.randomUUID(),
     text,
     checking: false,
+    searchingWeb: false,
     factcheck: null,
   }));
   verify.push(...added);
@@ -114,9 +154,9 @@ export async function verifySpokenSentence(
     console.info('[veria] no se muestra: el clasificador no la marcó verificable');
     return;
   }
-  update(id, { checking: true });
-  const factcheck = await factcheckLive(text, speaker);
-  update(id, { checking: false, factcheck });
+  update(id, { checking: true, searchingWeb: false });
+  const factcheck = await factcheckLive(text, speaker, () => update(id, { searchingWeb: true }));
+  update(id, { checking: false, searchingWeb: false, factcheck });
 }
 
 export function SentenceTranscript({ sentences, partial }: { sentences: LiveSentence[]; partial: string }) {
@@ -128,7 +168,9 @@ export function SentenceTranscript({ sentences, partial }: { sentences: LiveSent
             <p>{sentence.text}</p>
             {sentence.checking ? (
               <span className="voice-checking">
-                <span className="voice-checking-label">Verificando</span>
+                <span className="voice-checking-label">
+                  {sentence.searchingWeb ? 'Buscando fuentes en la web…' : 'Verificando'}
+                </span>
                 <span className="voice-spinner" aria-hidden="true" />
               </span>
             ) : shownVerdict(sentence) ? (
@@ -158,7 +200,9 @@ export function FactcheckPanel({ sentences, framed = true }: { sentences: LiveSe
             <p>{sentence.text}</p>
             {sentence.checking || !verdict ? (
               <span className="voice-checking">
-                <span className="voice-checking-label">Verificando</span>
+                <span className="voice-checking-label">
+                  {sentence.searchingWeb ? 'Buscando fuentes en la web…' : 'Verificando'}
+                </span>
                 <span className="voice-spinner" aria-hidden="true" />
               </span>
             ) : (
@@ -170,6 +214,8 @@ export function FactcheckPanel({ sentences, framed = true }: { sentences: LiveSe
                 </p>
                 <p className="muted">{verdict.kinds.map((kind) => KIND_LABEL[kind]).join(', ')}</p>
                 <p>{verdict.rationale}</p>
+                {verdict.webSearch === 'unavailable' ? <p className="muted">La búsqueda web no estuvo disponible.</p> : null}
+                {verdict.webSearch === 'searched' ? <p className="muted">Se consultaron fuentes web.</p> : null}
                 {verdict.sources.length ? (
                   <ul className="voice-sources">
                     {verdict.sources.map((source) => (

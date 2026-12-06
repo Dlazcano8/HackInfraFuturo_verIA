@@ -37,6 +37,7 @@ export const spokenFactcheckSchema = z.discriminatedUnion('checkable', [
     score: z.number().int().min(0).max(100),
     label: verdictLabelSchema,
     rationale: z.string().min(1),
+    webSearch: z.enum(['searched', 'unavailable']).optional(),
     sources: z.array(
       z.object({
         title: z.string().min(1),
@@ -47,6 +48,14 @@ export const spokenFactcheckSchema = z.discriminatedUnion('checkable', [
   }),
 ]);
 
+export const SPOKEN_FACTCHECK_STREAM = 'application/x-ndjson';
+export const spokenFactcheckEventSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('web_search') }),
+  z.object({ type: z.literal('result'), result: spokenFactcheckSchema }),
+  z.object({ type: z.literal('error') }),
+]);
+
+export type SpokenFactcheckEvent = z.infer<typeof spokenFactcheckEventSchema>;
 export type FactcheckKind = (typeof FACTCHECK_KINDS)[number];
 export type SentenceCheck = z.infer<typeof sentenceCheckSchema>;
 export type SentenceSource = z.infer<typeof sentenceSourceSchema>;

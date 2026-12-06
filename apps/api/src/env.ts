@@ -23,6 +23,7 @@ const envSchema = z.object({
   EMBEDDING_API_KEY: z.string().optional(),
   /** ElevenLabs speech-to-text. Vacío = POST /stt/token responde 503. */
   ELEVENLABS_API_KEY: z.string().optional(),
+  FIRECRAWL_API_KEY: z.string().trim().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
