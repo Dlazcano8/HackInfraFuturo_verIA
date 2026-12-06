@@ -53,6 +53,16 @@ La KB activa de evidencia chilena conserva el ID `kb-noticias-cl`. El manifiesto
 
 Las fuentes oficiales curadas se versionan en `data/processed/sources-oficiales-cl.json`. Cada entrada lleva un identificador fijo, URL oficial, fecha y localizador. La primera entrada resume el artículo primero transitorio de la Ley 21.561. El arranque de la API y `pnpm db:seed` cargan cada nueva entrada y su fragmento en la misma KB, incluso si la base ya tiene noticias. Los identificadores existentes se omiten al repetir la carga.
 
+La muestra de X se versiona en `data/processed/publicaciones-x-cl.json`. Cada registro vincula el ID de la publicación con el UUID de la persona e incluye fecha, cuenta, resumen y una referencia de verificación. El arranque y `pnpm db:seed` indexan estos resúmenes como `social_post` con ID `x-<postId>`. El perfil los consulta mediante `GET /politicos/:id/publicaciones`. Una publicación sirve para atribuir lo que publicó la cuenta. Para comprobar los hechos se usan fuentes independientes, como la votación 52944 de la Cámara para el caso de Meza. Este catálogo es curado y se puede cargar sin un token de X.
+
+### Demo de la API de X
+
+Después de `pnpm db:migrate`, `pnpm kb:import:x-demo` vuelve a cargar exclusivamente las publicaciones de X. El lector simulado devuelve `data` y `meta.result_count`, con publicaciones ordenadas por ID y un filtro equivalente a `since_id`. El campo simulado `text` contiene el resumen curado. Los IDs y enlaces remiten a publicaciones reales. Para añadir un ejemplo manual, comprueba autor y fecha, registra el ID y redacta el resumen en `publicaciones-x-cl.json`. No se hace ninguna petición a X durante esta carga.
+
+En la ficha, el widget oficial de X muestra la publicación original con las imágenes, los videos y las vistas previas desactivados. Si el widget no carga, la ficha muestra el fragmento literal opcional `excerpt` con un enlace al original. El texto indexado en la KB sigue siendo el resumen.
+
+**Integración futura.** La vía principal para automatizar la ingesta es la [API oficial de X](https://docs.x.com/x-api/users/get-posts), con un Bearer Token de la aplicación de VerIA. El importador real resolvería cada cuenta a su ID, consultaría `GET /2/users/{id}/tweets` con `since_id`, excluiría respuestas y reposts y guardaría los seleccionados por ID. La primera carga propuesta cubre hasta 20 publicaciones por cuenta, con una consulta incremental cada hora. Antes de activar esa vía, se debe confirmar que el acceso cubra el tratamiento y la visualización del contenido, y fijar el tope de gasto. [Política de X](https://docs.x.com/developer-terms/policy) · [Precios de la API](https://docs.x.com/x-api/getting-started/pricing)
+
 Tras aplicar las migraciones, configura `DATABASE_URL` y `VELUM_API_KEY` en `.env`. Ejecuta `pnpm news:ingest` para una pasada o `pnpm news:ingest --watch` para repetir cada 30 minutos mientras el proceso esté activo. Las pruebas del parser y de reingesta corren con `pnpm test:news`.
 
 El piloto `pnpm kb:import:dipres` descarga los XML de la Ley de Presupuestos 2025 y 2026 y valida que ambos sean de presupuesto inicial. Extrae el campo `totalGastosCLP` del programa FONASA `16.02.01` en miles de pesos nominales, calcula la variación en código e indexa el comparativo con ambos enlaces. El importador solo necesita `DATABASE_URL`; Velum usa el fragmento indexado cuando responde a través de `/factcheck`. Repetir el comando conserva una sola fuente y actualiza su fragmento si cambian los datos.
@@ -118,7 +128,7 @@ Documento / pieza de evidencia dentro de una KB.
 
 `source_kind` (`@veria/shared` → `SOURCE_KINDS`):
 
-`law` · `ministry_doc` · `serve_record` · `chamber_session` · `news` · `poll` · `wiki` · `statement`
+`law` · `ministry_doc` · `serve_record` · `chamber_session` · `news` · `poll` · `wiki` · `social_post` · `statement`
 
 Seed: `data/processed/sources.json`
 
@@ -134,7 +144,7 @@ Fragmentos para retrieval / embeddings.
 
 Hoy el seed de demo **no** popula chunks. Las declaraciones de voz sí escriben un chunk por oración, con embedding de 1024 dimensiones.
 
-Índices de retrieval (migración `0005_statement_indexes`):
+Índices de retrieval (migración `0006_statement_indexes`):
 
 - GIN sobre `to_tsvector('spanish', content)` para la búsqueda de texto que usan los agentes.
 - B-tree de `metadata->>'personId'` para filtrar por político sin recorrer toda la KB.

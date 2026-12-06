@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { screenSentence } from '../../../packages/agents/src/agents/sentence-screen.ts';
+import { screenSentence } from '@veria/agents';
 import { buildApp } from './app.js';
 import type { Env } from './env.js';
 

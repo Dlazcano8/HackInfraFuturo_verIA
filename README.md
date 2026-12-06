@@ -40,6 +40,8 @@ Para probar el **chat de verificación**, usa `LLM_PROVIDER=velum` y configura `
 
 Una pregunta como «¿Con ese aumento FONASA podrá financiar más prestaciones?» puede mostrar **Inferencia** debajo de **No verificable** si hay evidencia relacionada pero insuficiente. El chat identifica qué dato respalda la hipótesis y qué falta para comprobarla. Si no hay evidencia relevante, muestra el veredicto sin una inferencia.
 
+Para la demo de X, `pnpm kb:import:x-demo` carga las publicaciones curadas usando un lector simulado. Se ven en los perfiles de los cinco políticos y quedan disponibles para el chat. El comando funciona con Postgres migrado, sin token de X. El catálogo y la ruta para automatizarlo están descritos en [Base de datos](docs/DATABASE.md#demo-de-la-api-de-x).
+
 ## Scripts
 
 | Script | Qué hace |

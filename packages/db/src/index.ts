@@ -12,3 +12,5 @@ export {
   type StatementHit,
 } from './statements.js';
 export * from './schema.js';
+export { indexCuratedXPosts, readCuratedXPosts } from './x-posts.js';
+export { getMockXTimeline } from './x-demo.js';

@@ -8,6 +8,7 @@ export const SOURCE_KINDS = [
   'news',
   'poll',
   'wiki',
+  'social_post',
   'statement',
 ] as const;
 
@@ -66,6 +67,10 @@ const wikiSchema = sourceBaseSchema.extend({
   pageTitle: z.string().min(1),
 });
 
+const socialPostSchema = sourceBaseSchema.extend({
+  kind: z.literal('social_post'),
+});
+
 const statementSchema = sourceBaseSchema.extend({
   kind: z.literal('statement'),
   personId: z.string().uuid(),
@@ -81,6 +86,7 @@ export const sourceSchemas = {
   news: newsSchema,
   poll: pollSchema,
   wiki: wikiSchema,
+  social_post: socialPostSchema,
   statement: statementSchema,
 } as const;
 
@@ -92,6 +98,7 @@ export type SourceMap = {
   news: z.infer<typeof newsSchema>;
   poll: z.infer<typeof pollSchema>;
   wiki: z.infer<typeof wikiSchema>;
+  social_post: z.infer<typeof socialPostSchema>;
   statement: z.infer<typeof statementSchema>;
 };
 
@@ -105,5 +112,6 @@ export const sourceSchema = z.discriminatedUnion('kind', [
   newsSchema,
   pollSchema,
   wikiSchema,
+  socialPostSchema,
   statementSchema,
 ]);

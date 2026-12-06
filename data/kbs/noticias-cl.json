@@ -2,7 +2,7 @@
   "id": "kb-noticias-cl",
   "nombre": "Evidencia de Chile",
   "descripcion": "Noticias chilenas y fuentes oficiales para verificar afirmaciones.",
-  "kinds": ["news", "law", "ministry_doc"],
+  "kinds": ["news", "law", "ministry_doc", "chamber_session", "social_post"],
   "feeds": [
     {
       "outlet": "Cooperativa",

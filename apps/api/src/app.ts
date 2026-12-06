@@ -21,6 +21,7 @@ import {
   kbs,
   mergeHits,
   persons,
+  readCuratedXPosts,
   recentStatements,
   sanityCounters,
   saveDeclaration,
@@ -530,6 +531,15 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     } catch {
       return reply.status(502).send({ error: 'No se pudo guardar la declaración.' });
     }
+  });
+
+  app.get('/politicos/:id/publicaciones', async (req, reply) => {
+    const params = politicoParamsSchema.safeParse(req.params);
+    if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
+    const posts = await readCuratedXPosts();
+    return posts
+      .filter((post) => post.personId === params.data.id)
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.postId.localeCompare(a.postId));
   });
 
   app.post('/chat', async (req, reply) => {

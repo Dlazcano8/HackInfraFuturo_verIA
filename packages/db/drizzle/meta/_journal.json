@@ -33,15 +33,22 @@
     {
       "idx": 4,
       "version": "7",
-      "when": 1764987200000,
-      "tag": "0004_statement_kind",
+      "when": 1796524268858,
+      "tag": "0004_social_post",
       "breakpoints": true
     },
     {
       "idx": 5,
       "version": "7",
-      "when": 1764990800000,
-      "tag": "0005_statement_indexes",
+      "when": 1796524300000,
+      "tag": "0005_statement_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796524400000,
+      "tag": "0006_statement_indexes",
       "breakpoints": true
     }
   ]

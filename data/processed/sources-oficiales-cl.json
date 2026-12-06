@@ -14,5 +14,22 @@
       "locator": "Artículo primero transitorio",
       "contentType": "summary"
     }
+  },
+  {
+    "id": "cl-camara-votacion-52944-antipitutos",
+    "kind": "chamber_session",
+    "chamber": "Cámara de Diputadas y Diputados",
+    "sessionDate": "2025-03-24",
+    "title": "Cámara de Diputadas y Diputados — votación del proyecto antipitutos, boletín 11364-06",
+    "body": "La Cámara rechazó el proyecto antipitutos (boletín 11364-06) el 24 de marzo de 2025. Registró 64 votos a favor, 23 en contra y 36 abstenciones, por debajo del quórum de 77 votos favorables. La moción fue presentada en 2017 por José Antonio Kast y quedó archivada. La inhabilidad propuesta alcanzaba a familiares de autoridades que no pudieran acreditar idoneidad profesional para el cargo y contemplaba una excepción para la Alta Dirección Pública.",
+    "url": "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=52944",
+    "publishedAt": "2025-03-24T00:00:00.000Z",
+    "authorityTier": 5,
+    "metadata": {
+      "publisher": "Cámara de Diputadas y Diputados de Chile",
+      "locator": "Votación 52944, boletín 11364-06",
+      "contentType": "summary",
+      "verificationUrl": "https://www.camara.cl/cms/2025/03/24/sala-rechazo-inhabilidad-de-ingreso-de-familiares-de-autoridades-a-cargos-publicos/"
+    }
   }
 ]
