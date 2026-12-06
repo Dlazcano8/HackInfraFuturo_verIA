@@ -1,10 +1,11 @@
-import { sourceSchemas, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
 import { count, eq, sql } from 'drizzle-orm';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb } from './client.js';
+import { indexCuratedXPosts } from './x-posts.js';
 import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
 import { claims, kbs, organs, parties, persons, sources, terms, verdicts } from './schema.js';
 
@@ -19,6 +20,7 @@ const SOURCE_KINDS = new Set<SourceKind>([
   'news',
   'poll',
   'wiki',
+  'social_post',
 ]);
 
 const VERDICT_LABEL_SET = new Set<string>(VERDICT_LABELS);
@@ -191,7 +193,9 @@ export async function seedIfEmpty(databaseUrl: string): Promise<{ seeded: boolea
 }
 
 /** Idempotent load of data/processed/cl-*.json. Runs even when the demo seed was skipped. */
-export async function upsertChileRoster(databaseUrl: string): Promise<{ persons: number; terms: number }> {
+export async function upsertChileRoster(
+  databaseUrl: string,
+): Promise<{ persons: number; terms: number }> {
   const { db, sql: client } = createDb(databaseUrl);
 
   try {
@@ -304,24 +308,40 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await seedIfEmpty(databaseUrl);
   await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
+  await indexCuratedXPosts(databaseUrl);
 }
 
 async function seedOfficialSources(databaseUrl: string): Promise<void> {
-  const documents = sourceSchemas.law
+  const documents = sourceSchema
     .array()
     .parse(await readJson<unknown>(path.join(resolveProcessedDir(), 'sources-oficiales-cl.json')));
   const { db, sql } = createDb(databaseUrl);
   try {
     let added = 0;
-    for (const { publishedAt, number, jurisdiction, metadata, ...source } of documents) {
+    for (const {
+      id,
+      kind,
+      title,
+      body,
+      url,
+      authorityTier,
+      publishedAt,
+      metadata,
+      ...details
+    } of documents) {
       const inserted = await storeChileSource(
         db,
         {
-          ...source,
+          id,
+          kind,
+          title,
+          body,
+          authorityTier,
+          ...(url ? { url } : {}),
           publishedAt: publishedAt ? new Date(publishedAt) : null,
-          metadata: { ...metadata, number, jurisdiction },
+          metadata: { ...metadata, ...details },
         },
-        [source.body],
+        [body],
       );
       if (inserted) added++;
     }
@@ -342,6 +362,7 @@ async function main(): Promise<void> {
   await seedIfEmpty(databaseUrl);
   await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
+  await indexCuratedXPosts(databaseUrl);
 }
 
 const isDirectRun =

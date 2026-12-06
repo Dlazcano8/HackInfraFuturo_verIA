@@ -45,21 +45,21 @@ test('rechaza documentos con DTD y documentos sin canal RSS', () => {
   assert.throws(() => parseFeed('<html/>', feed));
 });
 
-test('el catálogo oficial declara leyes con referencia y un fragmento de evidencia', async () => {
+test('el catálogo oficial declara fuentes con referencia y un fragmento de evidencia', async () => {
   const catalog = JSON.parse(
     await readFile(new URL('../../data/processed/sources-oficiales-cl.json', import.meta.url), 'utf8'),
   );
   const manifest = JSON.parse(
     await readFile(new URL('../../data/kbs/noticias-cl.json', import.meta.url), 'utf8'),
   );
-  const { sourceSchemas } = await import('../../packages/shared/dist/index.js');
-  const laws = sourceSchemas.law.array().min(1).parse(catalog);
-  assert.equal(new Set(laws.map((law) => law.id)).size, laws.length);
-  for (const law of laws) {
-    assert.ok(manifest.kinds.includes(law.kind));
-    assert.equal(law.jurisdiction, 'CL');
-    assert.equal(new URL(law.url).protocol, 'https:');
-    assert.ok(law.metadata?.locator);
-    assert.ok(law.body.trim());
+  const { sourceSchema } = await import('../../packages/shared/dist/index.js');
+  const documents = sourceSchema.array().min(1).parse(catalog);
+  assert.equal(new Set(documents.map((document) => document.id)).size, documents.length);
+  for (const document of documents) {
+    assert.ok(manifest.kinds.includes(document.kind));
+    if (document.kind === 'law') assert.equal(document.jurisdiction, 'CL');
+    assert.equal(new URL(document.url).protocol, 'https:');
+    assert.ok(document.metadata?.locator);
+    assert.ok(document.body.trim());
   }
 });

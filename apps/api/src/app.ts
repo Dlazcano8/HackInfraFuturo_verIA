@@ -1,6 +1,6 @@
 import cors from '@fastify/cors';
 import { chat, judgeEvidence, models, resetLlmClient, searchKb, verifyChatMessage } from '@veria/agents';
-import { CHILE_NEWS_KB_ID, createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
+import { CHILE_NEWS_KB_ID, createDb, kbs, persons, readCuratedXPosts, sanityCounters, sources } from '@veria/db';
 import type { Persona } from '@veria/shared';
 import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
@@ -389,6 +389,15 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
     });
 
     return reply.send(persona);
+  });
+
+  app.get('/politicos/:id/publicaciones', async (req, reply) => {
+    const params = politicoParamsSchema.safeParse(req.params);
+    if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
+    const posts = await readCuratedXPosts();
+    return posts
+      .filter((post) => post.personId === params.data.id)
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.postId.localeCompare(a.postId));
   });
 
   app.post('/chat', async (req, reply) => {

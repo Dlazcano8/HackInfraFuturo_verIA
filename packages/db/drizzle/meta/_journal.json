@@ -29,6 +29,13 @@
       "when": 1764983600000,
       "tag": "0003_party_program_emphasis",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796524268858,
+      "tag": "0004_social_post",
+      "breakpoints": true
     }
   ]
 }

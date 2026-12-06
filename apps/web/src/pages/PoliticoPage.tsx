@@ -1,8 +1,12 @@
+import { curatedXPostSchema, type CuratedXPost } from '@veria/shared';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
+import { XPostCard } from '../politicos/XPostCard';
 import '../politicos.css';
+
+const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
 
 export function PoliticoPage() {
   usePoliticosMode(true);
@@ -14,7 +18,7 @@ export function PoliticoPage() {
     let cancelled = false;
     loadRoster()
       .then((roster) => {
-        if (!cancelled) setPerson(id ? roster.byId.get(id) ?? null : null);
+        if (!cancelled) setPerson(id ? (roster.byId.get(id) ?? null) : null);
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err));
@@ -31,7 +35,11 @@ export function PoliticoPage() {
       </Link>
       {error ? <p className="politicos-status">{error}</p> : null}
       {person === undefined && !error ? <p className="politicos-status">Cargando…</p> : null}
-      {person === null ? <p className="politicos-status">Esa persona no está en la nómina del 5 de diciembre de 2026.</p> : null}
+      {person === null ? (
+        <p className="politicos-status">
+          Esa persona no está en la nómina del 5 de diciembre de 2026.
+        </p>
+      ) : null}
       {person ? <Profile person={person} /> : null}
     </section>
   );
@@ -54,7 +62,12 @@ function Profile({ person }: { person: Politician }) {
     <article className="profile">
       <div className="profile-photo" style={{ borderColor: person.color }}>
         {person.foto && !broken ? (
-          <img src={person.foto} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+          <img
+            src={person.foto}
+            alt=""
+            referrerPolicy="no-referrer"
+            onError={() => setBroken(true)}
+          />
         ) : (
           <span>{person.label.slice(0, 1)}</span>
         )}
@@ -86,7 +99,48 @@ function Profile({ person }: { person: Politician }) {
             </a>
           </p>
         ) : null}
+        <XPublications personId={person.id} />
       </div>
     </article>
+  );
+}
+function XPublications({ personId }: { personId: string }) {
+  const [posts, setPosts] = useState<CuratedXPost[]>([]);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setPosts([]);
+    setError(false);
+    fetch(`${apiBase}/politicos/${encodeURIComponent(personId)}/publicaciones`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Error al consultar las publicaciones.');
+        return curatedXPostSchema.array().parse(await response.json());
+      })
+      .then((result) => {
+        if (!controller.signal.aborted) setPosts(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, [personId]);
+
+  if (error)
+    return (
+      <p className="profile-note" role="status">
+        No se pudieron cargar las publicaciones de X.
+      </p>
+    );
+  if (!posts.length) return null;
+  return (
+    <section className="profile-publications" aria-label="Publicaciones de X">
+      <h2>Publicaciones de X</h2>
+      {posts.map((post) => (
+        <XPostCard key={post.postId} post={post} />
+      ))}
+    </section>
   );
 }
