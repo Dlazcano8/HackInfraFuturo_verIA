@@ -92,3 +92,19 @@ services:
         fromDatabase:
           name: veria-db
           property: connectionString
+
+  - type: cron
+    name: veria-proyectos
+    runtime: node
+    schedule: "30 8 * * *"
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @veria/shared --filter @veria/db build
+    startCommand: node scripts/ingest/run-bills.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veria-db
+          property: connectionString
+      - key: FIRECRAWL_API_KEY
+        sync: false

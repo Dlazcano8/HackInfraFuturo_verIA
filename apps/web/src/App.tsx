@@ -8,6 +8,7 @@ import { LandingPage } from './pages/LandingPage';
 import { PartidoPage } from './pages/PartidoPage';
 import { PoliticoPage } from './pages/PoliticoPage';
 import { PoliticosPage } from './pages/PoliticosPage';
+import { ProjectPage, ProjectsPage } from './pages/ProjectsPage';
 import { RedesPage } from './pages/RedesPage';
 import { SanityCheckPage } from './pages/SanityCheckPage';
 import { VozPage } from './pages/VozPage';
@@ -28,6 +29,8 @@ export function App() {
         <Route path="politicos" element={<PoliticosPage />} />
         <Route path="politicos/:id" element={<PoliticoPage />} />
         <Route path="politico/:id" element={<PoliticoRedirect />} />
+        <Route path="proyectos" element={<ProjectsPage />} />
+        <Route path="proyectos/:bulletin" element={<ProjectPage />} />
         <Route path="chat" element={<ChatPage />} />
         <Route path="voz" element={<VozPage />} />
         <Route path="redes" element={<RedesPage />} />

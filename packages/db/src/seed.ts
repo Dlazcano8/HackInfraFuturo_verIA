@@ -1,9 +1,10 @@
-import { pollEditionSchema, sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { billSchema, pollEditionSchema, sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
 import { count, eq, sql } from 'drizzle-orm';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { storeBill } from './bills.js';
 import { createDb } from './client.js';
 import { indexCongressAttendance } from './attendance.js';
 import { storePollEdition } from './polls.js';
@@ -314,6 +315,19 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await indexCuratedXPosts(databaseUrl);
   await indexCongressAttendance(databaseUrl);
   await seedPolls(databaseUrl);
+  await seedBills(databaseUrl);
+}
+
+async function seedBills(databaseUrl: string): Promise<void> {
+  const bills = billSchema.array().parse(
+    await readJson<unknown>(path.join(resolveProcessedDir(), 'proyectos-cl.json')),
+  );
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    for (const bill of bills) await storeBill(db, bill);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 async function seedPolls(databaseUrl: string): Promise<void> {
@@ -382,6 +396,7 @@ async function main(): Promise<void> {
   await indexCuratedXPosts(databaseUrl);
   await indexCongressAttendance(databaseUrl);
   await seedPolls(databaseUrl);
+  await seedBills(databaseUrl);
 }
 
 const isDirectRun =

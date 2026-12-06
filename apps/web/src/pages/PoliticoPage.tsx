@@ -6,6 +6,7 @@ import {
 } from '@veria/shared';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { ProfileVotes } from '../components/LegislativeVotes';
 import { ChatConversation } from '../components/ChatConversation';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
@@ -161,6 +162,7 @@ function Profile({ person }: { person: Politician }) {
           {person.rol === 'diputado' || person.rol === 'senador' ? (
             <>
               <AttendanceSection personId={person.id} />
+              <ProfileVotes subject="politicos" id={person.id} />
               <PatrimonySection personId={person.id} />
             </>
           ) : null}

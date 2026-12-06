@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ProfileVotes } from '../components/LegislativeVotes';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { emphasisOf, loadRoster, type Politician, type PoliticianRol } from '../politicos/model';
 import '../politicos.css';
@@ -99,6 +100,7 @@ export function PartidoPage() {
               );
             },
           )}
+          <ProfileVotes subject="partidos" id={code} />
         </>
       ) : null}
     </section>

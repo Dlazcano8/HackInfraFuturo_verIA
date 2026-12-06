@@ -1,0 +1,38 @@
+.legislative-page {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.legislative-page input {
+  display: block;
+  margin-block: 0.4rem 1rem;
+  padding: 0.5rem;
+  width: min(100%, 28rem);
+}
+
+.legislative-entry {
+  border-bottom: 1px solid var(--line, #dedede);
+  padding-block: 0.75rem;
+}
+
+.legislative-entry h2,
+.legislative-entry h3,
+.legislative-entry p {
+  margin: 0.35rem 0;
+}
+
+.legislative-section {
+  margin-top: 1.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.legislative-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.legislative-entry summary {
+  cursor: pointer;
+}
