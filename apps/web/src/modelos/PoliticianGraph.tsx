@@ -177,11 +177,7 @@ export function PoliticianGraph() {
         : null}
       <div className="modelos-caption" id={captionId}>
         <h1>Modelos</h1>
-        <p>
-          {model
-            ? `${model.points.length} políticos · ${model.edges.length} vínculos. Una línea es al menos una noticia en común.`
-            : 'Una línea une a dos políticos cuando comparten al menos una noticia.'}
-        </p>
+        <p>174 políticos · 11335 vínculos.</p>
       </div>
       {tip ? <TipCard tip={tip} /> : null}
     </div>

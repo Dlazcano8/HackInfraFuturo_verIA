@@ -106,6 +106,867 @@ a {
   margin: 0 auto;
 }
 
+.slide-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #000;
+}
+
+.slide-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  opacity: 0;
+  animation: slide-blackout-in 1000ms ease-in forwards;
+}
+
+@keyframes slide-blackout-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-page-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  pointer-events: none;
+  animation: slide-page-reveal 3000ms ease-in-out forwards;
+}
+
+@keyframes slide-page-reveal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.slide-map-sheet {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  cursor: crosshair;
+  animation: slide-from-top 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-map-sheet.is-still {
+  animation: none;
+}
+
+.slide-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-map-sheet .chile-dot {
+  fill: #fff;
+  pointer-events: none;
+  transition: cx 420ms cubic-bezier(0.22, 1, 0.36, 1), cy 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    r 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-map-sheet .chile-dot.is-hot {
+  fill: #fff;
+}
+
+.slide-morph .chile-dot {
+  transition: cx 1000ms cubic-bezier(0.22, 1, 0.36, 1), cy 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    r 1000ms cubic-bezier(0.22, 1, 0.36, 1), opacity 1000ms ease;
+}
+
+.slide-morph.is-settled .chile-dot {
+  transition: cx 420ms cubic-bezier(0.22, 1, 0.36, 1), cy 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    r 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-morph .chile-dot,
+  .slide-map-svg,
+  .slide-title {
+    transition: none;
+  }
+}
+
+.slide-title {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, calc(-50% - 110vh));
+  color: #fff;
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+  font-size: clamp(4.5rem, 13vw, 10.5rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-title.is-in {
+  transform: translate(-50%, -50%);
+}
+
+.slide-morph.is-falling {
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  animation: slide-four-old-content-fall 900ms cubic-bezier(0.55, 0, 0.8, 0.4) both;
+}
+
+.slide-four {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  color: #fff;
+  background: transparent;
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+}
+
+.slide-four-header {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.5rem, 6vw, 5rem) 1.5rem;
+  background: linear-gradient(#000 82%, transparent);
+  transform: translateY(-110%);
+  animation: slide-four-header-in 800ms 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four-header h1,
+.slide-four-header h2 {
+  margin: 0;
+}
+
+.slide-four-header h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.slide-four-header h2 {
+  margin-top: 0.75rem;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(0.65rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.slide-four-header.is-out {
+  animation: slide-four-header-out 500ms cubic-bezier(0.55, 0, 0.8, 0.4) forwards;
+}
+
+.slide-five-header {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  width: min(86vw, 1050px);
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.5rem, 6vw, 5rem) 1.5rem;
+  text-align: right;
+  background: linear-gradient(#000 82%, transparent);
+  transform: translateX(110%);
+  animation: slide-five-header-in 800ms 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-five-header h1,
+.slide-five-header h2 {
+  margin: 0;
+}
+
+.slide-five-header h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.slide-five-header h2 {
+  margin-top: 0.75rem;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(0.7rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.slide-five-header.is-out {
+  animation: slide-five-header-out 500ms cubic-bezier(0.55, 0, 0.8, 0.4) forwards;
+}
+
+.slide-six-header {
+  position: absolute;
+  z-index: 4;
+  top: clamp(2rem, 6vh, 5rem);
+  left: 50%;
+  width: min(90vw, 1100px);
+  text-align: center;
+  transform: translate(-50%, -120px);
+  opacity: 0;
+  animation: slide-six-header-in 800ms 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-six-header h1,
+.slide-six-header h2 {
+  margin: 0;
+}
+
+.slide-six-header h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.slide-six-header h2 {
+  margin-top: 0.75rem;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.slide-six-question {
+  position: absolute;
+  z-index: 3;
+  top: 54%;
+  left: 50%;
+  color: #fff;
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+  font-size: clamp(15rem, 42vw, 34rem);
+  line-height: 0.75;
+  transform: translate(-50%, -50%) scale(0.25);
+  opacity: 0;
+  pointer-events: none;
+  animation: slide-six-question-in 700ms 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-six-header.is-out {
+  animation: slide-six-header-out 450ms cubic-bezier(0.55, 0, 0.8, 0.4) forwards;
+}
+
+.slide-six-question.is-out {
+  animation: slide-six-question-out 400ms ease-in forwards;
+}
+
+.slide-seven-words {
+  position: absolute;
+  z-index: 4;
+  top: 42%;
+  left: 50%;
+  display: grid;
+  gap: clamp(0.35rem, 1vh, 0.8rem);
+  width: min(94vw, 1100px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.slide-seven-words h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 11vw, 9rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.045em;
+  opacity: 0;
+  transform: translateY(-45px);
+  animation: slide-seven-word-in 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-seven-words h1:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.slide-seven-words h1:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.slide-seven-words.is-out h1 {
+  animation: slide-seven-word-out 400ms ease-in forwards;
+}
+
+.slide-eight-header {
+  position: absolute;
+  z-index: 5;
+  top: clamp(2rem, 6vh, 5rem);
+  left: 50%;
+  width: min(94vw, 1200px);
+  text-align: center;
+  transform: translate(-50%, -100px);
+  opacity: 0;
+  animation: slide-eight-header-in 800ms 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-eight-header h1,
+.slide-eight-header h2 {
+  margin: 0;
+}
+
+.slide-eight-header h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.025em;
+}
+
+.slide-eight-header h2 {
+  margin: 0.8rem auto 0;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.slide-eight-header h2 > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.slide-eight-conclusion {
+  position: absolute;
+  z-index: 5;
+  bottom: clamp(1.5rem, 4vh, 3.5rem);
+  left: 50%;
+  margin: 0;
+  color: #fff;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(2.8rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 60px);
+  animation: slide-eight-conclusion-in 700ms 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-eight-conclusion strong {
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+  font-size: 1.08em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.12em;
+}
+
+.slide-eight-header.is-out {
+  animation: slide-eight-header-out 450ms ease-in forwards;
+}
+
+.slide-eight-conclusion.is-out {
+  animation: slide-eight-conclusion-out 400ms ease-in forwards;
+}
+
+.slide-nine-statement {
+  position: absolute;
+  z-index: 5;
+  top: auto;
+  bottom: clamp(7rem, 20vh, 13rem);
+  left: 50%;
+  width: min(94vw, 1200px);
+  margin: 0;
+  color: #fff;
+  font-family: "Anton", "Impact", "Arial Black", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  text-align: center;
+  transform: translate(-50%, 70px);
+  opacity: 0;
+  animation: slide-nine-statement-in 750ms 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-nine-statement span {
+  display: block;
+  white-space: nowrap;
+}
+
+.slide-nine-statement span + span {
+  margin-top: 0.55em;
+}
+
+.slide-twelve-solutions {
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
+}
+
+.slide-nine-statement.is-parliament {
+  left: 42.5%;
+  font-size: clamp(1.2rem, 2.8vw, 3rem);
+  animation: slide-ten-statement-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-nine-statement.is-accountability {
+  animation: slide-eleven-statement-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-nine-statement.is-collective {
+  animation: slide-twelve-statement-in 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four-balls {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.slide-four-ball {
+  --ball-size: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ball-size);
+  height: var(--ball-size);
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(calc(var(--ball-x) - 50%), calc(0px - var(--ball-size) - 20px));
+  animation: slide-four-ball-bounce 1400ms var(--ball-delay) cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.slide-four.is-polarized .slide-four-ball.is-left {
+  animation:
+    slide-five-polarize 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    slide-five-left-jitter 115ms 900ms infinite alternate ease-in-out;
+}
+
+.slide-four.is-polarized .slide-four-ball.is-right {
+  animation:
+    slide-five-polarize 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    slide-five-right-jitter 115ms 900ms infinite alternate ease-in-out;
+}
+
+.slide-four.is-polarized.is-trust .slide-four-ball {
+  animation: slide-six-spread 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue .slide-four-ball {
+  animation:
+    slide-seven-fall 900ms cubic-bezier(0.45, 0, 0.8, 0.45) forwards,
+    slide-seven-roll var(--roll-duration) 900ms infinite alternate ease-in-out;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community .slide-four-ball.is-person {
+  z-index: 2;
+  isolation: isolate;
+  animation: slide-eight-person-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community .slide-four-ball.is-person::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 72px;
+  left: 50%;
+  width: 140px;
+  height: 145px;
+  border-radius: 68px 68px 20px 20px;
+  background: #fff;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  animation: slide-eight-person-body 700ms 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community .slide-four-ball.is-extra {
+  animation: slide-eight-extra-out 450ms ease-in forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community.is-distrust .slide-four-ball.is-person {
+  animation: slide-nine-people-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community.is-distrust.is-parliament .slide-four-ball.is-person {
+  animation: slide-ten-focus 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community.is-distrust.is-parliament.is-accountability
+  .slide-four-ball.is-person {
+  animation: slide-eleven-focus 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-four.is-polarized.is-trust.is-fatigue.is-community.is-distrust.is-parliament.is-accountability.is-collective
+  .slide-four-ball.is-person {
+  animation: slide-twelve-cycle 9.6s var(--cycle-delay) linear infinite;
+}
+
+@keyframes slide-four-old-content-fall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+@keyframes slide-four-header-in {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-four-header-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-120%);
+  }
+}
+
+@keyframes slide-five-header-in {
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-five-header-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes slide-six-header-in {
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-six-question-in {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-six-header-out {
+  from {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -120px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-six-question-out {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, 35vh) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-seven-word-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-seven-word-out {
+  to {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-eight-header-in {
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-eight-conclusion-in {
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-eight-header-out {
+  to {
+    transform: translate(-50%, -100px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-eight-conclusion-out {
+  to {
+    transform: translate(-50%, 80px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-nine-statement-in {
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-ten-statement-in {
+  from {
+    transform: translate(-50%, 50px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-eleven-statement-in {
+  from {
+    transform: translate(-50%, 50px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-twelve-statement-in {
+  from {
+    transform: translate(-50%, 50px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-four-ball-bounce {
+  0% {
+    transform: translate(calc(var(--ball-x) - 50%), calc(0px - var(--ball-size) - 20px));
+  }
+  62% {
+    transform: translate(calc(var(--ball-x) - 50%), calc(var(--ball-y) + 52px));
+  }
+  78% {
+    transform: translate(calc(var(--ball-x) - 50%), calc(var(--ball-y) - 30px));
+  }
+  90% {
+    transform: translate(calc(var(--ball-x) - 50%), calc(var(--ball-y) + 13px));
+  }
+  100% {
+    transform: translate(calc(var(--ball-x) - 50%), var(--ball-y));
+  }
+}
+
+@keyframes slide-five-polarize {
+  from {
+    transform: translate(calc(var(--ball-x) - 50%), var(--ball-y));
+  }
+  to {
+    transform: translate(calc(var(--side-x) - 50%), var(--side-y));
+  }
+}
+
+@keyframes slide-five-left-jitter {
+  from {
+    transform: translate(calc(var(--side-x) - 50% - 9px), calc(var(--side-y) - 7px)) rotate(-4deg);
+  }
+  to {
+    transform: translate(calc(var(--side-x) - 50% + 15px), calc(var(--side-y) + 7px)) rotate(4deg);
+  }
+}
+
+@keyframes slide-five-right-jitter {
+  from {
+    transform: translate(calc(var(--side-x) - 50% + 9px), calc(var(--side-y) + 7px)) rotate(4deg);
+  }
+  to {
+    transform: translate(calc(var(--side-x) - 50% - 15px), calc(var(--side-y) - 7px)) rotate(-4deg);
+  }
+}
+
+@keyframes slide-six-spread {
+  from {
+    transform: translate(calc(var(--side-x) - 50%), var(--side-y));
+  }
+  to {
+    transform: translate(calc(var(--spread-x) - 50%), var(--spread-y));
+  }
+}
+
+@keyframes slide-seven-fall {
+  from {
+    transform: translate(calc(var(--spread-x) - 50%), var(--spread-y));
+  }
+  82% {
+    transform: translate(calc(var(--floor-x) - 50%), calc(var(--floor-y) + 18px)) scaleY(0.9);
+  }
+  92% {
+    transform: translate(calc(var(--floor-x) - 50%), calc(var(--floor-y) - 10px)) scaleY(1.05);
+  }
+  to {
+    transform: translate(calc(var(--floor-x) - 50%), var(--floor-y));
+  }
+}
+
+@keyframes slide-seven-roll {
+  0% {
+    transform: translate(calc(var(--floor-x) - 50%), var(--floor-y)) scaleX(0.94);
+  }
+  7% {
+    transform: translate(calc(var(--floor-x) - 50% + 4px), var(--floor-y)) scaleX(1);
+  }
+  93% {
+    transform: translate(calc(var(--roll-x) - 50% - 4px), var(--floor-y)) scaleX(1);
+  }
+  100% {
+    transform: translate(calc(var(--roll-x) - 50%), var(--floor-y)) scaleX(0.94);
+  }
+}
+
+@keyframes slide-eight-person-rise {
+  from {
+    transform: translate(calc(var(--floor-x) - 50%), var(--floor-y));
+  }
+  to {
+    transform: translate(calc(var(--person-x) - 50%), var(--person-y));
+  }
+}
+
+@keyframes slide-eight-person-body {
+  to {
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+@keyframes slide-eight-extra-out {
+  from {
+    transform: translate(calc(var(--floor-x) - 50%), var(--floor-y)) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(var(--floor-x) - 50%), calc(var(--floor-y) + 60px)) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-nine-people-rise {
+  from {
+    opacity: 1;
+    transform: translate(calc(var(--person-x) - 50%), var(--person-y)) scale(1);
+  }
+  to {
+    opacity: var(--person-opacity);
+    transform: translate(calc(var(--person-x) - 50%), 15vh) scale(var(--person-scale));
+  }
+}
+
+@keyframes slide-ten-focus {
+  from {
+    opacity: var(--person-from-opacity);
+    transform: translate(calc(var(--person-x) - 50%), 15vh) scale(var(--person-from-scale));
+  }
+  to {
+    opacity: var(--person-opacity);
+    transform: translate(calc(var(--person-x) - 50%), 15vh) scale(var(--person-scale));
+  }
+}
+
+@keyframes slide-eleven-focus {
+  from {
+    opacity: var(--person-from-opacity);
+    transform: translate(calc(var(--person-x) - 50%), 15vh) scale(var(--person-from-scale));
+  }
+  to {
+    opacity: var(--person-opacity);
+    transform: translate(calc(var(--person-x) - 50%), 15vh) scale(var(--person-scale));
+  }
+}
+
+@keyframes slide-twelve-cycle {
+  0% {
+    opacity: 1;
+    transform: translate(calc(-20vw - 50%), 15vh) scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(12.5vw - 50%), 14vh) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(calc(45vw - 50%), 15vh) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(calc(77.5vw - 50%), 14vh) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(110vw - 50%), 15vh) scale(1);
+  }
+}
+
+.slide-map-status {
+  margin: 0;
+  padding: 2rem;
+  color: #fff;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+@keyframes slide-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-map-sheet {
+    animation: none;
+  }
+
+  .slide-blackout,
+  .slide-page-reveal,
+  .slide-morph.is-falling,
+  .slide-four-header,
+  .slide-five-header,
+  .slide-six-header,
+  .slide-six-question,
+  .slide-seven-words h1,
+  .slide-eight-header,
+  .slide-eight-conclusion,
+  .slide-nine-statement,
+  .slide-four-ball.is-person::after,
+  .slide-four-ball {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
 .hello {
   margin: 0 0 0.35rem;
   font-size: 0.85rem;

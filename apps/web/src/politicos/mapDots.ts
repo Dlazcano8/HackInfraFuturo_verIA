@@ -18,11 +18,15 @@ export function toUpright(x: number, y: number): { x: number; y: number } {
   return { x: y, y: x };
 }
 
-export function fillDotsInPath(path: SVGGeometryElement, radius: number): { x: number; y: number }[] {
+export function fillDotsInPath(
+  path: SVGGeometryElement,
+  radius: number,
+  spacing = 1,
+): { x: number; y: number }[] {
   const box = path.getBBox();
   const area = Math.max(1, box.width * box.height);
   const target = Math.min(1800, Math.max(48, Math.round(area / (radius * radius * 7))));
-  const step = Math.max(radius * 2.4, Math.sqrt(area / target));
+  const step = Math.max(radius * 2.4, Math.sqrt(area / target)) * spacing;
   const candidates: { x: number; y: number }[] = [];
   const y0 = box.y + radius;
   const y1 = box.y + box.height - radius;
