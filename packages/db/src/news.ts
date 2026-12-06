@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
 import { constitutionSourceIds } from './constitution-locators.js';
 import { kbs, sourceChunks, sources } from './schema.js';
@@ -77,14 +77,26 @@ function evidenceColumns(score: ReturnType<typeof sql<number>>) {
   };
 }
 
-export async function findEvidence(db: Db, query: string, kbId: string, limit: number) {
-  const pinnedIds = constitutionSourceIds(query);
+export async function findEvidence(
+  db: Db,
+  query: string,
+  kbId: string,
+  limit: number,
+  scope?: 'independent' | { socialBy: string },
+) {
+  const sourceFilter =
+    scope === 'independent'
+      ? ne(sources.kind, 'social_post')
+      : scope
+        ? and(eq(sources.kind, 'social_post'), sql`${sources.metadata}->>'personId' = ${scope.socialBy}`)
+        : undefined;
+  const pinnedIds = typeof scope === 'object' ? [] : constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db
         .select(evidenceColumns(sql<number>`1`))
         .from(sourceChunks)
         .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
-        .where(and(eq(sources.kbId, kbId), inArray(sources.id, pinnedIds)))
+        .where(and(eq(sources.kbId, kbId), sourceFilter, inArray(sources.id, pinnedIds)))
     : [];
   const pinnedById = new Map(pinned.map((hit) => [hit.sourceId, hit]));
   const leading = pinnedIds.flatMap((id) => {
@@ -95,18 +107,20 @@ export async function findEvidence(db: Db, query: string, kbId: string, limit: n
   if (!words.length || leading.length >= limit) return leading;
   const terms = sql`to_tsquery('spanish', ${words.join(' | ')})`;
   const document = sql`to_tsvector('spanish', ${sourceChunks.content} || ' ' || ${sources.title})`;
+  const score = sql<number>`ts_rank(${document}, (${terms}))`;
   const ranked = await db
-    .select(evidenceColumns(sql<number>`ts_rank(${document}, (${terms}))`))
+    .select(evidenceColumns(score))
     .from(sourceChunks)
     .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
     .where(
       and(
         eq(sources.kbId, kbId),
+        sourceFilter,
         sql`${document} @@ (${terms})`,
         pinnedIds.length ? notInArray(sources.id, pinnedIds) : undefined,
       ),
     )
-    .orderBy(desc(sql`ts_rank(${document}, (${terms}))`), sourceChunks.id)
+    .orderBy(desc(score), sourceChunks.id)
     .limit(limit - leading.length);
   return [...leading, ...ranked];
 }

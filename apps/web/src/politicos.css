@@ -563,14 +563,20 @@ body.politicos-mode.politicos-profile .main {
     grid-template-columns: 1fr;
   }
 }
-.profile-publications {
+.profile-publications,
+.profile-chat {
   margin-top: 1.75rem;
   max-width: 550px;
 }
 
-.profile-publications h2 {
+.profile-publications h2,
+.profile-chat h2 {
   margin: 0 0 0.65rem;
   font-size: 1.2rem;
+}
+
+.profile-chat {
+  scroll-margin-top: 1rem;
 }
 
 .x-post {

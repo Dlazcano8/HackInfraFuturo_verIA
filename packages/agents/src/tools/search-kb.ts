@@ -2,6 +2,7 @@ export type SearchKbArgs = {
   query: string;
   kbId?: string;
   topK?: number;
+  scope?: Parameters<typeof findEvidence>[4];
 };
 
 export type SearchKbHit = Awaited<ReturnType<typeof findEvidence>>[number];
@@ -12,6 +13,7 @@ export function searchKb(args: SearchKbArgs, db: Db): Promise<SearchKbHit[]> {
     args.query,
     args.kbId ?? CHILE_NEWS_KB_ID,
     Math.min(20, Math.max(1, Math.trunc(args.topK ?? 5))),
+    args.scope,
   );
 }
 

@@ -102,3 +102,79 @@ test('shows a cited inference for a new natural question when evidence is partia
   assert.ok(answer.inference?.missingEvidence.includes('Costo unitario'));
   assert.deepEqual(answer.sources, [{ title: hit.title, url: hit.url }]);
 });
+
+test('answers a profile question with an attributed source and no fact-check verdict', async () => {
+  const profile = 'José Carlos Meza Pereira';
+  const post: SearchKbHit = {
+    sourceId: 'post-meza',
+    chunkId: 'post-meza-0',
+    title: 'José Carlos Meza Pereira · Votación del proyecto antipitutos',
+    url: 'https://x.com/JoseMezaPereira/status/1904301016029303198',
+    references: null,
+    kind: 'social_post',
+    authorityTier: 2,
+    publishedAt: new Date('2025-03-24'),
+    content: 'Meza mencionó a Kast como autor del proyecto.',
+    score: 1,
+  };
+  let call = 0;
+  const answer = await verifyChatMessage(
+    { message: '¿Qué dijo de Kast?', profile, namedPeople: ['José Antonio Kast Rist'] },
+    async (query) => {
+      assert.match(query, /Meza.*Kast/);
+      return [post];
+    },
+    async (messages) => {
+      const context = JSON.parse(messages[1]!.content);
+      assert.equal(context.profile, profile);
+      if (++call === 1) {
+        return JSON.stringify({
+          claim: '¿Qué dijo José Carlos Meza sobre José Antonio Kast?',
+          informational: true,
+        });
+      }
+      assert.equal(context.evidence[0].kind, 'social_post');
+      if (call === 2) return 'Meza mencionó el proyecto.'; // The provider can return prose instead of JSON.
+      assert.match(messages[2]!.content, /solo con el objeto JSON/);
+      return JSON.stringify({
+        label: 'true',
+        confidence: 0.9,
+        rationale: 'Meza mencionó a Kast como autor del proyecto antipitutos.',
+        evidenceSourceIds: ['S1'],
+      });
+    },
+  );
+  assert.equal(answer.verdict, null);
+  assert.deepEqual(answer.sources, [{ title: post.title, url: post.url }]);
+});
+
+test('cites a saved declaration in a profile inference even if it has no public URL', async () => {
+  const statement: SearchKbHit = {
+    sourceId: 'statement-1',
+    chunkId: 'statement-1-0',
+    title: 'Declaración de Persona de Prueba',
+    url: null,
+    references: null,
+    kind: 'statement',
+    authorityTier: 2,
+    publishedAt: null,
+    content: 'Respaldaría un límite a la contratación de familiares.',
+    score: 1,
+  };
+  const responses = [
+    { claim: '¿Apoyaría Persona de Prueba una versión nueva de la propuesta?', followUp: false },
+    {
+      conclusion: 'Podría apoyarla si mantiene el mismo límite, que respaldó en su declaración.',
+      missingEvidence: 'El texto de la nueva propuesta y su postura expresa.',
+      refs: [1],
+    },
+  ];
+  const answer = await verifyChatMessage(
+    { message: '¿Apoyaría una versión nueva?', profile: 'Persona de Prueba' },
+    async () => [statement],
+    async () => JSON.stringify(responses.shift()),
+  );
+  assert.equal(answer.verdict, 'unverifiable');
+  assert.ok(answer.inference);
+  assert.deepEqual(answer.sources, [{ title: statement.title, url: null }]);
+});
