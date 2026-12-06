@@ -14,9 +14,17 @@ const classifyPrompt =
 const pastSpeechClaim =
   /\b(?:nunca|jamas)\s+(?:he\s+)?(?:dicho|dije|publique|tuitee|afirme)\b|\bno\s+(?:he\s+)?(?:dicho|dije|publique|tuitee)\b|\b(?:yo\s+)?(?:he dicho|dije|publique|tuitee)\b/;
 
+const attendanceClaim =
+  /\b(?:asist(?:i|ido|encia|encias)|inasist(?:i|ido|encia)|presente(?:s)? en (?:el )?congreso|sesiones de (?:la )?sala|sesiones de la camara)\b/;
+
 export function claimsPastSpeech(text: string): boolean {
   const folded = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   return pastSpeechClaim.test(folded);
+}
+
+export function claimsAttendance(text: string): boolean {
+  const folded = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  return attendanceClaim.test(folded);
 }
 
 const sourcePrompt =
@@ -36,7 +44,7 @@ export async function classifySentence(
 ): Promise<boolean> {
   const sentence = text.trim();
   if (!sentence) return false;
-  if (claimsPastSpeech(sentence)) return true;
+  if (claimsPastSpeech(sentence) || claimsAttendance(sentence)) return true;
 
   const verdict = await runChat(
     [

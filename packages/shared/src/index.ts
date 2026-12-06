@@ -21,6 +21,15 @@ export {
 
 export { personaSchema, type Persona } from './persona.js';
 export { curatedXPostSchema, xPostUrl, type CuratedXPost } from './publication.js';
+export {
+  attendanceChamberSchema,
+  attendanceJustificationSchema,
+  attendanceMonthSchema,
+  attendanceSourceId,
+  congressAttendanceSchema,
+  type AttendanceChamber,
+  type CongressAttendance,
+} from './attendance.js';
 
 export {
   PROGRAM_EMPHASES,

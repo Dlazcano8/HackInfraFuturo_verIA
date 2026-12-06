@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { factcheckSpokenSentence, parseSentencePlan, type SearchKbHit } from '@veria/agents';
+import {
+  claimsAttendance,
+  factcheckSpokenSentence,
+  parseSentencePlan,
+  type SearchKbHit,
+} from '@veria/agents';
 import { buildApp } from './app.js';
 import type { Env } from './env.js';
 
@@ -45,6 +50,11 @@ describe('parseSentencePlan', () => {
 
   it('treats an opinion as not checkable', () => {
     assert.deepEqual(parseSentencePlan('{"checkable": false}'), { checkable: false });
+  });
+
+  it('detects an attendance claim', () => {
+    assert.equal(claimsAttendance('Yo he asistido a todas las sesiones de la Cámara, el 100%.'), true);
+    assert.equal(claimsAttendance('Créanme.'), false);
   });
 });
 
@@ -113,6 +123,43 @@ describe('factcheckSpokenSentence', () => {
     assert.equal(result.label, 'false');
     assert.match(result.rationale, /declaraciones/);
     assert.deepEqual(result.sources, []);
+  });
+
+  it('checks an attendance claim against that speaker’s own record', async () => {
+    const seen: string[][] = [];
+    const result = await factcheckSpokenSentence(
+      'Yo he asistido a todas las sesiones de la Cámara, el 100%.',
+      async (kinds) => {
+        seen.push(kinds);
+        return [
+          {
+            ...hit,
+            sourceId: 'asistencia-b7caa8d7-edc4-548f-be6d-81f7c67aeb2b',
+            kind: 'serve_record',
+            title: 'Asistencia · Benjamín Israel Lorca Inzunza',
+            url: 'https://fichapublica.cl/persona/benjamin-lorca-inzunza/asistencia',
+            content:
+              'Presente en 100 de 105 sesiones computables (95,2%). Ausente con justificación: 5. Ausente sin justificación: 0.',
+          },
+        ];
+      },
+      async (messages) => {
+        const system = messages[0]?.content ?? '';
+        if (system.includes('factchecable')) return '{"checkable": false}';
+        return JSON.stringify({
+          label: 'false',
+          confidence: 0.93,
+          rationale: 'El registro muestra 95,2% de asistencia, no el 100% afirmado.',
+          evidenceSourceIds: ['S1'],
+        });
+      },
+      'Benjamín Israel Lorca Inzunza',
+    );
+    assert.deepEqual(seen, [['serve_record']]);
+    assert.equal(result.checkable, true);
+    if (!result.checkable) return;
+    assert.equal(result.label, 'false');
+    assert.match(result.rationale, /95/);
   });
 
   it('checks a denial of a past remark even when the planner rejects it', async () => {

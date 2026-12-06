@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb } from './client.js';
+import { indexCongressAttendance } from './attendance.js';
 import { indexCuratedXPosts } from './x-posts.js';
 import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
 import { claims, kbs, organs, parties, persons, sources, terms, verdicts } from './schema.js';
@@ -310,6 +311,7 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
   await indexCuratedXPosts(databaseUrl);
+  await indexCongressAttendance(databaseUrl);
 }
 
 async function seedOfficialSources(databaseUrl: string): Promise<void> {
@@ -364,6 +366,7 @@ async function main(): Promise<void> {
   await upsertChileRoster(databaseUrl);
   await seedOfficialSources(databaseUrl);
   await indexCuratedXPosts(databaseUrl);
+  await indexCongressAttendance(databaseUrl);
 }
 
 const isDirectRun =

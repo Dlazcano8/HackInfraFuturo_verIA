@@ -36,6 +36,7 @@ const KIND_LABEL: Record<FactcheckKind, string> = {
   law: 'ley',
   ministry_doc: 'ministerio',
   chamber_session: 'congreso',
+  serve_record: 'asistencia',
   news: 'noticia',
   social_post: 'publicación',
   statement: 'declaración',

@@ -1,11 +1,13 @@
 import cors from '@fastify/cors';
 import {
   assembleChatEvidence,
+  attendanceEvidence,
   chat,
   classifySentence,
   createEmbeddingProvider,
   declarationTitle,
   factcheckSpokenSentence,
+  getAttendance,
   judgeEvidence,
   models,
   personIdsNamed,
@@ -495,7 +497,13 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     const { db, sql } = createDb(env.DATABASE_URL);
     try {
       const ownPosts = kinds.includes('social_post') && Boolean(personId);
-      const kbKinds = kinds.filter((kind) => kind !== 'statement' && !(kind === 'social_post' && ownPosts));
+      const ownAttendance = kinds.includes('serve_record') && Boolean(personId);
+      const kbKinds = kinds.filter(
+        (kind) =>
+          kind !== 'statement' &&
+          !(kind === 'social_post' && ownPosts) &&
+          !(kind === 'serve_record' && ownAttendance),
+      );
       const documents = kbKinds.length ? await searchKb({ query: text, kinds: kbKinds, topK: 5 }, db) : [];
       const statements =
         kinds.includes('statement') && personId
@@ -503,7 +511,11 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           : [];
       const posts =
         ownPosts && personId ? await findPersonPosts(db, { query: text, personId, limit: 4 }) : [];
-      return [...statements, ...posts, ...documents].slice(0, 8);
+      const attendance =
+        ownAttendance && personId
+          ? await getAttendance({ personId }, db).then((row) => (row ? [attendanceEvidence(row)] : []))
+          : [];
+      return [...attendance, ...statements, ...posts, ...documents].slice(0, 8);
     } finally {
       await sql.end({ timeout: 5 });
     }
@@ -609,6 +621,14 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.postId.localeCompare(a.postId));
   });
 
+  app.get('/politicos/:id/asistencias', async (req, reply) => {
+    const params = politicoParamsSchema.safeParse(req.params);
+    if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
+    const attendance = await getAttendance({ personId: params.data.id });
+    if (!attendance) return reply.status(404).send({ error: 'No hay asistencia indexada para este perfil.' });
+    return attendance;
+  });
+
   app.post('/chat', async (req, reply) => {
     const body = chatBodySchema.safeParse(req.body);
     if (!body.success) {
@@ -687,17 +707,31 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             ...previousPeople.filter((id) => queryIds.includes(id)),
           ]);
           const profiles = roster.filter((person) => speakerIds.has(person.id));
-          const [statements, posts, news] = await Promise.all([
+          const wantsAttendance = /asistenc|inasistenc|presente en (?:el )?congreso|sesiones de sala/i.test(
+            `${message}\n${query}`,
+          );
+          const [statements, posts, attendance, news] = await Promise.all([
             loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
             Promise.all(profiles.map((person) => searchKb(
               { query, scope: { socialBy: person.id }, topK: 4 },
               db,
             ))),
+            wantsAttendance
+              ? Promise.all(profiles.map(async (person) => {
+                  const row = await getAttendance({ personId: person.id }, db);
+                  return row ? attendanceEvidence(row) : null;
+                }))
+              : Promise.resolve([]),
             searchKb({ query, scope: 'independent' }, db),
           ]);
           return assembleChatEvidence({
             mode,
-            statements: [...profiles.map(profileEvidence), ...statements, ...posts.flat()],
+            statements: [
+              ...profiles.map(profileEvidence),
+              ...statements,
+              ...posts.flat(),
+              ...attendance.filter((hit): hit is NonNullable<typeof hit> => hit !== null),
+            ],
             news,
           });
         },

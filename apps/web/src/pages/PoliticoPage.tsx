@@ -1,4 +1,9 @@
-import { curatedXPostSchema, type CuratedXPost } from '@veria/shared';
+import {
+  congressAttendanceSchema,
+  curatedXPostSchema,
+  type CongressAttendance,
+  type CuratedXPost,
+} from '@veria/shared';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ChatConversation } from '../components/ChatConversation';
@@ -8,6 +13,30 @@ import { XPostCard } from '../politicos/XPostCard';
 import '../politicos.css';
 
 const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
+
+function formatRate(rate: number) {
+  return `${(rate * 100).toFixed(1).replace('.', ',')}%`;
+}
+
+const MONTH_LABEL: Record<string, string> = {
+  '01': 'ene',
+  '02': 'feb',
+  '03': 'mar',
+  '04': 'abr',
+  '05': 'may',
+  '06': 'jun',
+  '07': 'jul',
+  '08': 'ago',
+  '09': 'sept',
+  '10': 'oct',
+  '11': 'nov',
+  '12': 'dic',
+};
+
+function monthLabel(value: string) {
+  const [year, month] = value.split('-');
+  return `${MONTH_LABEL[month ?? ''] ?? month} ${year}`;
+}
 
 export function PoliticoPage() {
   usePoliticosMode(true);
@@ -126,6 +155,9 @@ function Profile({ person }: { person: Politician }) {
         <p className="profile-link">
           <Link to="#chat">Ir al chat</Link>
         </p>
+        {(person.rol === 'diputado' || person.rol === 'senador') ? (
+          <AttendanceSection personId={person.id} />
+        ) : null}
         <div ref={publicationsRef}>
           <XPublications personId={person.id} />
         </div>
@@ -137,6 +169,103 @@ function Profile({ person }: { person: Politician }) {
     </article>
   );
 }
+function AttendanceSection({ personId }: { personId: string }) {
+  const [attendance, setAttendance] = useState<CongressAttendance | null | undefined>(undefined);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setAttendance(undefined);
+    fetch(`${apiBase}/politicos/${encodeURIComponent(personId)}/asistencias`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error('Error al consultar la asistencia.');
+        return congressAttendanceSchema.parse(await response.json());
+      })
+      .then((result) => {
+        if (!controller.signal.aborted) setAttendance(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAttendance(null);
+      });
+    return () => controller.abort();
+  }, [personId]);
+
+  if (attendance === undefined) {
+    return <p className="profile-note">Cargando asistencia…</p>;
+  }
+  if (!attendance) {
+    return (
+      <p className="profile-note" role="status">
+        No hay asistencia indexada para este perfil.
+      </p>
+    );
+  }
+
+  return (
+    <section className="profile-attendance" aria-label="Asistencia al Congreso">
+      <h2>Asistencia a sala</h2>
+      <p className="profile-note">
+        Resumen desde Ficha Pública, con datos de {attendance.officialSource}.
+      </p>
+      <div className="attendance-stats">
+        <div>
+          <strong>{formatRate(attendance.rate)}</strong>
+          <span>Presente</span>
+          <small>
+            {attendance.present} de {attendance.computable}
+          </small>
+        </div>
+        <div>
+          <strong>{attendance.justified}</strong>
+          <span>Justificadas</span>
+        </div>
+        <div>
+          <strong>{attendance.absent}</strong>
+          <span>Sin justificación</span>
+        </div>
+      </div>
+      {attendance.months.length ? (
+        <table className="attendance-months">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Presente</th>
+              <th>Justificado</th>
+              <th>Ausente</th>
+            </tr>
+          </thead>
+          <tbody>
+            {attendance.months.map((month) => (
+              <tr key={month.month}>
+                <td>{monthLabel(month.month)}</td>
+                <td>{month.present}</td>
+                <td>{month.justified}</td>
+                <td>{month.absent}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+      {attendance.justifications.length ? (
+        <ul className="attendance-justifications">
+          {attendance.justifications.map((item) => (
+            <li key={item.reason}>
+              {item.reason}: {item.sessions}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="profile-link">
+        <a href={attendance.sourceUrl} target="_blank" rel="noreferrer">
+          Ver en Ficha Pública
+        </a>
+      </p>
+    </section>
+  );
+}
+
 function XPublications({ personId }: { personId: string }) {
   const [posts, setPosts] = useState<CuratedXPost[]>([]);
   const [error, setError] = useState(false);
