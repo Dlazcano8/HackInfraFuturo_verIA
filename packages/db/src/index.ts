@@ -3,3 +3,5 @@ export { runMigrations } from './migrate.js';
 export { seedIfEmpty, ensureMigratedAndSeeded } from './seed.js';
 export { CHILE_NEWS_KB_ID, findEvidence, hasNews, storeChileSource, storeNews } from './news.js';
 export * from './schema.js';
+export { indexCuratedXPosts, readCuratedXPosts } from './x-posts.js';
+export { getMockXTimeline } from './x-demo.js';

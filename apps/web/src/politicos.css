@@ -563,3 +563,75 @@ body.politicos-mode.politicos-profile .main {
     grid-template-columns: 1fr;
   }
 }
+.profile-publications {
+  margin-top: 1.75rem;
+  max-width: 550px;
+}
+
+.profile-publications h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.x-post {
+  position: relative;
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.x-post-embed[aria-hidden="true"] {
+  position: absolute;
+  inset-inline: 0;
+  visibility: hidden;
+}
+
+.x-post-preview {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #dedede;
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.x-post-header, .x-post-meta {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.x-post-header {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.x-post-meta {
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: #595959;
+}
+
+.x-post-platform {
+  font-weight: 800;
+}
+
+.x-post-preview blockquote, .x-post-preview p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.x-post-caption, .x-post-context {
+  color: #595959;
+  font-size: 0.8rem;
+}
+
+.x-post-preview a, .x-post-context {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.x-post-context {
+  display: inline-block;
+  margin: 0.3rem 0.25rem 0;
+}

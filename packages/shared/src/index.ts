@@ -20,6 +20,7 @@ export {
 } from './verdict.js';
 
 export { personaSchema, type Persona } from './persona.js';
+export { curatedXPostSchema, xPostUrl, type CuratedXPost } from './publication.js';
 
 export {
   PROGRAM_EMPHASES,
