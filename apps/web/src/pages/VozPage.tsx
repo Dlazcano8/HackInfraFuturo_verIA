@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import type { FactcheckKind, SpokenFactcheck, VerdictLabel } from '@veria/shared';
 import type { Politician } from '../politicos/model';
 import { PoliticoPicker } from './PoliticoPicker';
 import { noteCommit, notePartial, type LiveTranscript } from './sentences';
@@ -31,28 +32,100 @@ function downsample(input: Float32Array, fromRate: number): Int16Array {
   return out;
 }
 
-async function postSentence(path: string, text: string): Promise<Response> {
-  return fetch(`${apiBase}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
-}
+const KIND_LABEL: Record<FactcheckKind, string> = {
+  law: 'ley',
+  ministry_doc: 'ministerio',
+  chamber_session: 'congreso',
+  news: 'noticia',
+  social_post: 'publicación',
+  statement: 'declaración',
+};
 
-async function screenSentenceText(text: string, onCheckable: () => void): Promise<string | null> {
+const VERDICT_LABEL: Record<VerdictLabel, string> = {
+  true: 'Verdadero',
+  mostly_true: 'Casi verdadero',
+  mixture: 'Mixto',
+  mostly_false: 'Casi falso',
+  false: 'Falso',
+  unverifiable: 'No verificable',
+};
+
+type LiveSentence = {
+  id: string;
+  text: string;
+  checking: boolean;
+  factcheck: SpokenFactcheck | null;
+};
+
+async function factcheckLive(text: string, personId?: string, speakerName?: string): Promise<SpokenFactcheck | null> {
   try {
-    const check = await postSentence('/sentences/check', text);
-    if (!check.ok) return null;
-    const verdict = (await check.json()) as { checkable?: boolean };
-    if (verdict.checkable !== true) return null;
-    onCheckable();
-    const sourceResponse = await postSentence('/sentences/source', text);
-    if (!sourceResponse.ok) return null;
-    const payload = (await sourceResponse.json()) as { source?: string };
-    return payload.source || null;
-  } catch {
+    const response = await fetch(`${apiBase}/sentences/factcheck`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text,
+        ...(personId ? { personId } : {}),
+        ...(speakerName ? { speakerName } : {}),
+      }),
+    });
+    const payload = (await response.json().catch(() => null)) as SpokenFactcheck | { error?: string } | null;
+    if (!response.ok) {
+      console.warn('[veria] factcheck falló', response.status, payload);
+      return null;
+    }
+    console.info('[veria] factcheck', payload);
+    return payload as SpokenFactcheck;
+  } catch (err) {
+    console.warn('[veria] factcheck sin respuesta', err);
     return null;
   }
+}
+
+function shownVerdict(sentence: LiveSentence) {
+  if (!sentence.factcheck?.checkable || sentence.factcheck.label === 'unverifiable') return null;
+  return sentence.factcheck;
+}
+
+function FactcheckPanel({ sentences }: { sentences: LiveSentence[] }) {
+  const checks = [...sentences].reverse().filter((sentence) => sentence.checking || shownVerdict(sentence));
+  return (
+    <section className="voice-box" aria-label="Fact-check">
+      <h2>Fact-check</h2>
+      {checks.length === 0 ? <p className="muted">Las oraciones verificables aparecen acá.</p> : null}
+      {checks.map((sentence) => {
+        const verdict = shownVerdict(sentence);
+        return (
+          <article key={sentence.id} className="voice-check">
+            <p>{sentence.text}</p>
+            {sentence.checking || !verdict ? (
+              <span className="voice-checking">
+                <span className="voice-checking-label">Verificando</span>
+                <span className="voice-spinner" aria-hidden="true" />
+              </span>
+            ) : (
+              <>
+                <p className={`voice-score voice-flag-${verdict.label}`}>
+                  {VERDICT_LABEL[verdict.label]} · {verdict.score}/100
+                </p>
+                <p className="muted">{verdict.kinds.map((kind) => KIND_LABEL[kind]).join(', ')}</p>
+                <p>{verdict.rationale}</p>
+                {verdict.sources.length ? (
+                  <ul className="voice-sources">
+                    {verdict.sources.map((source) => (
+                      <li key={source.title}>
+                        {source.url ? <a href={source.url}>{source.title}</a> : source.title}
+                        <span className="muted"> · {KIND_LABEL[source.kind]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  );
 }
 
 function pcm16ToBase64(samples: Int16Array): string {
@@ -64,38 +137,57 @@ function pcm16ToBase64(samples: Int16Array): string {
 
 export function VozPage() {
   const [status, setStatus] = useState('Listo.');
-  const [sentences, setSentences] = useState<
-    { id: string; text: string; checking: boolean; source: string | null }[]
-  >([]);
+  const [sentences, setSentences] = useState<LiveSentence[]>([]);
   const [partial, setPartial] = useState('');
   const [listening, setListening] = useState(false);
   const [saving, setSaving] = useState(false);
   const [politician, setPolitician] = useState<Politician | null>(null);
   const captureRef = useRef<Capture | null>(null);
+  const politicianRef = useRef(politician);
+  politicianRef.current = politician;
   const transcriptRef = useRef<LiveTranscript>({ lines: [], partial: '', segment: [], held: [], committed: '' });
 
   function publish(fresh: string[]) {
     if (fresh.length === 0) return;
+    const speaker = politicianRef.current;
+    const personId = speaker?.id;
     const next = fresh.map((text) => ({
       id: crypto.randomUUID(),
       text,
       checking: false,
-      source: null as string | null,
+      factcheck: null,
     }));
     setSentences((current) => [...current, ...next]);
     for (const sentence of next) {
-      void screenSentenceText(sentence.text, () => {
-        setSentences((current) =>
-          current.map((item) => (item.id === sentence.id ? { ...item, checking: true } : item)),
-        );
-      }).then((source) => {
-        setSentences((current) =>
-          current.map((item) =>
-            item.id === sentence.id ? { ...item, checking: false, source: source ?? item.source } : item,
-          ),
-        );
-      });
+      void verifySentence(sentence.id, sentence.text, personId, speaker?.nombre);
     }
+  }
+
+  async function verifySentence(id: string, text: string, personId?: string, speakerName?: string) {
+    console.info('[veria] oración cerrada', { text, personId, speakerName });
+    let checkable = false;
+    try {
+      const check = await fetch(`${apiBase}/sentences/check`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+      const payload = (await check.json().catch(() => null)) as { checkable?: boolean; error?: string } | null;
+      console.info('[veria] clasificación', check.status, payload);
+      if (check.ok) checkable = payload?.checkable === true;
+    } catch (err) {
+      console.warn('[veria] clasificación sin respuesta', err);
+      checkable = false;
+    }
+    if (!checkable) {
+      console.info('[veria] no se muestra: el clasificador no la marcó verificable');
+      return;
+    }
+    setSentences((current) => current.map((item) => (item.id === id ? { ...item, checking: true } : item)));
+    const factcheck = await factcheckLive(text, personId, speakerName);
+    setSentences((current) =>
+      current.map((item) => (item.id === id ? { ...item, checking: false, factcheck } : item)),
+    );
   }
 
   async function saveDeclaration() {
@@ -276,20 +368,20 @@ export function VozPage() {
                 <p>{sentence.text}</p>
                 {sentence.checking ? (
                   <span className="voice-checking">
-                    <span className="voice-checking-label">Checkeando</span>
+                    <span className="voice-checking-label">Verificando</span>
                     <span className="voice-spinner" aria-hidden="true" />
                   </span>
-                ) : sentence.source ? (
-                  <span className="voice-flag">Fuente: {sentence.source}</span>
+                ) : shownVerdict(sentence) ? (
+                  <span className={`voice-flag voice-flag-${shownVerdict(sentence)!.label}`}>
+                    {VERDICT_LABEL[shownVerdict(sentence)!.label]} {shownVerdict(sentence)!.score}
+                  </span>
                 ) : null}
               </div>
             ))}
           </div>
           <p className="muted">{partial}</p>
         </section>
-        <section className="voice-box" aria-label="Conectar a fuente">
-          <h2>Conectar a fuente</h2>
-        </section>
+        <FactcheckPanel sentences={sentences} />
       </div>
     </section>
   );

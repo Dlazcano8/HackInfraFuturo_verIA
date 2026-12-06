@@ -1,3 +1,4 @@
+import type { SourceKind } from '@veria/shared';
 import { and, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
 import { constitutionSourceIds } from './constitution-locators.js';
@@ -77,14 +78,21 @@ function evidenceColumns(score: ReturnType<typeof sql<number>>) {
   };
 }
 
-export async function findEvidence(db: Db, query: string, kbId: string, limit: number) {
+export async function findEvidence(
+  db: Db,
+  query: string,
+  kbId: string,
+  limit: number,
+  kinds?: readonly SourceKind[],
+) {
+  const kindScope = kinds?.length ? inArray(sources.kind, [...kinds]) : undefined;
   const pinnedIds = constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db
         .select(evidenceColumns(sql<number>`1`))
         .from(sourceChunks)
         .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
-        .where(and(eq(sources.kbId, kbId), inArray(sources.id, pinnedIds)))
+        .where(and(eq(sources.kbId, kbId), kindScope, inArray(sources.id, pinnedIds)))
     : [];
   const pinnedById = new Map(pinned.map((hit) => [hit.sourceId, hit]));
   const leading = pinnedIds.flatMap((id) => {
@@ -102,6 +110,7 @@ export async function findEvidence(db: Db, query: string, kbId: string, limit: n
     .where(
       and(
         eq(sources.kbId, kbId),
+        kindScope,
         sql`${document} @@ (${terms})`,
         pinnedIds.length ? notInArray(sources.id, pinnedIds) : undefined,
       ),

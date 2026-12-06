@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { screenSentence } from '@veria/agents';
+import { classifySentence, screenSentence } from '@veria/agents';
 import { buildApp } from './app.js';
 import type { Env } from './env.js';
 
@@ -40,6 +40,19 @@ describe('screenSentence', () => {
     assert.ok(budgets.every((budget) => budget >= 4096));
     assert.equal(prompts[1]?.includes('fuente'), true);
     assert.deepEqual(result, { checkable: true, source: 'Ley de Presupuestos, DIPRES' });
+  });
+
+  it('marks a denial of a past remark as checkable without the model', async () => {
+    let calls = 0;
+    const checkable = await classifySentence(
+      'No, si yo nunca he dicho que estemos en una dictadura gay.',
+      async () => {
+        calls += 1;
+        return '{"checkable": false}';
+      },
+    );
+    assert.equal(checkable, true);
+    assert.equal(calls, 0);
   });
 
   it('does not call the model for a blank sentence', async () => {

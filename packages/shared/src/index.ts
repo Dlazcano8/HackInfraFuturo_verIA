@@ -35,10 +35,15 @@ export {
 } from './verification-chat.js';
 
 export {
+  FACTCHECK_KINDS,
+  factcheckKindSchema,
   sentenceCheckSchema,
   sentenceScreenSchema,
   sentenceSourceSchema,
+  spokenFactcheckSchema,
+  type FactcheckKind,
   type SentenceCheck,
   type SentenceScreen,
   type SentenceSource,
+  type SpokenFactcheck,
 } from './sentence-screen.js';

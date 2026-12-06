@@ -1,0 +1,165 @@
+import { randomUUID } from 'node:crypto';
+import {
+  FACTCHECK_KINDS,
+  spokenFactcheckSchema,
+  type FactcheckKind,
+  type SpokenFactcheck,
+} from '@veria/shared';
+import { chat, type ChatMessage, type ChatOptions } from '../llm/client.js';
+import type { SearchKbHit } from '../tools/search-kb.js';
+import { judgeEvidence } from './judge.js';
+import { claimsPastSpeech } from './sentence-screen.js';
+
+const planOptions: ChatOptions = { model: 'fast', maxTokens: 4096, temperature: 0 };
+
+const planPrompt = `Decidí si la oración dicha en voz es una afirmación factchecable sobre Chile: una cifra, fecha, ley, cargo, resultado o un dicho concreto de un político. Opiniones, saludos y preguntas no lo son.
+Si lo es, elegí uno o más tipos de fuente que puedan contener el dato. Podés marcar varios.
+- law: Constitución y leyes
+- ministry_doc: documentos de ministerio y presupuesto
+- chamber_session: votaciones y sesiones del Congreso
+- news: noticias
+- social_post: publicaciones en X de ese político
+- statement: declaraciones ya guardadas de ese político
+Si afirma, niega o retoma algo que ese político dijo, publicó o tuiteó antes, marca pastSpeech true. En ese caso hay que mirar sus declaraciones y sus publicaciones.
+Devuelve solo JSON {"checkable": false} o {"checkable": true, "kinds": ["law"], "pastSpeech": false}.`;
+
+function parseJson(raw: string): unknown {
+  const cleaned = raw.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error('La respuesta no trae JSON.');
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
+function isFactcheckKind(kind: unknown): kind is FactcheckKind {
+  return typeof kind === 'string' && (FACTCHECK_KINDS as readonly string[]).includes(kind);
+}
+
+const pastSpeechKinds = ['statement', 'social_post'] as const satisfies readonly FactcheckKind[];
+
+export function parseSentencePlan(
+  raw: string,
+): { checkable: false } | { checkable: true; kinds: FactcheckKind[]; pastSpeech: boolean } {
+  const value = parseJson(raw);
+  if (!value || typeof value !== 'object' || !('checkable' in value) || value.checkable !== true) {
+    return { checkable: false };
+  }
+  const pastSpeech = 'pastSpeech' in value && value.pastSpeech === true;
+  const listed = 'kinds' in value && Array.isArray(value.kinds) ? value.kinds : [];
+  const kinds = [...new Set([...listed.filter(isFactcheckKind), ...(pastSpeech ? pastSpeechKinds : [])])].slice(0, 6);
+  if (!kinds.length) return { checkable: false };
+  return { checkable: true, kinds, pastSpeech };
+}
+
+function cleanRationale(rationale: string): string {
+  return rationale.replace(/\s*\(?\bS\d+\b\)?/g, '').replace(/\s{2,}/g, ' ').trim();
+}
+
+function citedSources(hits: SearchKbHit[], evidenceSourceIds: string[]) {
+  const cited = new Set(evidenceSourceIds);
+  const chosen = hits.filter((hit) => cited.has(hit.sourceId));
+  const rows = chosen.length ? chosen : hits;
+  const sources: Array<{ title: string; url: string | null; kind: FactcheckKind }> = [];
+  const seen = new Set<string>();
+  for (const hit of rows) {
+    if (seen.has(hit.sourceId) || !isFactcheckKind(hit.kind)) continue;
+    seen.add(hit.sourceId);
+    const url = hit.url && URL.canParse(hit.url) ? hit.url : null;
+    sources.push({ title: hit.title, url, kind: hit.kind });
+  }
+  return sources;
+}
+
+const missingPastSpeech =
+  'No aparece en las declaraciones ni en las publicaciones guardadas de ese político.';
+
+const spokenGuidance =
+  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite.';
+
+function foldWords(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function evidenceForSpokenClaim(hits: SearchKbHit[], sentence: string): SearchKbHit[] {
+  const said = foldWords(sentence);
+  if (said.length < 12) return hits;
+  return hits.filter((hit) => !foldWords(hit.content).includes(said));
+}
+
+export async function factcheckSpokenSentence(
+  text: string,
+  retrieve: (kinds: FactcheckKind[]) => Promise<SearchKbHit[]>,
+  runChat: (messages: ChatMessage[], options?: ChatOptions) => Promise<string> = chat,
+  speakerName?: string,
+): Promise<SpokenFactcheck> {
+  const sentence = text.trim();
+  if (!sentence) return { checkable: false };
+  const heard = speakerName ? `Político que está hablando: ${speakerName}\nOración: ${sentence}` : sentence;
+  const planned = parseSentencePlan(
+    await runChat(
+      [
+        { role: 'system', content: planPrompt },
+        { role: 'user', content: heard },
+      ],
+      planOptions,
+    ),
+  );
+  const plan = claimsPastSpeech(sentence)
+    ? {
+        checkable: true as const,
+        kinds: [
+          ...new Set([...(planned.checkable ? planned.kinds : []), ...pastSpeechKinds]),
+        ].slice(0, 6),
+        pastSpeech: true,
+      }
+    : planned;
+  if (!plan.checkable) return { checkable: false };
+  const hits = evidenceForSpokenClaim(await retrieve(plan.kinds), sentence);
+  if (plan.pastSpeech && !hits.length) {
+    return {
+      checkable: true,
+      kinds: plan.kinds,
+      score: 80,
+      label: 'false',
+      rationale: missingPastSpeech,
+      sources: [],
+    };
+  }
+  const verdict = await judgeEvidence(
+    {
+      id: randomUUID(),
+      text: speakerName ? `${speakerName} afirma: ${sentence}` : sentence,
+      sourceIds: [],
+    },
+    hits,
+    undefined,
+    runChat,
+    spokenGuidance,
+  );
+  if (plan.pastSpeech && verdict.label === 'unverifiable') {
+    return spokenFactcheckSchema.parse({
+      checkable: true,
+      kinds: plan.kinds,
+      score: Math.max(1, Math.round(verdict.confidence * 100)),
+      label: 'false',
+      rationale: verdict.rationale.includes('no entregó evidencia')
+        ? missingPastSpeech
+        : cleanRationale(verdict.rationale),
+      sources: citedSources(hits, verdict.evidenceSourceIds),
+    });
+  }
+  return spokenFactcheckSchema.parse({
+    checkable: true,
+    kinds: plan.kinds,
+    score: Math.max(0, Math.min(100, Math.round(verdict.confidence * 100))),
+    label: verdict.label,
+    rationale: cleanRationale(verdict.rationale),
+    sources: citedSources(hits, verdict.evidenceSourceIds),
+  });
+}

@@ -1,7 +1,11 @@
+import type { SourceKind } from '@veria/shared';
+import { CHILE_NEWS_KB_ID, findEvidence, type Db } from '@veria/db';
+
 export type SearchKbArgs = {
   query: string;
   kbId?: string;
   topK?: number;
+  kinds?: SourceKind[];
 };
 
 export type SearchKbHit = Awaited<ReturnType<typeof findEvidence>>[number];
@@ -12,6 +16,7 @@ export function searchKb(args: SearchKbArgs, db: Db): Promise<SearchKbHit[]> {
     args.query,
     args.kbId ?? CHILE_NEWS_KB_ID,
     Math.min(20, Math.max(1, Math.trunc(args.topK ?? 5))),
+    args.kinds,
   );
 }
 
@@ -28,4 +33,3 @@ export const searchKbToolDef = {
     required: ['query'],
   },
 } as const;
-import { CHILE_NEWS_KB_ID, findEvidence, type Db } from '@veria/db';
