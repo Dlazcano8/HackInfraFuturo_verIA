@@ -13,7 +13,10 @@
     "format": "prettier --write .",
     "db:migrate": "pnpm --filter @veria/db db:migrate",
     "db:seed": "pnpm --filter @veria/db db:seed",
-    "test": "pnpm --filter @veria/api test",
+    "test": "pnpm --filter @veria/api test && pnpm test:news",
+    "test:news": "node --test scripts/ingest/*.test.mjs",
+    "kb:import:dipres": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && node --env-file=.env scripts/ingest/run-dipres.mjs",
+    "news:ingest": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && pnpm --filter @veria/agents build && node --env-file=.env scripts/ingest/run-news.mjs",
     "sanity:llm": "pnpm --filter @veria/agents build && node --env-file=.env scripts/sanity-llm.mjs"
   },
   "devDependencies": {
@@ -22,5 +25,8 @@
     "prettier": "^3.4.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.1"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5"
   }
 }

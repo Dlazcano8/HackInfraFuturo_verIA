@@ -6,6 +6,8 @@
 
 Contexto: **hackathon de 24 horas (HackInfraFuturo)**. El objetivo de la demo es mostrar el flujo end-to-end funcionando, no un producto enterprise terminado.
 
+El ámbito editorial de VerIA es **Chile**. La KB de noticias chilenas usa el manifiesto `data/kbs/noticias-cl.json`. Los datos históricos de Uruguay son fixtures de demo.
+
 ## División de trabajo y UI (importante)
 
 - **El aspecto visual no importa por ahora.** No invertir tiempo en diseño, animaciones, ni polish de frontend.

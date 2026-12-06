@@ -1,0 +1,16 @@
+{
+  "id": "kb-noticias-cl",
+  "nombre": "Evidencia de Chile",
+  "descripcion": "Noticias chilenas y fuentes oficiales para verificar afirmaciones.",
+  "kinds": ["news", "law", "ministry_doc"],
+  "feeds": [
+    {
+      "outlet": "Cooperativa",
+      "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml"
+    },
+    {
+      "outlet": "CIPER",
+      "url": "https://www.ciperchile.cl/feed/"
+    }
+  ]
+}

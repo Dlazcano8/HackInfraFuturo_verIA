@@ -20,3 +20,8 @@ export {
 } from './verdict.js';
 
 export { personaSchema, type Persona } from './persona.js';
+export {
+  VERIFICATION_MESSAGE_LIMIT,
+  verificationChatResponseSchema,
+  type VerificationChatResponse,
+} from './verification-chat.js';

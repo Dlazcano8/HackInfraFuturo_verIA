@@ -1,10 +1,11 @@
-import { VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { sourceSchemas, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
-import { count } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb } from './client.js';
+import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
 import { claims, kbs, persons, sources, verdicts } from './schema.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -169,6 +170,33 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   const { runMigrations } = await import('./migrate.js');
   await runMigrations(databaseUrl);
   await seedIfEmpty(databaseUrl);
+  await seedOfficialSources(databaseUrl);
+}
+
+async function seedOfficialSources(databaseUrl: string): Promise<void> {
+  const documents = sourceSchemas.law
+    .array()
+    .parse(await readJson<unknown>(path.join(resolveProcessedDir(), 'sources-oficiales-cl.json')));
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    let added = 0;
+    for (const { publishedAt, number, jurisdiction, metadata, ...source } of documents) {
+      const inserted = await storeChileSource(
+        db,
+        {
+          ...source,
+          publishedAt: publishedAt ? new Date(publishedAt) : null,
+          metadata: { ...metadata, number, jurisdiction },
+        },
+        [source.body],
+      );
+      if (inserted) added++;
+    }
+    await db.update(kbs).set(chileEvidenceMetadata).where(eq(kbs.id, CHILE_NEWS_KB_ID));
+    console.log(`Fuentes oficiales de Chile incorporadas: ${added}.`);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 async function main(): Promise<void> {
@@ -179,6 +207,7 @@ async function main(): Promise<void> {
   }
 
   await seedIfEmpty(databaseUrl);
+  await seedOfficialSources(databaseUrl);
 }
 
 const isDirectRun =

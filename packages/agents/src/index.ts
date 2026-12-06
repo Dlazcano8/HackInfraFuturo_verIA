@@ -45,8 +45,10 @@ export {
 } from './orchestrator/index.js';
 
 export { extractClaims, type ExtractorInput } from './agents/extractor.js';
+export { analyzeNews } from './agents/news.js';
+export { verifyChatMessage } from './agents/verification-chat.js';
 export { gatherEvidence, type EvidenceInput, type EvidenceResult } from './agents/evidence.js';
-export { judgeClaim, type JudgeInput } from './agents/judge.js';
+export { judgeClaim, judgeEvidence, type JudgeInput } from './agents/judge.js';
 export {
   analyzeProfile,
   type ProfileAnalystInput,

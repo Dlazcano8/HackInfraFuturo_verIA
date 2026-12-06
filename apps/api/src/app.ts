@@ -1,9 +1,10 @@
 import cors from '@fastify/cors';
-import { chat, models, resetLlmClient } from '@veria/agents';
-import { createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
+import { chat, judgeEvidence, models, resetLlmClient, searchKb, verifyChatMessage } from '@veria/agents';
+import { CHILE_NEWS_KB_ID, createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
 import type { Persona } from '@veria/shared';
-import { personaSchema } from '@veria/shared';
+import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
+import { randomUUID } from 'node:crypto';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -27,7 +28,8 @@ const factcheckBodySchema = z.object({
 });
 
 const chatBodySchema = z.object({
-  message: z.string().min(1),
+  message: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT),
+  previousClaim: z.string().trim().min(1).max(VERIFICATION_MESSAGE_LIMIT).optional(),
   mode: z.enum(['general', 'politico']).default('general'),
   personId: z.string().uuid().optional(),
 });
@@ -395,15 +397,22 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
       return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
     }
 
-    const { message, mode, personId } = body.data;
-    return reply.send({
-      mode,
-      personId: personId ?? null,
-      reply:
-        mode === 'politico'
-          ? `Stub político: recibí tu mensaje sobre ${personId ?? 'un actor'}: “${message}”.`
-          : `Stub general: “${message}”. Cableá @veria/agents para la respuesta real.`,
-    });
+    const { message, mode, personId, previousClaim } = body.data;
+    if (!env.DATABASE_URL) {
+      return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
+    }
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      const answer = await verifyChatMessage(
+        { message, ...(previousClaim ? { previousClaim } : {}) },
+        (query) => searchKb({ query }, db),
+      );
+      return reply.send({ mode, personId: personId ?? null, ...answer });
+    } catch {
+      return reply.status(502).send({ error: 'No se pudo verificar la información. Intenta de nuevo.' });
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
   });
 
   app.post('/factcheck', async (req, reply) => {
@@ -425,41 +434,29 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
       reply.raw.write(`data: ${JSON.stringify(data)}\n\n`);
     };
 
-    const { text, speakerId, kbId } = body.data;
+    const { text, speakerId, kbId = CHILE_NEWS_KB_ID } = body.data;
+    const claim = { id: randomUUID(), text, speakerId, sourceIds: [] };
     send('step', { type: 'extract', status: 'started', text });
-    send('step', {
-      type: 'extract',
-      status: 'done',
-      claims: [
-        {
-          id: 'claim-stub-1',
-          text,
-          speakerId,
-          sourceIds: [],
-        },
-      ],
-    });
-    send('step', {
-      type: 'evidence',
-      status: 'done',
-      claimId: 'claim-stub-1',
-      sourceIds: ['src-news-demo'],
-      kbId: kbId ?? 'kb-demo-uy',
-    });
-    send('step', {
-      type: 'verdict',
-      status: 'done',
-      verdict: {
-        id: 'verdict-stub-1',
-        claimId: 'claim-stub-1',
-        label: 'unverifiable',
-        confidence: 0.4,
-        rationale: 'Stub SSE — orquestador de agentes aún no implementado.',
-        evidenceSourceIds: ['src-news-demo'],
-      },
-    });
-    send('done', { ok: true });
-    reply.raw.end();
+    send('step', { type: 'extract', status: 'done', claims: [claim] });
+    const connection = env.DATABASE_URL ? createDb(env.DATABASE_URL) : null;
+    try {
+      const evidence = connection ? await searchKb({ query: text, kbId }, connection.db) : [];
+      send('step', {
+        type: 'evidence',
+        status: 'done',
+        claimId: claim.id,
+        sourceIds: [...new Set(evidence.map((hit) => hit.sourceId))],
+        sources: evidence,
+        kbId,
+      });
+      send('step', { type: 'verdict', status: 'done', verdict: await judgeEvidence(claim, evidence) });
+      send('done', { ok: true });
+    } catch {
+      send('done', { ok: false, error: 'No fue posible consultar o evaluar la evidencia.' });
+    } finally {
+      reply.raw.end();
+      await connection?.sql.end({ timeout: 5 });
+    }
   });
 
   return app;
