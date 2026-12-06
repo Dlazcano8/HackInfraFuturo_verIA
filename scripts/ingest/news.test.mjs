@@ -74,4 +74,20 @@ test('el catálogo oficial declara fuentes con referencia y un fragmento de evid
     assert.equal(document.metadata.contentType, 'official_text');
     assert.equal(document.metadata.instrument, 'Constitución Política de la República de Chile');
   }
+  const laws = {
+    'ley-21561-': 12,
+    'ley-20880-': 61,
+    'ley-20285-': 64,
+    'ley-18603-': 79,
+  };
+  for (const [prefix, count] of Object.entries(laws)) {
+    const rows = documents.filter((document) => document.id.startsWith(prefix));
+    assert.equal(rows.length, count);
+    for (const document of rows) {
+      assert.equal(document.authorityTier, 5);
+      assert.match(document.body, /^Dato duro oficial de la Ley /);
+      assert.equal(document.metadata.reliability, 'dato_duro');
+      assert.equal(document.metadata.contentType, 'official_text');
+    }
+  }
 });

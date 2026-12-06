@@ -1,5 +1,6 @@
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
+import { constitutionSourceIds } from './constitution-locators.js';
 import { kbs, sourceChunks, sources } from './schema.js';
 
 export const CHILE_NEWS_KB_ID = 'kb-noticias-cl';
@@ -61,28 +62,51 @@ export async function storeChileSource(
   });
 }
 
+function evidenceColumns(score: ReturnType<typeof sql<number>>) {
+  return {
+    sourceId: sources.id,
+    chunkId: sourceChunks.id,
+    title: sources.title,
+    kind: sources.kind,
+    authorityTier: sources.authorityTier,
+    url: sources.url,
+    references: sql<unknown>`${sources.metadata}->'figures'`,
+    publishedAt: sources.publishedAt,
+    content: sourceChunks.content,
+    score,
+  };
+}
+
 export async function findEvidence(db: Db, query: string, kbId: string, limit: number) {
+  const pinnedIds = constitutionSourceIds(query);
+  const pinned = pinnedIds.length
+    ? await db
+        .select(evidenceColumns(sql<number>`1`))
+        .from(sourceChunks)
+        .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
+        .where(and(eq(sources.kbId, kbId), inArray(sources.id, pinnedIds)))
+    : [];
+  const pinnedById = new Map(pinned.map((hit) => [hit.sourceId, hit]));
+  const leading = pinnedIds.flatMap((id) => {
+    const hit = pinnedById.get(id);
+    return hit ? [hit] : [];
+  }).slice(0, limit);
   const words = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]+/gu))].slice(0, 24);
-  if (!words.length) return [];
+  if (!words.length || leading.length >= limit) return leading;
   const terms = sql`to_tsquery('spanish', ${words.join(' | ')})`;
   const document = sql`to_tsvector('spanish', ${sourceChunks.content} || ' ' || ${sources.title})`;
-  const score = sql<number>`ts_rank(${document}, (${terms}))`;
-  return db
-    .select({
-      sourceId: sources.id,
-      chunkId: sourceChunks.id,
-      title: sources.title,
-      kind: sources.kind,
-      authorityTier: sources.authorityTier,
-      url: sources.url,
-      references: sql<unknown>`${sources.metadata}->'figures'`,
-      publishedAt: sources.publishedAt,
-      content: sourceChunks.content,
-      score,
-    })
+  const ranked = await db
+    .select(evidenceColumns(sql<number>`ts_rank(${document}, (${terms}))`))
     .from(sourceChunks)
     .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
-    .where(and(eq(sources.kbId, kbId), sql`${document} @@ (${terms})`))
-    .orderBy(desc(score), sourceChunks.id)
-    .limit(limit);
+    .where(
+      and(
+        eq(sources.kbId, kbId),
+        sql`${document} @@ (${terms})`,
+        pinnedIds.length ? notInArray(sources.id, pinnedIds) : undefined,
+      ),
+    )
+    .orderBy(desc(sql`ts_rank(${document}, (${terms}))`), sourceChunks.id)
+    .limit(limit - leading.length);
+  return [...leading, ...ranked];
 }
