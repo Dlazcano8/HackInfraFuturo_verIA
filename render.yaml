@@ -26,15 +26,19 @@ services:
           name: veria-db
           property: connectionString
       - key: LLM_PROVIDER
-        value: mistral
+        value: velum
       - key: MISTRAL_API_KEY
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
+      - key: VELUM_API_KEY
+        sync: false
+      - key: VELUM_BASE_URL
+        value: https://inkling.velum.sh/v1
       - key: VERIA_MODEL_JUDGE
-        value: mistral-small-latest
+        value: inkling-2-mini
       - key: VERIA_MODEL_FAST
-        value: mistral-small-latest
+        value: inkling-2-mini
       - key: EMBEDDING_PROVIDER
         value: placeholder
       - key: EMBEDDING_API_KEY

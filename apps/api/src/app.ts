@@ -1,4 +1,5 @@
 import cors from '@fastify/cors';
+import { chat, models, resetLlmClient } from '@veria/agents';
 import { createDb, kbs, persons, sanityCounters, sources } from '@veria/db';
 import type { Persona } from '@veria/shared';
 import { personaSchema } from '@veria/shared';
@@ -43,7 +44,13 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
   const app = Fastify({
     logger: {
       level: env.NODE_ENV === 'production' ? 'info' : 'debug',
-      redact: ['req.headers.authorization', 'ANTHROPIC_API_KEY', 'EMBEDDING_API_KEY'],
+      redact: [
+        'req.headers.authorization',
+        'ANTHROPIC_API_KEY',
+        'MISTRAL_API_KEY',
+        'VELUM_API_KEY',
+        'EMBEDDING_API_KEY',
+      ],
     },
   });
 
@@ -55,6 +62,57 @@ export async function buildApp(env: Env): Promise<FastifyInstance> {
   });
 
   app.get('/health', async () => ({ status: 'ok', service: 'veria-api' }));
+
+  /** Smoke LLM on the running service (uses env keys; never returns the key). */
+  app.get('/sanity-llm', async (_req, reply) => {
+    const deploy = getDeployInfo();
+    const resolved = models();
+    const keyPresent =
+      resolved.provider === 'velum'
+        ? Boolean(env.VELUM_API_KEY)
+        : resolved.provider === 'anthropic'
+          ? Boolean(env.ANTHROPIC_API_KEY)
+          : Boolean(env.MISTRAL_API_KEY);
+
+    if (!keyPresent) {
+      return reply.status(503).send({
+        ok: false,
+        provider: resolved.provider,
+        models: resolved,
+        error: `Missing API key for provider ${resolved.provider}`,
+        deploy,
+        checkedAt: new Date().toISOString(),
+      });
+    }
+
+    try {
+      resetLlmClient();
+      const replyText = await chat(
+        [
+          { role: 'system', content: 'Respondé en una sola frase corta en español.' },
+          { role: 'user', content: 'Decí solo: VerIA LLM OK' },
+        ],
+        { model: 'fast', maxTokens: 512 },
+      );
+      return reply.send({
+        ok: true,
+        provider: resolved.provider,
+        models: resolved,
+        reply: replyText,
+        deploy,
+        checkedAt: new Date().toISOString(),
+      });
+    } catch (err: unknown) {
+      return reply.status(503).send({
+        ok: false,
+        provider: resolved.provider,
+        models: resolved,
+        error: formatError(err),
+        deploy,
+        checkedAt: new Date().toISOString(),
+      });
+    }
+  });
 
   app.get('/sanity-check', async (_req, reply) => {
     const deploy = getDeployInfo();

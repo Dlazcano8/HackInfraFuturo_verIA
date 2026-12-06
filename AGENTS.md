@@ -98,7 +98,7 @@ Ver `.env.example`. Críticas:
 
 LLM tipado para agentes: `import { chat, getLlmClient } from '@veria/agents'`.
 
-Sanity LLM local: `pnpm sanity:llm` (no loguea la key). No hace falta venv Python.
+Sanity LLM local: `pnpm sanity:llm`. En deploy: `GET /sanity-llm` (no loguea la key). No hace falta venv Python.
 
 ## Base de datos y knowledge base (cómo trabajar en paralelo)
 
