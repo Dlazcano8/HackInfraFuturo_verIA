@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Diagram, usePoliticosMode } from '../politicos/Diagram';
 import { cabinetCanvas, hemicycleCanvas } from '../politicos/layout';
+import { VistaSwitch, type Vista } from '../politicos/VistaSwitch';
 import {
   emphasisShare,
   loadRoster,
@@ -18,6 +19,7 @@ export function PoliticosPage() {
   usePoliticosMode(false);
   const [roster, setRoster] = useState<Roster | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [vista, setVista] = useState<Vista>('clasica');
 
   useEffect(() => {
     let cancelled = false;
@@ -35,62 +37,115 @@ export function PoliticosPage() {
 
   return (
     <section className="politicos-page">
-      <p className="politicos-kicker">Chile · 5 diciembre 2026</p>
-      <h1>Políticos</h1>
+      <div className="vista-fab-anchor">
+        <VistaSwitch value={vista} onChange={setVista} />
+      </div>
       {error ? <p className="politicos-status">{error}</p> : null}
       {!roster && !error ? <p className="politicos-status">Cargando nómina…</p> : null}
-      {roster ? (
-        <>
-          <Block
-            title="Presidencia"
-            meta={roster.president ? `Presidente y ${roster.ministers.length} ministros` : 'Sin presidente en la nómina'}
-          >
-            {roster.president ? (
-              <Diagram
-                canvas={cabinetCanvas(
-                  roster.president.id,
-                  roster.ministers.map((person) => person.id),
-                  { presidentPhoto: 118, photo: 84, label: 52 },
-                )}
-                people={indexPeople([roster.president, ...roster.ministers])}
-                hoverScale={1.12}
-              />
-            ) : null}
-            <PartyRow people={roster.president ? [roster.president, ...roster.ministers] : roster.ministers} />
-          </Block>
-          <Block title="Diputados" meta={`${roster.deputies.length} escaños · hemiciclo de la Cámara`}>
-            <Diagram
-              canvas={hemicycleCanvas(
-                roster.deputies.map((person) => person.id),
-                { rows: 8, sweepDeg: 180, photo: 42, gap: 54, label: 46, mesa: 'Mesa' },
-              )}
-              people={indexPeople(roster.deputies)}
-              hoverScale={1.18}
-            />
-            <PartyRow people={roster.deputies} />
-          </Block>
-          <Block title="Senadores" meta={`${roster.senators.length} escaños · hemiciclo del Senado`}>
-            <Diagram
-              canvas={hemicycleCanvas(
-                roster.senators.map((person) => person.id),
-                { rows: 4, sweepDeg: 210, photo: 64, gap: 48, label: 48, mesa: 'Mesa' },
-              )}
-              people={indexPeople(roster.senators)}
-              hoverScale={1.16}
-            />
-            <PartyRow people={roster.senators} />
-          </Block>
-        </>
-      ) : null}
+      {roster ? (vista === 'clasica' ? <VistaClasica roster={roster} /> : <VistaTerritorial roster={roster} />) : null}
     </section>
+  );
+}
+
+function VistaClasica({ roster }: { roster: Roster }) {
+  return (
+    <>
+      <Block
+        title="Poder Ejecutivo"
+        meta="Presidente de la República y cartera de Ministros"
+      >
+        {roster.president ? (
+          <Diagram
+            canvas={cabinetCanvas(
+              roster.president.id,
+              roster.ministers.map((person) => person.id),
+              { presidentPhoto: 118, photo: 84, label: 52 },
+            )}
+            people={indexPeople([roster.president, ...roster.ministers])}
+            hoverScale={1.22}
+          />
+        ) : null}
+        <PartyRow people={roster.president ? [roster.president, ...roster.ministers] : roster.ministers} />
+      </Block>
+      <Block title="Poder Legislativo" meta="155 integrantes de la Cámara de Diputados">
+        <Diagram
+          canvas={hemicycleCanvas(
+            roster.deputies.map((person) => person.id),
+            { rows: 8, sweepDeg: 180, photo: 42, gap: 54, label: 46, mesa: 'Mesa' },
+          )}
+          people={indexPeople(roster.deputies)}
+          hoverScale={1.28}
+        />
+        <PartyRow people={roster.deputies} />
+      </Block>
+      <Block title="Poder Legislativo" meta="50 integrantes del Senado">
+        <Diagram
+          canvas={hemicycleCanvas(
+            roster.senators.map((person) => person.id),
+            { rows: 4, sweepDeg: 210, photo: 64, gap: 48, label: 48, mesa: 'Mesa' },
+          )}
+          people={indexPeople(roster.senators)}
+          hoverScale={1.26}
+        />
+        <PartyRow people={roster.senators} />
+      </Block>
+    </>
+  );
+}
+
+function VistaTerritorial({ roster }: { roster: Roster }) {
+  return (
+    <>
+      <Block
+        title="Poder Ejecutivo"
+        meta="Presidente de la República y cartera de Ministros"
+      >
+        {roster.president ? (
+          <Diagram
+            canvas={cabinetCanvas(
+              roster.president.id,
+              roster.ministers.map((person) => person.id),
+              { presidentPhoto: 118, photo: 84, label: 52 },
+            )}
+            people={indexPeople([roster.president, ...roster.ministers])}
+            hoverScale={1.22}
+          />
+        ) : null}
+        <PartyRow people={roster.president ? [roster.president, ...roster.ministers] : roster.ministers} />
+      </Block>
+      <Block title="Poder Legislativo" meta="155 integrantes de la Cámara de Diputados">
+        <Diagram
+          canvas={hemicycleCanvas(
+            roster.deputies.map((person) => person.id),
+            { rows: 8, sweepDeg: 180, photo: 42, gap: 54, label: 46, mesa: 'Mesa' },
+          )}
+          people={indexPeople(roster.deputies)}
+          hoverScale={1.28}
+        />
+        <PartyRow people={roster.deputies} />
+      </Block>
+      <Block title="Poder Legislativo" meta="50 integrantes del Senado">
+        <Diagram
+          canvas={hemicycleCanvas(
+            roster.senators.map((person) => person.id),
+            { rows: 4, sweepDeg: 210, photo: 64, gap: 48, label: 48, mesa: 'Mesa' },
+          )}
+          people={indexPeople(roster.senators)}
+          hoverScale={1.26}
+        />
+        <PartyRow people={roster.senators} />
+      </Block>
+    </>
   );
 }
 
 function Block({ title, meta, children }: { title: string; meta: string; children: ReactNode }) {
   return (
     <section className="bloc">
-      <h2>{title}</h2>
-      <p className="bloc-meta">{meta}</p>
+      <header className="bloc-heading">
+        <h1>{title}</h1>
+        <h2>{meta}</h2>
+      </header>
       {children}
     </section>
   );

@@ -1,37 +1,49 @@
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 
-const links: { to: string; label: string; end?: boolean }[] = [
-  { to: '/', label: 'Inicio', end: true },
-  { to: '/demo', label: 'Demo' },
-  { to: '/dev', label: 'Dev' },
+const links: { to: string; label: string }[] = [
   { to: '/politicos', label: 'Políticos' },
   { to: '/proyectos', label: 'Proyectos de ley' },
-  { to: '/chat', label: 'Chat' },
-  { to: '/voz', label: 'Voz' },
-  { to: '/redes', label: 'Redes' },
-  { to: '/encuesta', label: 'Encuesta' },
-  { to: '/sanity-check', label: 'Sanity' },
+  { to: '/voz', label: 'FactChecker' },
+  { to: '/modelos', label: 'Modelos' },
 ];
 
 export function Layout() {
+  const [compact, setCompact] = useState(() => window.scrollY > 12);
+
+  useEffect(() => {
+    let current = window.scrollY > 12;
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      if (next === current) return;
+      current = next;
+      setCompact(next);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <div className="shell">
-      <header className="topbar">
-        <NavLink to="/" className="brand" end>
-          VerIA
-        </NavLink>
-        <nav className="nav">
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.end}
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+      <header className={compact ? 'topbar is-compact' : 'topbar'}>
+        <div className="topbar-inner">
+          <NavLink to="/" className="brand" end>
+            VerIA
+          </NavLink>
+          <span className="nav-sep" aria-hidden="true" />
+          <nav className="nav" aria-label="Secciones">
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
       </header>
       <main className="main">
         <Outlet />

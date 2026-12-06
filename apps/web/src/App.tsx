@@ -5,6 +5,7 @@ import { DemoPage } from './pages/DemoPage';
 import { DevPage } from './pages/DevPage';
 import { EncuestaPage } from './pages/EncuestaPage';
 import { LandingPage } from './pages/LandingPage';
+import { ModelosPage } from './pages/ModelosPage';
 import { PartidoPage } from './pages/PartidoPage';
 import { PoliticoPage } from './pages/PoliticoPage';
 import { PoliticosPage } from './pages/PoliticosPage';
@@ -33,6 +34,7 @@ export function App() {
         <Route path="proyectos/:bulletin" element={<ProjectPage />} />
         <Route path="chat" element={<ChatPage />} />
         <Route path="voz" element={<VozPage />} />
+        <Route path="modelos" element={<ModelosPage />} />
         <Route path="redes" element={<RedesPage />} />
         <Route path="encuesta" element={<EncuestaPage />} />
         <Route path="sanity-check" element={<SanityCheckPage />} />

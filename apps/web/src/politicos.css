@@ -21,6 +21,105 @@ body.politicos-mode.politicos-profile .main {
   color: #161616;
 }
 
+.vista-fab-anchor {
+  position: sticky;
+  top: var(--nav-clearance);
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -2.7rem;
+  pointer-events: none;
+}
+
+.vista-fab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.32rem 0.28rem 0.7rem;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(22, 22, 22, 0.08);
+  pointer-events: auto;
+}
+
+.vista-fab-kicker {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.vista-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0.14rem;
+  border-radius: 999px;
+  background: #f3f3f3;
+}
+
+.vista-thumb {
+  position: absolute;
+  top: 0.14rem;
+  bottom: 0.14rem;
+  left: 0.14rem;
+  right: calc(50% + 0.07rem);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(22, 22, 22, 0.1);
+  transition: left 200ms ease, right 200ms ease;
+}
+
+.vista-switch[data-vista='territorial'] .vista-thumb {
+  left: calc(50% + 0.07rem);
+  right: 0.14rem;
+}
+
+.vista-option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  margin: 0;
+  padding: 0.28rem 0.62rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a3a3a3;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.vista-option.on {
+  color: var(--accent);
+}
+
+.vista-icon {
+  display: block;
+  flex: none;
+}
+
+.vista-icon-hemicycle {
+  width: 22px;
+  height: 13px;
+}
+
+.vista-icon-chile {
+  width: 14px;
+  height: 22px;
+}
+
 .politicos-kicker,
 .profile-kicker {
   margin: 0;
@@ -30,7 +129,9 @@ body.politicos-mode.politicos-profile .main {
   color: #8a8a8a;
 }
 
-.politicos-page h1 {
+.politicos-page > h1,
+.party-hero h1,
+.profile h1 {
   margin: 0.25rem 0 1.6rem;
   font-size: clamp(2rem, 4vw, 2.8rem);
   letter-spacing: -0.02em;
@@ -44,11 +145,38 @@ body.politicos-mode.politicos-profile .main {
   margin: 0 0 3.25rem;
 }
 
-.bloc h2 {
+.bloc + .bloc {
+  padding-top: 0.4rem;
+}
+
+.bloc + .bloc::before {
+  content: "";
+  display: block;
+  width: 7.5rem;
+  height: 1px;
+  margin: 0 auto 1.7rem;
+  background: #e3e3e3;
+}
+
+.bloc-heading {
+  margin: 0 0 1.35rem;
+  text-align: center;
+}
+
+.bloc h1 {
   margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bloc h2 {
+  margin: 0.4rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8a8a8a;
 }
 
 .bloc-meta {
