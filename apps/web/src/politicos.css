@@ -689,3 +689,44 @@ body.politicos-mode.politicos-profile .main {
   display: inline-block;
   margin: 0.3rem 0.25rem 0;
 }
+.profile-patrimony {
+  margin-top: 1.75rem;
+}
+
+.profile-patrimony h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.patrimony-categories {
+  margin-top: 1rem;
+}
+
+.patrimony-categories details {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+
+.patrimony-categories summary {
+  cursor: pointer;
+}
+
+.patrimony-categories ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.patrimony-categories li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.patrimony-categories .muted {
+  display: block;
+  font-size: 0.85rem;
+}

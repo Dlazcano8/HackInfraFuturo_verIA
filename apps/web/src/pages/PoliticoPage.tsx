@@ -9,6 +9,7 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { ChatConversation } from '../components/ChatConversation';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
+import { PatrimonySection } from '../politicos/PatrimonySection';
 import { XPostCard } from '../politicos/XPostCard';
 import '../politicos.css';
 
@@ -79,16 +80,16 @@ function Profile({ person }: { person: Politician }) {
   const [broken, setBroken] = useState(false);
   const { hash } = useLocation();
   const chatRef = useRef<HTMLElement>(null);
-  const publicationsRef = useRef<HTMLDivElement>(null);
+  const beforeChatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (hash !== '#chat' || !publicationsRef.current) return;
+    if (hash !== '#chat' || !beforeChatRef.current) return;
     const scrollToChat = () => chatRef.current?.scrollIntoView();
     scrollToChat();
 
-    // Loading the X embeds can move the anchor after the first scroll.
+    // Profile panels and X embeds can move the anchor after the first scroll.
     const observer = new ResizeObserver(scrollToChat);
-    observer.observe(publicationsRef.current);
+    observer.observe(beforeChatRef.current);
     const input = new AbortController();
     const stopFollowing = () => {
       observer.disconnect();
@@ -155,10 +156,13 @@ function Profile({ person }: { person: Politician }) {
         <p className="profile-link">
           <Link to="#chat">Ir al chat</Link>
         </p>
-        {(person.rol === 'diputado' || person.rol === 'senador') ? (
-          <AttendanceSection personId={person.id} />
-        ) : null}
-        <div ref={publicationsRef}>
+        <div ref={beforeChatRef}>
+          {person.rol === 'diputado' || person.rol === 'senador' ? (
+            <>
+              <AttendanceSection personId={person.id} />
+              <PatrimonySection personId={person.id} />
+            </>
+          ) : null}
           <XPublications personId={person.id} />
         </div>
         <section className="profile-chat" id="chat" ref={chatRef} aria-labelledby="profile-chat-title">

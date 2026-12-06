@@ -59,3 +59,4 @@ export {
   type SpokenFactcheck,
   type SpokenFactcheckEvent,
 } from './sentence-screen.js';
+export { patrimonyDeclarationSchema, type PatrimonyDeclaration } from './patrimony.js';
