@@ -8,7 +8,7 @@ import {
 import { chat, type ChatMessage, type ChatOptions } from '../llm/client.js';
 import type { SearchKbHit } from '../tools/search-kb.js';
 import { judgeEvidence } from './judge.js';
-import { claimsAttendance, claimsPastSpeech } from './sentence-screen.js';
+import { claimsAttendance, claimsPastSpeech, claimsUniversal } from './sentence-screen.js';
 
 const planOptions: ChatOptions = { model: 'fast', maxTokens: 4096, temperature: 0 };
 
@@ -75,8 +75,11 @@ function citedSources(hits: SearchKbHit[], evidenceSourceIds: string[]) {
 const missingPastSpeech =
   'No aparece en las declaraciones ni en las publicaciones guardadas de ese político.';
 
+const incompleteUniversal =
+  'No hay una evidencia indexada que contradiga directamente ese «siempre» o «nunca». Sin esa negación, la afirmación queda incompleta.';
+
 const spokenGuidance =
-  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite. Una fuente serve_record de asistencia de esa misma persona sirve para comprobar su presencia en sala: si dice 100% o todas las sesiones y el registro muestra menos, usa false; si coincide, usa true. No uses la asistencia de otra persona.';
+  'La oración es lo que acaba de decir quien habla. Verificá si lo que afirma es cierto, no si acaba de pronunciarlo. Si niega haber dicho o publicado algo, contrastalo con sus publicaciones y declaraciones anteriores: una frase del mismo sentido alcanza aunque la transcripción cambie una palabra, como historia por dictadura. Si ese dicho anterior existe, la negación es false. No confirmes la oración con un fragmento que solo la repite. Un «siempre» o un «nunca» (o «jamás») no se cierra por falta de respaldo. Buscá solo una evidencia concreta que lo niegue directo: para «nunca», un caso comprobable en que sí lo hizo o lo dijo; para «siempre», un dicho o un hecho específico y comparable que diga lo contrario. Si esa negación no está en los fragmentos, usa unverifiable y no cites fuentes de más. No uses false porque falte una confirmación ni true porque nadie lo haya contradicho. Una fuente serve_record de asistencia de esa misma persona sirve para comprobar su presencia en sala: si dice 100% o todas las sesiones y el registro muestra menos, usa false; si coincide, usa true. No uses la asistencia de otra persona.';
 
 function foldWords(value: string): string {
   return value
@@ -129,13 +132,14 @@ export async function factcheckSpokenSentence(
     : planned;
   if (!plan.checkable) return { checkable: false };
   const hits = evidenceForSpokenClaim(await retrieve(plan.kinds), sentence);
-  if (plan.pastSpeech && !hits.length) {
+  const universal = claimsUniversal(sentence);
+  if (!hits.length && (universal || plan.pastSpeech)) {
     return {
       checkable: true,
       kinds: plan.kinds,
-      score: 80,
-      label: 'false',
-      rationale: missingPastSpeech,
+      score: universal ? 0 : 80,
+      label: universal ? 'unverifiable' : 'false',
+      rationale: universal ? incompleteUniversal : missingPastSpeech,
       sources: [],
     };
   }
@@ -150,7 +154,7 @@ export async function factcheckSpokenSentence(
     runChat,
     { guidance: spokenGuidance },
   );
-  if (plan.pastSpeech && verdict.label === 'unverifiable') {
+  if (plan.pastSpeech && !universal && verdict.label === 'unverifiable') {
     return spokenFactcheckSchema.parse({
       checkable: true,
       kinds: plan.kinds,

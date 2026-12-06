@@ -42,6 +42,16 @@ describe('screenSentence', () => {
     assert.deepEqual(result, { checkable: true, source: 'Ley de Presupuestos, DIPRES' });
   });
 
+  it('marks a universal always claim as checkable without the model', async () => {
+    let calls = 0;
+    const checkable = await classifySentence('Yo siempre he apoyado una sola bandera.', async () => {
+      calls += 1;
+      return '{"checkable": false}';
+    });
+    assert.equal(checkable, true);
+    assert.equal(calls, 0);
+  });
+
   it('marks a denial of a past remark as checkable without the model', async () => {
     let calls = 0;
     const checkable = await classifySentence(

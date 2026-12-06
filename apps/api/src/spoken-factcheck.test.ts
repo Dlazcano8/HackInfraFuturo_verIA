@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   claimsAttendance,
+  claimsUniversal,
   factcheckSpokenSentence,
   parseSentencePlan,
   type SearchKbHit,
@@ -55,6 +56,12 @@ describe('parseSentencePlan', () => {
   it('detects an attendance claim', () => {
     assert.equal(claimsAttendance('Yo he asistido a todas las sesiones de la Cámara, el 100%.'), true);
     assert.equal(claimsAttendance('Créanme.'), false);
+  });
+
+  it('detects a universal always or never claim', () => {
+    assert.equal(claimsUniversal('Yo siempre he dicho que en Chile solo se iza una bandera.'), true);
+    assert.equal(claimsUniversal('No, si yo nunca he dicho que estemos en una dictadura gay.'), true);
+    assert.equal(claimsUniversal('Yo dije que La Moneda se rindió a la dictadura gay.'), false);
   });
 });
 
@@ -175,7 +182,94 @@ describe('factcheckSpokenSentence', () => {
     assert.deepEqual(seen, [['statement', 'social_post']]);
     assert.equal(result.checkable, true);
     if (!result.checkable) return;
+    assert.equal(result.label, 'unverifiable');
+    assert.match(result.rationale, /incompleta/);
+    assert.equal(result.score, 0);
+  });
+
+  it('leaves “siempre he dicho” incomplete when nothing indexed contradicts it', async () => {
+    let calls = 0;
+    const result = await factcheckSpokenSentence(
+      'Yo siempre he dicho que en Chile solo se iza una bandera.',
+      async () => [],
+      async () => {
+        calls += 1;
+        return '{"checkable": true, "kinds": ["statement"], "pastSpeech": true}';
+      },
+    );
+    assert.equal(calls, 1);
+    assert.equal(result.checkable, true);
+    if (!result.checkable) return;
+    assert.equal(result.label, 'unverifiable');
+    assert.match(result.rationale, /contradiga directamente/);
+    assert.deepEqual(result.sources, []);
+  });
+
+  it('does not turn a universal claim false just because the judge finds no support', async () => {
+    const result = await factcheckSpokenSentence(
+      'Yo siempre he dicho que en Chile solo se iza una bandera.',
+      async () => [
+        {
+          ...hit,
+          sourceId: 'decl-otra',
+          kind: 'statement',
+          title: 'Otra declaración',
+          url: null,
+          content: 'Kast habló del crecimiento económico en un seminario.',
+        },
+      ],
+      async (messages) => {
+        const system = messages[0]?.content ?? '';
+        if (system.includes('factchecable')) {
+          return '{"checkable": true, "kinds": ["statement"], "pastSpeech": true}';
+        }
+        return JSON.stringify({
+          label: 'unverifiable',
+          confidence: 0.2,
+          rationale: 'Ningún fragmento niega que siempre haya dicho eso.',
+          evidenceSourceIds: [],
+        });
+      },
+    );
+    assert.equal(result.checkable, true);
+    if (!result.checkable) return;
+    assert.equal(result.label, 'unverifiable');
+    assert.match(result.rationale, /niega/);
+  });
+
+  it('marks “siempre” false only when a source contradicts it directly', async () => {
+    let guidance = '';
+    const result = await factcheckSpokenSentence(
+      'Yo siempre he dicho que en Chile solo se iza una bandera.',
+      async () => [
+        {
+          ...hit,
+          sourceId: 'decl-bandera',
+          kind: 'statement',
+          title: 'Declaración sobre la bandera mapuche',
+          url: null,
+          content: 'Kast dijo que también corresponde izar la bandera mapuche.',
+        },
+      ],
+      async (messages) => {
+        const system = messages[0]?.content ?? '';
+        if (system.includes('factchecable')) {
+          return '{"checkable": true, "kinds": ["statement"], "pastSpeech": true}';
+        }
+        guidance = system;
+        return JSON.stringify({
+          label: 'false',
+          confidence: 0.9,
+          rationale: 'Hay una declaración en la que pide izar también la bandera mapuche.',
+          evidenceSourceIds: ['S1'],
+        });
+      },
+    );
+    assert.match(guidance, /niegue directo/);
+    assert.equal(result.checkable, true);
+    if (!result.checkable) return;
     assert.equal(result.label, 'false');
+    assert.deepEqual(result.sources.map((source) => source.kind), ['statement']);
   });
 
   it('drops the sentence just spoken and judges the denial against an earlier post', async () => {
@@ -208,6 +302,7 @@ describe('factcheckSpokenSentence', () => {
         }
         evidence = messages[1]?.content ?? '';
         assert.match(system, /mismo sentido/);
+        assert.match(system, /niegue directo/);
         return JSON.stringify({
           label: 'false',
           confidence: 0.91,
