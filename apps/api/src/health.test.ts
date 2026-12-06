@@ -31,3 +31,30 @@ describe('GET /health', () => {
     assert.deepEqual(res.json(), { status: 'ok', service: 'veria-api' });
   });
 });
+
+it('POST /factcheck emits an unverifiable verdict without indexed evidence', async () => {
+  const app = await buildApp({
+    NODE_ENV: 'test',
+    PORT: 3001,
+    VERIA_DATA_SOURCE: 'files',
+    CORS_ORIGIN: 'http://localhost:5173',
+    LLM_PROVIDER: 'velum',
+    EMBEDDING_PROVIDER: 'placeholder',
+  });
+  try {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/factcheck',
+      payload: { text: 'El presupuesto chileno aumentó.' },
+    });
+    assert.equal(response.statusCode, 200);
+    const events = response.body.split('\n')
+      .filter((line) => line.startsWith('data: '))
+      .map((line) => JSON.parse(line.slice(6)));
+    assert.deepEqual(events.find((event) => event.type === 'evidence').sources, []);
+    assert.equal(events.find((event) => event.type === 'evidence').kbId, 'kb-noticias-cl');
+    assert.equal(events.find((event) => event.type === 'verdict').verdict.label, 'unverifiable');
+  } finally {
+    await app.close();
+  }
+});

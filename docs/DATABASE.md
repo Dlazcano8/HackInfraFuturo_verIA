@@ -45,6 +45,14 @@ Reglas:
 
 ## Diagrama de tablas
 
+La KB activa de evidencia chilena conserva el ID `kb-noticias-cl`. El manifiesto versionado define los RSS de Cooperativa y CIPER. La ingesta registra la KB al insertar la primera noticia y escribe filas en `sources` y `source_chunks` en una sola transacción. El ID de una noticia se deriva de la URL normalizada para deduplicar. La búsqueda usa texto completo en español sobre los fragmentos.
+
+Las fuentes oficiales curadas se versionan en `data/processed/sources-oficiales-cl.json`. Cada entrada lleva un identificador fijo, URL oficial, fecha y localizador. La primera entrada resume el artículo primero transitorio de la Ley 21.561. El arranque de la API y `pnpm db:seed` cargan cada nueva entrada y su fragmento en la misma KB, incluso si la base ya tiene noticias. Los identificadores existentes se omiten al repetir la carga.
+
+Tras aplicar las migraciones, configura `DATABASE_URL` y `VELUM_API_KEY` en `.env`. Ejecuta `pnpm news:ingest` para una pasada o `pnpm news:ingest --watch` para repetir cada 30 minutos mientras el proceso esté activo. Las pruebas del parser y de reingesta corren con `pnpm test:news`.
+
+El piloto `pnpm kb:import:dipres` descarga los XML de la Ley de Presupuestos 2025 y 2026 y valida que ambos sean de presupuesto inicial. Extrae el campo `totalGastosCLP` del programa FONASA `16.02.01` en miles de pesos nominales, calcula la variación en código e indexa el comparativo con ambos enlaces. El importador solo necesita `DATABASE_URL`; Velum usa el fragmento indexado cuando responde a través de `/factcheck`. Repetir el comando conserva una sola fuente y actualiza su fragmento si cambian los datos.
+
 ```
 kbs ──< sources ──< source_chunks   (embedding vector 1024)
   │

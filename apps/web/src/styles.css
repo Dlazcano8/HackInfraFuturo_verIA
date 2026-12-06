@@ -101,6 +101,64 @@ a {
   color: var(--muted);
 }
 
+.chat-thread, .chat-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chat-turn {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chat-user, .chat-reply {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-user {
+  justify-self: end;
+  max-width: 90%;
+  background: #e5f0e8;
+}
+
+.chat-reply, .chat-form textarea {
+  background: var(--card);
+}
+
+.chat-reply a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.chat-form {
+  margin-top: 1.25rem;
+}
+
+.chat-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chat-actions button {
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+}
+
 .slides {
   display: grid;
   gap: 1rem;

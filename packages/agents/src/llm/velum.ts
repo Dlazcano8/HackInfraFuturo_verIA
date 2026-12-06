@@ -44,6 +44,7 @@ export class VelumLlmClient implements LlmClient {
     const url = `${this.baseUrl.replace(/\/$/, '')}/chat/completions`;
     const res = await fetch(url, {
       method: 'POST',
+      signal: AbortSignal.timeout(45_000),
       headers: {
         Authorization: `Bearer ${this.apiKey}`,
         'Content-Type': 'application/json',

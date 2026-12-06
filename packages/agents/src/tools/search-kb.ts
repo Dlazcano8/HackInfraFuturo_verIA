@@ -4,21 +4,20 @@ export type SearchKbArgs = {
   topK?: number;
 };
 
-export type SearchKbHit = {
-  sourceId: string;
-  chunkId: string;
-  content: string;
-  score: number;
-};
+export type SearchKbHit = Awaited<ReturnType<typeof findEvidence>>[number];
 
-/** Tool definition stub — wire to pgvector later. */
-export async function searchKb(_args: SearchKbArgs): Promise<SearchKbHit[]> {
-  throw new Error('not implemented');
+export function searchKb(args: SearchKbArgs, db: Db): Promise<SearchKbHit[]> {
+  return findEvidence(
+    db,
+    args.query,
+    args.kbId ?? CHILE_NEWS_KB_ID,
+    Math.min(20, Math.max(1, Math.trunc(args.topK ?? 5))),
+  );
 }
 
 export const searchKbToolDef = {
   name: 'search_kb',
-  description: 'Semantic search over knowledge-base source chunks',
+  description: 'Spanish text search over knowledge-base source chunks',
   parameters: {
     type: 'object',
     properties: {
@@ -29,3 +28,4 @@ export const searchKbToolDef = {
     required: ['query'],
   },
 } as const;
+import { CHILE_NEWS_KB_ID, findEvidence, type Db } from '@veria/db';
