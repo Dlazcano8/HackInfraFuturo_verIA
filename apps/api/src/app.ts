@@ -37,6 +37,7 @@ import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck } from '@v
 import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
+import { Readable } from 'node:stream';
 import Fastify, { type FastifyInstance } from 'fastify';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -49,6 +50,13 @@ import type { Env } from './env.js';
 import { formatError } from './errors.js';
 import { politicianMentions, profileEvidence } from './politician-chat.js';
 import { elevenLabsApiKey, requestSttToken } from './stt.js';
+import {
+  assertPlayableSource,
+  lookupYouTubeVod,
+  VodError,
+  youtubeVideoId,
+  type VodSource,
+} from './vod.js';
 
 export type AppDeps = {
   fetch?: typeof fetch;
@@ -62,6 +70,7 @@ export type AppDeps = {
     cargo: string;
     sentences: string[];
   }) => Promise<{ id: string; title: string }>;
+  resolveVod?: (videoId: string) => Promise<VodSource>;
 };
 
 const SANITY_PERSON_ID = '22222222-2222-2222-2222-222222222222';
@@ -452,6 +461,101 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     if (!result.ok) return reply.status(502).send({ error: result.error });
     reply.header('Cache-Control', 'no-store');
     return reply.send({ token: result.token });
+  });
+
+  const vodCache = new Map<string, { source: VodSource; at: number }>();
+  const vodTtlMs = 30 * 60 * 1000;
+
+  async function loadVod(videoId: string, fresh = false): Promise<VodSource> {
+    const hit = vodCache.get(videoId);
+    if (!fresh && hit && Date.now() - hit.at < vodTtlMs) return hit.source;
+    const source = await (deps.resolveVod ?? lookupYouTubeVod)(videoId);
+    assertPlayableSource(source);
+    vodCache.set(videoId, { source, at: Date.now() });
+    return source;
+  }
+
+  app.get('/vod/resolve', async (req, reply) => {
+    const query = z.object({ url: z.string().trim().min(1) }).safeParse(req.query);
+    if (!query.success) {
+      return reply.status(400).send({ error: 'Pasá la URL del video.' });
+    }
+    const videoId = youtubeVideoId(query.data.url);
+    if (!videoId) {
+      return reply.status(400).send({ error: 'Esa URL de YouTube no es válida.' });
+    }
+    try {
+      const source = await loadVod(videoId);
+      return reply.send({
+        videoId: source.videoId,
+        title: source.title,
+        durationSec: source.durationSec,
+        videoType: source.video.contentType,
+        audioType: source.audio.contentType,
+      });
+    } catch (err) {
+      const status = err instanceof VodError ? err.status : 502;
+      const error = err instanceof Error ? err.message : 'No se pudo abrir el video.';
+      return reply.status(status).send({ error });
+    }
+  });
+
+  app.get('/vod/:videoId/media', async (req, reply) => {
+    const params = z.object({ videoId: z.string().regex(/^[A-Za-z0-9_-]{11}$/) }).safeParse(req.params);
+    const query = z.object({ track: z.enum(['video', 'audio']) }).safeParse(req.query);
+    if (!params.success || !query.success) {
+      return reply.status(400).send({ error: 'Pedido inválido.' });
+    }
+
+    const fetchImpl = deps.fetch ?? fetch;
+    const rangeHeader = req.headers.range;
+    const range = Array.isArray(rangeHeader) ? rangeHeader[0] : rangeHeader;
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      let source: VodSource;
+      try {
+        source = await loadVod(params.data.videoId, attempt > 0);
+      } catch (err) {
+        const status = err instanceof VodError ? err.status : 502;
+        const error = err instanceof Error ? err.message : 'No se pudo abrir el video.';
+        return reply.status(status).send({ error });
+      }
+
+      const track = source[query.data.track];
+      const headers = new Headers();
+      if (range) headers.set('Range', range);
+      let upstream: Response;
+      try {
+        upstream = await fetchImpl(track.url, { headers });
+      } catch {
+        return reply.status(502).send({ error: 'No se pudo leer el video.' });
+      }
+
+      if ((upstream.status === 403 || upstream.status === 410) && attempt === 0) {
+        vodCache.delete(params.data.videoId);
+        continue;
+      }
+      if (!upstream.ok && upstream.status !== 206) {
+        return reply.status(502).send({ error: 'YouTube no entregó el video.' });
+      }
+      if (!upstream.body) {
+        return reply.status(502).send({ error: 'YouTube no entregó el video.' });
+      }
+
+      const contentType = upstream.headers.get('content-type') ?? track.contentType;
+      reply.header('Content-Type', contentType);
+      reply.header('Accept-Ranges', upstream.headers.get('accept-ranges') ?? 'bytes');
+      reply.header('Cache-Control', 'private, max-age=3600');
+      const contentRange = upstream.headers.get('content-range');
+      if (contentRange) reply.header('Content-Range', contentRange);
+      const contentLength = upstream.headers.get('content-length');
+      if (contentLength) reply.header('Content-Length', contentLength);
+      reply.header('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Accept-Ranges, Content-Type');
+      reply.code(upstream.status);
+      return reply.send(Readable.fromWeb(upstream.body));
+    }
+
+    return reply.status(502).send({ error: 'YouTube no entregó el video.' });
   });
 
   const sentenceBodySchema = z.object({
