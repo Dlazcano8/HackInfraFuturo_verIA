@@ -62,4 +62,16 @@ test('el catálogo oficial declara fuentes con referencia y un fragmento de evid
     assert.ok(document.metadata?.locator);
     assert.ok(document.body.trim());
   }
+  const constitution = documents.filter((document) => document.id.startsWith('cpr-'));
+  assert.equal(constitution.length, 250);
+  assert.equal(constitution.filter((document) => document.id.startsWith('cpr-art-19-')).length, 26);
+  assert.equal(constitution.some((document) => document.id === 'cpr-art-19'), false);
+  for (const document of constitution) {
+    assert.equal(document.authorityTier, 5);
+    assert.match(document.title, /^Constitución Política de la República de Chile — /);
+    assert.match(document.body, /^Dato duro oficial de la Constitución Política/);
+    assert.equal(document.metadata.reliability, 'dato_duro');
+    assert.equal(document.metadata.contentType, 'official_text');
+    assert.equal(document.metadata.instrument, 'Constitución Política de la República de Chile');
+  }
 });
