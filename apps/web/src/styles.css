@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --bg: #f3efe6;
-  --ink: #14211a;
+  --bg: #fff;
+  --ink: #161616;
   --muted: #5c6b62;
   --accent: #0f6b4c;
-  --line: #d5cec0;
-  --card: #fffdf8;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --line: #ececec;
+  --card: #fff;
+  font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
 }
 
 * {
@@ -15,9 +15,7 @@
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top left, #dceee4 0%, transparent 40%),
-    linear-gradient(180deg, #f7f3ea 0%, var(--bg) 100%);
+  background: #fff;
   color: var(--ink);
   min-height: 100vh;
 }
@@ -40,10 +38,9 @@ a {
   gap: 1rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
-  background: color-mix(in srgb, var(--bg) 85%, white);
+  background: #fff;
 }
 
 .brand {
@@ -367,7 +364,7 @@ a {
 .dev-row {
   margin: 0;
   padding: 0.75rem 0.9rem;
-  background: #f7f3ea;
+  background: #f6f7f6;
   border: 1px solid var(--line);
   overflow: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
