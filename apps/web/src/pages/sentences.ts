@@ -71,6 +71,13 @@ export type LiveTranscript = {
   committed: string;
 };
 
+export type TranscriptUpdate = {
+  state: LiveTranscript;
+  fresh: string[];
+  revised: { index: number; text: string }[];
+  removed: number[];
+};
+
 function sentencePrefix(sentences: string[]): string {
   return sentences.join(' ');
 }
@@ -87,14 +94,129 @@ function remainderAfter(text: string, sentences: string[]): string {
   return text.startsWith(`${prefix} `) ? text.slice(prefix.length).trim() : '';
 }
 
-export function notePartial(
-  state: LiveTranscript,
-  text: string,
-): { state: LiveTranscript; fresh: string[] } {
+export function sameSpokenWords(left: string, right: string): boolean {
+  return spokenWords(left) === spokenWords(right);
+}
+
+function spokenWords(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function wordCount(words: string): number {
+  return words ? words.split(' ').length : 0;
+}
+
+function isWordPrefix(longer: string, shorter: string): boolean {
+  return longer === shorter || longer.startsWith(`${shorter} `);
+}
+
+function isWordSuffix(longer: string, shorter: string): boolean {
+  return longer === shorter || longer.endsWith(` ${shorter}`);
+}
+
+const emptyUpdate = { fresh: [] as string[], revised: [] as { index: number; text: string }[], removed: [] as number[] };
+
+/**
+ * El reconocedor repite la misma frase con otra coma, o la parte en un punto
+ * y después la vuelve a mandar entera. Una frase nueva que solo cambia
+ * puntuación reemplaza la anterior. Si alarga un corte prematuro y se traga
+ * el resto, queda una sola línea.
+ */
+function absorb(lines: string[], incoming: string[]): Omit<TranscriptUpdate, 'state'> & { lines: string[] } {
+  const texts = [...lines];
+  const tomb = new Set<number>();
+  const revised = new Map<number, string>();
+  const fresh: string[] = [];
+  const start = Math.max(0, texts.length - 6);
+  const shown = (index: number) => revised.get(index) ?? texts[index] ?? '';
+
+  for (const sentence of incoming) {
+    const incomingWords = spokenWords(sentence);
+    const incomingCount = wordCount(incomingWords);
+    if (!incomingWords) continue;
+
+    let covered = false;
+    for (let index = texts.length - 1; index >= start; index -= 1) {
+      if (tomb.has(index)) continue;
+      const existing = spokenWords(shown(index));
+      if (!existing) continue;
+      const same = existing === incomingWords;
+      const fragment =
+        incomingCount >= 3 && (isWordPrefix(existing, incomingWords) || isWordSuffix(existing, incomingWords));
+      if (!same && !fragment) continue;
+      if (same && shown(index) !== sentence) revised.set(index, sentence);
+      covered = true;
+      break;
+    }
+    if (covered) continue;
+
+    const superseded: number[] = [];
+    for (let index = texts.length - 1; index >= start; index -= 1) {
+      if (tomb.has(index)) continue;
+      const existing = spokenWords(shown(index));
+      if (wordCount(existing) < 3) continue;
+      if (isWordPrefix(incomingWords, existing) || isWordSuffix(incomingWords, existing)) superseded.push(index);
+    }
+    if (superseded.length > 0) {
+      const keep = Math.min(...superseded);
+      revised.set(keep, sentence);
+      for (const index of superseded) {
+        if (index === keep) continue;
+        tomb.add(index);
+        revised.delete(index);
+      }
+      continue;
+    }
+
+    fresh.push(sentence);
+  }
+
+  const next: string[] = [];
+  for (let index = 0; index < texts.length; index += 1) {
+    if (tomb.has(index)) continue;
+    next.push(shown(index));
+  }
+  return {
+    lines: [...next, ...fresh],
+    fresh,
+    revised: [...revised].map(([index, text]) => ({ index, text })),
+    removed: [...tomb].sort((left, right) => left - right),
+  };
+}
+
+function retarget(segment: string[], lines: string[], absorbed: ReturnType<typeof absorb>): string[] {
+  const removed = new Set(absorbed.removed.map((index) => spokenWords(lines[index] ?? '')));
+  const revised = new Map(absorbed.revised.map((item) => [spokenWords(lines[item.index] ?? ''), item.text]));
+  return segment.flatMap((sentence) => {
+    const key = spokenWords(sentence);
+    if (!key || removed.has(key)) return [];
+    return [revised.get(key) ?? sentence];
+  });
+}
+
+function uniqueWords(sentences: string[]): string[] {
+  const seen = new Set<string>();
+  const next: string[] = [];
+  for (const sentence of sentences) {
+    const key = spokenWords(sentence);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    next.push(sentence);
+  }
+  return next;
+}
+
+export function notePartial(state: LiveTranscript, text: string): TranscriptUpdate {
   const trimmed = text.trim();
-  if (!trimmed) return { fresh: [], state: { ...state, partial: '' } };
+  if (!trimmed) return { ...emptyUpdate, state: { ...state, partial: '' } };
   if (state.committed && (trimmed === state.committed || state.committed.startsWith(trimmed))) {
-    return { fresh: [], state: { ...state, partial: '' } };
+    return { ...emptyUpdate, state: { ...state, partial: '' } };
   }
 
   const opening = Boolean(state.committed);
@@ -109,31 +231,37 @@ export function notePartial(
     base.held.length > 0 &&
     startsWithSentences(pending, base.held) &&
     pending.length > sentencePrefix(base.held).length;
-  const fresh = extended ? base.held.filter((sentence) => !base.segment.includes(sentence)) : [];
-  const held = scanned.ready.filter((sentence) => !fresh.includes(sentence));
-  const visible = [...base.segment, ...fresh];
+  const candidate = extended ? base.held.filter((sentence) => !base.segment.includes(sentence)) : [];
+  const absorbed = absorb(base.lines, candidate);
+  const recognized = candidate.filter(
+    (sentence) => absorbed.fresh.includes(sentence) || absorbed.revised.some((item) => item.text === sentence),
+  );
+  const segment = uniqueWords([...retarget(base.segment, base.lines, absorbed), ...recognized]);
+  const held = scanned.ready.filter((sentence) => !segment.some((item) => spokenWords(item) === spokenWords(sentence)));
 
   return {
-    fresh,
+    fresh: absorbed.fresh,
+    revised: absorbed.revised,
+    removed: absorbed.removed,
     state: {
-      lines: [...base.lines, ...fresh],
-      partial: remainderAfter(source, visible),
-      segment: visible,
+      lines: absorbed.lines,
+      partial: remainderAfter(source, segment),
+      segment,
       held,
       committed: '',
     },
   };
 }
 
-export function noteCommit(
-  state: LiveTranscript,
-  text: string,
-): { state: LiveTranscript; fresh: string[] } {
-  const fresh = splitSentences(text).filter((sentence) => !state.segment.includes(sentence));
+export function noteCommit(state: LiveTranscript, text: string): TranscriptUpdate {
+  const candidate = splitSentences(text).filter((sentence) => !state.segment.includes(sentence));
+  const absorbed = absorb(state.lines, candidate);
   return {
-    fresh,
+    fresh: absorbed.fresh,
+    revised: absorbed.revised,
+    removed: absorbed.removed,
     state: {
-      lines: [...state.lines, ...fresh],
+      lines: absorbed.lines,
       partial: '',
       segment: [],
       held: [],
