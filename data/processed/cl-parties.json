@@ -2,27 +2,37 @@
   {
     "id": "partido-dc",
     "nombre": "Partido Demócrata Cristiano",
-    "abbreviation": "DC"
+    "abbreviation": "DC",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Emblem_of_the_Christian_Democrat_Party_of_Chile.svg",
+    "program_emphasis": "centro"
   },
   {
     "id": "partido-dem",
     "nombre": "Partido Demócratas Chile",
-    "abbreviation": "DEM"
+    "abbreviation": "DEM",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Logo_Dem%C3%B3cratas_Chile.png",
+    "program_emphasis": "centro"
   },
   {
     "id": "partido-evop",
     "nombre": "Evolución Política",
-    "abbreviation": "EVOP"
+    "abbreviation": "EVOP",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Ev%C3%B3poli.png",
+    "program_emphasis": "conservador"
   },
   {
     "id": "partido-fa",
     "nombre": "Frente Amplio",
-    "abbreviation": "FA"
+    "abbreviation": "FA",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Frente_Amplio_Nuevo.png",
+    "program_emphasis": "mas_liberal"
   },
   {
     "id": "partido-frvs",
     "nombre": "Federación Regionalista Verde Social",
-    "abbreviation": "FRVS"
+    "abbreviation": "FRVS",
+    "logo_url": "https://frevs.cl/wp-content/uploads/2023/04/Logo-regionalista.png",
+    "program_emphasis": "mas_liberal"
   },
   {
     "id": "partido-ind",
@@ -32,61 +42,85 @@
   {
     "id": "partido-pah",
     "nombre": "Partido Acción Humanista",
-    "abbreviation": "PAH"
+    "abbreviation": "PAH",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Logo_de_Acci%C3%B3n_Humanista_Chile.png",
+    "program_emphasis": "mas_liberal"
   },
   {
     "id": "partido-pc",
     "nombre": "Partido Comunista",
-    "abbreviation": "PC"
+    "abbreviation": "PC",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Partido_Comunista_de_Chile.svg",
+    "program_emphasis": "mas_liberal"
   },
   {
     "id": "partido-pcch",
     "nombre": "Partido Cristiano de Chile",
-    "abbreviation": "PCCH"
+    "abbreviation": "PCCH",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Logo_Partido_Cristiano_Chile.png",
+    "program_emphasis": "conservador"
   },
   {
     "id": "partido-pdg",
     "nombre": "Partido de la Gente",
-    "abbreviation": "PDG"
+    "abbreviation": "PDG",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Pdg_logo_new.png",
+    "program_emphasis": "centro"
   },
   {
     "id": "partido-pl",
     "nombre": "Partido Liberal de Chile",
-    "abbreviation": "PL"
+    "abbreviation": "PL",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Logo_Partido_Liberal_de_Chile_%282022_-_%29.png",
+    "program_emphasis": "liberal"
   },
   {
     "id": "partido-pnl",
     "nombre": "Partido Nacional Libertario",
-    "abbreviation": "PNL"
+    "abbreviation": "PNL",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Partido_Nacional_Libertario_%28texto%29.svg",
+    "program_emphasis": "mas_conservador"
   },
   {
     "id": "partido-ppd",
     "nombre": "Partido Por la Democracia",
-    "abbreviation": "PPD"
+    "abbreviation": "PPD",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Partido_por_la_Democracia_emblema.svg",
+    "program_emphasis": "liberal"
   },
   {
     "id": "partido-pr",
     "nombre": "Partido Radical de Chile",
-    "abbreviation": "PR"
+    "abbreviation": "PR",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Emblema_Partido_Radical_Chile.svg",
+    "program_emphasis": "liberal"
   },
   {
     "id": "partido-prep",
     "nombre": "Partido Republicano",
-    "abbreviation": "PREP"
+    "abbreviation": "PREP",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Logo_Partido_Republicano_%282019%29.svg",
+    "program_emphasis": "mas_conservador"
   },
   {
     "id": "partido-ps",
     "nombre": "Partido Socialista",
-    "abbreviation": "PS"
+    "abbreviation": "PS",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Emblem_of_the_Socialist_Party_of_Chile.svg",
+    "program_emphasis": "liberal"
   },
   {
     "id": "partido-rn",
     "nombre": "Renovación Nacional",
-    "abbreviation": "RN"
+    "abbreviation": "RN",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Renovaci%C3%B3n_Nacional_logo_2023.png",
+    "program_emphasis": "conservador"
   },
   {
     "id": "partido-udi",
     "nombre": "Unión Demócrata Independiente",
-    "abbreviation": "UDI"
+    "abbreviation": "UDI",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/UDI_2017.svg",
+    "program_emphasis": "conservador"
   }
 ]

@@ -15,6 +15,20 @@
       "when": 1733443200000,
       "tag": "0001_sanity_counters",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1764980000000,
+      "tag": "0002_party_logo_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1764983600000,
+      "tag": "0003_party_program_emphasis",
+      "breakpoints": true
     }
   ]
 }

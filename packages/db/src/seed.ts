@@ -70,6 +70,8 @@ type PartySeed = {
   id: string;
   nombre: string;
   abbreviation?: string | null;
+  logo_url?: string | null;
+  program_emphasis?: string | null;
 };
 
 type OrganSeed = {
@@ -206,6 +208,8 @@ export async function upsertChileRoster(databaseUrl: string): Promise<{ persons:
             id: row.id,
             nombre: row.nombre,
             abbreviation: row.abbreviation ?? null,
+            logoUrl: row.logo_url ?? null,
+            programEmphasis: row.program_emphasis ?? null,
           })),
         )
         .onConflictDoUpdate({
@@ -213,6 +217,8 @@ export async function upsertChileRoster(databaseUrl: string): Promise<{ persons:
           set: {
             nombre: sql`excluded.nombre`,
             abbreviation: sql`excluded.abbreviation`,
+            logoUrl: sql`excluded.logo_url`,
+            programEmphasis: sql`excluded.program_emphasis`,
           },
         });
     }

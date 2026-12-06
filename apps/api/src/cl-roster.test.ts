@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
+import { isProgramEmphasis, PROGRAM_EMPHASES } from '@veria/shared';
 import { listFileTableTotals } from './dev-files.js';
 
 const processedDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data/processed');
@@ -27,6 +28,14 @@ type OrganSeed = {
   id: string;
   nombre: string;
   kind?: string;
+};
+
+type PartySeed = {
+  id: string;
+  nombre: string;
+  abbreviation?: string;
+  logo_url?: string;
+  program_emphasis?: string;
 };
 
 async function readJson<T>(name: string): Promise<T> {
@@ -78,7 +87,43 @@ describe('Chile roster 2026-12-05', () => {
     assert.match(vivienda.cargo, /subrogante/i);
     const holder = persons.find((person) => person.id === vivienda.person_id);
     assert.ok(holder);
-    assert.match(holder.nombre, /Natalia Aguilar/);
+    assert.equal(holder.nombre, 'Natalia Andrea Aguilar Bravo');
+  });
+
+  it('gives every roster person a photo and every party except Independiente a logo', async () => {
+    const persons = await readJson<PersonSeed[]>('cl-persons.json');
+    const parties = await readJson<PartySeed[]>('cl-parties.json');
+
+    for (const person of persons) {
+      const foto = person.external_ids?.foto_url ?? '';
+      assert.match(foto, /^https:\/\//, person.nombre);
+    }
+
+    const independiente = parties.find((party) => party.id === 'partido-ind');
+    assert.ok(independiente);
+    assert.equal(independiente.logo_url, undefined);
+
+    const withLogo = parties.filter((party) => party.id !== 'partido-ind');
+    assert.ok(withLogo.length >= 1);
+    for (const party of withLogo) {
+      assert.match(party.logo_url ?? '', /^https:\/\//, party.id);
+    }
+  });
+
+  it('assigns a descriptive program emphasis to every party except Independiente', async () => {
+    const parties = await readJson<PartySeed[]>('cl-parties.json');
+    const keys = new Set(PROGRAM_EMPHASES.map((item) => item.key));
+    assert.equal(keys.size, 5);
+
+    const independiente = parties.find((party) => party.id === 'partido-ind');
+    assert.ok(independiente);
+    assert.equal(independiente.program_emphasis, undefined);
+
+    const placed = parties.filter((party) => party.id !== 'partido-ind');
+    assert.equal(placed.length, 17);
+    for (const party of placed) {
+      assert.ok(party.program_emphasis && isProgramEmphasis(party.program_emphasis), party.id);
+    }
   });
 
   it('is visible in the /dev file fallback together with the demo persons', async () => {

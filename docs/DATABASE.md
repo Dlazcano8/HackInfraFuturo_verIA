@@ -145,7 +145,27 @@ Nómina Chile (upsert): `data/processed/cl-persons.json`.
 #### `parties` / `organs`
 Partidos y órganos (Cámara, Senado, Presidencia, ministerios). PK text.
 
-Seed: `data/processed/cl-parties.json`, `data/processed/cl-organs.json`.
+| Columna | Tipo | Notas |
+|---------|------|--------|
+| `id` | text PK | |
+| `nombre` | text | |
+| `abbreviation` | text? | solo `parties` |
+| `kind` | text? | solo `organs` |
+| `logo_url` | text? | solo `parties`; URL del emblema |
+| `program_emphasis` | text? | solo `parties`; percepción liberal → conservador |
+
+Seed: `data/processed/cl-parties.json`, `data/processed/cl-organs.json`. `logo_url` vacío en Independiente (no tiene emblema). `0002_party_logo_url.sql` agrega el logo. `0003_party_program_emphasis.sql` agrega la percepción.
+
+`program_emphasis` es una **percepción** para ordenar y mostrar porcentajes, no una medición. El eje va de más liberal a más conservador. Las claves viven en `@veria/shared` (`PROGRAM_EMPHASES`): `mas_liberal`, `liberal`, `centro`, `conservador`, `mas_conservador`. Independiente queda vacío. El PDG va en `centro` porque la percepción habitual lo ubica ahí.
+
+| Clave | Etiqueta | Partidos |
+|-------|----------|----------|
+| `mas_liberal` | Más liberal | PC, FA, PAH, FRVS |
+| `liberal` | Liberal | PS, PPD, PR, PL |
+| `centro` | Centro | DC, DEM, PDG |
+| `conservador` | Conservador | EVOP, RN, UDI, PCCH |
+| `mas_conservador` | Más conservador | PREP, PNL |
+| vacío | | IND |
 
 #### `terms`
 Mandatos / cargos de una persona en un órgano/partido.

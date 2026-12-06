@@ -20,3 +20,9 @@ export {
 } from './verdict.js';
 
 export { personaSchema, type Persona } from './persona.js';
+
+export {
+  PROGRAM_EMPHASES,
+  isProgramEmphasis,
+  type ProgramEmphasis,
+} from './program-emphasis.js';
