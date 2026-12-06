@@ -11,5 +11,8 @@ export default defineConfig({
   envDir: rootDir,
   server: {
     port: 5173,
+    fs: {
+      allow: [rootDir],
+    },
   },
 });

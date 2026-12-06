@@ -1,5 +1,6 @@
 import { config as loadDotenv } from 'dotenv';
 import { ensureMigratedAndSeeded } from '@veria/db';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
@@ -28,6 +29,22 @@ async function main(): Promise<void> {
   const app = await buildApp(env);
   await app.listen({ port: env.PORT, host: '0.0.0.0' });
   app.log.info(`VerIA API listening on :${env.PORT}`);
+  indexSessionsOnDeploy(rootDir);
+}
+
+function indexSessionsOnDeploy(repoRoot: string): void {
+  if (process.env.RENDER !== 'true') return;
+  if (!process.env.DATABASE_URL || !process.env.VELUM_API_KEY) {
+    console.warn('WARN: deploy sin DATABASE_URL o VELUM_API_KEY; no se indexan las sesiones de la BCN.');
+    return;
+  }
+  const child = spawn(process.execPath, ['scripts/ingest/run-session.mjs', '--catalogo', '--si-falta'], {
+    cwd: repoRoot,
+    stdio: 'inherit',
+    env: process.env,
+  });
+  child.on('error', (err) => console.warn(`WARN: no partió la indexación de sesiones (${err.message}).`));
+  child.on('exit', (code) => console.log(`Indexación de sesiones de la BCN terminó con código ${code ?? 'sin código'}.`));
 }
 
 main().catch((err: unknown) => {

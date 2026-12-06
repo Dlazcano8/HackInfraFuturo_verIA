@@ -11768,5 +11768,53 @@
         "personId": "ce6fc534-2d0e-5dd5-a000-fd633cd2a1ce"
       }
     ]
+  },
+  {
+    "bulletin": "18779-07",
+    "title": "Proyecto de ley que interpreta y modifica la ley N° 19.856, en materia de exclusión del beneficio de reducción de condena por delitos sexuales cometidos contra menores de edad",
+    "summary": "Aclara que la exclusión de la rebaja de condena por buena conducta para ciertos delitos sexuales contra menores rige desde febrero de 2022, aunque el delito o la condena sean anteriores. Para delitos futuros elimina la excepción que permitía esa rebaja cuando el tribunal aplicó la atenuante del artículo 73 del Código Penal. No revoca beneficios ya concedidos ni modifica sentencias firmes. El 28 de octubre de 2026 el Senado acordó tramitarlo junto con los boletines 18806-07, 18804-07 y 18805-07.",
+    "status": "Primer trámite constitucional (Senado). En la Comisión de Constitución, Legislación, Justicia y Reglamento, refundido con el boletín 18806-07. Discusión inmediata. Sin votación de sala.",
+    "origin": "Senado",
+    "introducedAt": "2026-10-23",
+    "activityAt": "2026-11-11",
+    "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18779-07",
+    "timeline": [
+      {
+        "date": "2026-11-11",
+        "label": "Senado · Comisión de Constitución, Legislación, Justicia y Reglamento · Continuó el estudio del proyecto, con invitados de la Defensoría de la Niñez y de universidades",
+        "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18779-07"
+      },
+      {
+        "date": "2026-10-28",
+        "label": "Senado · Se acordó tramitarlo junto con los boletines 18806-07, 18804-07 y 18805-07",
+        "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18779-07"
+      },
+      {
+        "date": "2026-10-27",
+        "label": "Senado · El Gobierno hizo presente la discusión inmediata y el proyecto pasó a la Comisión de Constitución",
+        "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18779-07"
+      },
+      {
+        "date": "2026-10-23",
+        "label": "Ingreso de la moción en el Senado",
+        "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18779-07"
+      }
+    ],
+    "votes": [],
+    "news": [
+      {
+        "title": "Proyectos de ley buscan excluir a condenados por delitos sexuales contra menores de rebajas de pena",
+        "date": "2026-11-16",
+        "url": "https://theintelligent.cl/sociedad/2026/proyectos-de-ley-buscan-excluir-condenados-por-delitos-sexuales-contra-menores-de",
+        "summary": "Senadores de distintas bancadas y el Ejecutivo impulsan excluir de la Ley 19.856 a condenados por delitos sexuales contra menores. La nota recoge 56 decretos de rebaja entre marzo y septiembre de 2026 y la fusión de cuatro iniciativas el 28 de octubre."
+      },
+      {
+        "title": "Oposición solicitará comisión investigadora por rebaja de penas a pederastas",
+        "date": "2026-12-03",
+        "url": "https://www.cooperativa.cl/noticias/pais/politica/camara-baja/oposicion-solicitara-comision-investigadora-por-rebaja-de-penas-a/2026-12-03/160132.html",
+        "summary": "Tras el rechazo de la acusación constitucional contra Fernando Rabat, la oposición reunió 62 firmas para una comisión investigadora sobre las rebajas de penas a abusadores y violadores de menores."
+      }
+    ],
+    "statements": []
   }
 ]

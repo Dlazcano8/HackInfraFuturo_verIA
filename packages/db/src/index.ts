@@ -7,10 +7,14 @@ export {
   DECLARATIONS_KB_ID,
   findStatements,
   mergeHits,
+  readSessionStatements,
   recentStatements,
+  replaceSessionStatements,
   saveDeclaration,
   type DeclarationDraft,
+  type SessionStatementDraft,
   type StatementHit,
+  type StoredSessionStatement,
 } from './statements.js';
 export * from './schema.js';
 export { findPersonPosts, indexCuratedXPosts, readCuratedXPosts } from './x-posts.js';

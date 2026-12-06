@@ -46,7 +46,7 @@ Herramientas:
 - search_bills: proyectos de ley, boletín, tramitación y votaciones
 - search_polls: encuestas, aprobación, imagen, conocimiento
 - search_patrimony: declaración de patrimonio e intereses
-- search_statements: declaraciones públicas ya guardadas
+- search_statements: declaraciones públicas e intervenciones de sala ya guardadas
 - search_posts: publicaciones en X
 - get_attendance: asistencia a sala de personas nombradas
 - rank_attendance: quién tiene más o menos asistencia o inasistencias

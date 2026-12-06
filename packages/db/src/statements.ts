@@ -137,6 +137,116 @@ export async function findStatements(
   }
 }
 
+export type SessionStatementDraft = {
+  id: string;
+  personId: string;
+  nombre: string;
+  cargo: string;
+  title: string;
+  body: string;
+  url: string;
+  publishedAt: Date | null;
+  session: {
+    documentId: string;
+    url: string;
+    chamber: string | null;
+    date: string | null;
+    legislature: string | null;
+    number: string | null;
+    heading: string | null;
+  };
+  bulletins: string[];
+};
+
+export type StoredSessionStatement = {
+  sourceId: string;
+  personId: string;
+  nombre: string;
+  title: string;
+  url: string | null;
+  publishedAt: Date | null;
+  content: string;
+  documentId: string;
+  heading: string | null;
+  bulletins: string[];
+};
+
+const sessionIngest = sql`${sources.metadata}->>'ingestedBy' = 'sesion-bcn'`;
+
+export async function replaceSessionStatements(
+  db: Db,
+  documentId: string,
+  drafts: SessionStatementDraft[],
+): Promise<void> {
+  if (!documentId) throw new Error('Falta el id del documento de la sesión.');
+  await db.transaction(async (tx) => {
+    await tx.insert(kbs).values(declarationsKb).onConflictDoNothing();
+    await tx
+      .delete(sources)
+      .where(
+        and(eq(sources.kbId, DECLARATIONS_KB_ID), sessionIngest, sql`${sources.metadata}->'session'->>'documentId' = ${documentId}`),
+      );
+    if (!drafts.length) return;
+    await tx.insert(sources).values(
+      drafts.map((draft) => ({
+        id: draft.id,
+        kbId: DECLARATIONS_KB_ID,
+        kind: 'statement' as const,
+        title: draft.title,
+        body: draft.body,
+        url: draft.url,
+        publishedAt: draft.publishedAt,
+        authorityTier: 2,
+        metadata: {
+          personId: draft.personId,
+          nombre: draft.nombre,
+          cargo: draft.cargo,
+          ingestedBy: 'sesion-bcn',
+          session: draft.session,
+          bulletins: draft.bulletins,
+        },
+      })),
+    );
+    await tx.insert(sourceChunks).values(
+      drafts.map((draft) => ({
+        id: `${draft.id}-0`,
+        sourceId: draft.id,
+        content: draft.body,
+      })),
+    );
+  });
+}
+
+export async function readSessionStatements(
+  db: Db,
+  filter: { documentId?: string; bulletin?: string },
+): Promise<StoredSessionStatement[]> {
+  if (!filter.documentId && !filter.bulletin) throw new Error('Indicá el documento o el boletín.');
+  const scope = [
+    eq(sources.kbId, DECLARATIONS_KB_ID),
+    sessionIngest,
+    filter.documentId ? sql`${sources.metadata}->'session'->>'documentId' = ${filter.documentId}` : undefined,
+    filter.bulletin ? sql`jsonb_exists(${sources.metadata}->'bulletins', ${filter.bulletin})` : undefined,
+  ];
+  return db
+    .select({
+      sourceId: sources.id,
+      personId: sql<string>`${sources.metadata}->>'personId'`,
+      nombre: sql<string>`${sources.metadata}->>'nombre'`,
+      title: sources.title,
+      url: sources.url,
+      publishedAt: sources.publishedAt,
+      content: sourceChunks.content,
+      documentId: sql<string>`${sources.metadata}->'session'->>'documentId'`,
+      heading: sql<string | null>`${sources.metadata}->'session'->>'heading'`,
+      bulletins: sql<string[]>`${sources.metadata}->'bulletins'`,
+    })
+    .from(sourceChunks)
+    .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
+    .where(and(...scope))
+    .orderBy(sources.publishedAt, sources.id);
+}
+
 export function mergeHits(first: StatementHit[], second: StatementHit[], limit: number): StatementHit[] {
   const seen = new Set<string>();
   const merged: StatementHit[] = [];

@@ -66,6 +66,7 @@ import { getDeployInfo } from './deploy-info.js';
 import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
 import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
 import type { Env } from './env.js';
+import { convergenceDemoAnswer, isConvergenceQuestion } from './convergence-demo.js';
 import { formatError } from './errors.js';
 import { searchOfficialEvidence } from './firecrawl.js';
 import { runGeneralTools } from './general-chat-tools.js';
@@ -897,6 +898,9 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     }
 
     const { message, mode, personId, previousClaim, allowWebSearch } = body.data;
+    if (mode === 'general' && isConvergenceQuestion(message)) {
+      return reply.send({ mode, personId: null, ...convergenceDemoAnswer() });
+    }
     if (mode === 'politico' && !personId) {
       return reply.status(400).send({ error: 'Selecciona un perfil para iniciar el chat.' });
     }

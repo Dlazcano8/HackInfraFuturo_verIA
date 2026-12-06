@@ -8,6 +8,7 @@ import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent 
 const apiBase = (import.meta.env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/$/, '');
 
 const suggestions = [
+  'Basado en lo ocurrido el último mes y la caracterización de cada uno de los políticos del pais, cuál es un tema de convergencia en opiniones que se estima debiese ser tramitado con urgencia y no tendrá dificultades políticas en ser aprobado.',
   '¿Quién tiene más inasistencias en el Senado?',
   '¿Qué se vota en el boletín 18912-07?',
   '¿Cómo viene la aprobación presidencial en las encuestas?',

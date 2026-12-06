@@ -21,6 +21,7 @@
     "kb:import:polls": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && node --env-file=.env scripts/ingest/run-polls.mjs",
     "kb:import:attendance": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && node --env-file=.env scripts/ingest/run-attendance.mjs",
     "kb:import:patrimony": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && node --env-file=.env scripts/ingest/run-patrimony.mjs",
+    "kb:import:sesion": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && pnpm --filter @veria/agents build && node --env-file=.env scripts/ingest/run-session.mjs",
     "news:ingest": "pnpm --filter @veria/shared build && pnpm --filter @veria/db build && pnpm --filter @veria/agents build && node --env-file=.env scripts/ingest/run-news.mjs",
     "sanity:llm": "pnpm --filter @veria/agents build && node --env-file=.env scripts/sanity-llm.mjs"
   },
