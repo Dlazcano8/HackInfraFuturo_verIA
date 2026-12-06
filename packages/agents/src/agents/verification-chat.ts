@@ -3,20 +3,22 @@ import { VERIFICATION_MESSAGE_LIMIT, type VerificationChatResponse } from '@veri
 import { chat } from '../llm/client.js';
 import type { SearchKbHit } from '../tools/search-kb.js';
 import { judgeEvidence } from './judge.js';
+import type { SpokenWebFallback } from './spoken-factcheck.js';
 
 export async function verifyChatMessage(
   input: { message: string; previousClaim?: string; profile?: string; namedPeople?: string[] },
   retrieve: (query: string) => Promise<SearchKbHit[]>,
   runChat = chat,
+  web?: SpokenWebFallback,
 ): Promise<VerificationChatResponse> {
   const response = await runChat(
     [
       {
         role: 'system',
         content:
-          'Identifica la afirmación verificable o la pregunta factual. Devuelve solo JSON con claim (texto breve y autónomo en español, o null para un saludo) y followUp (booleano). Marca followUp true solo si el usuario pide explicar el cálculo, la fuente o el veredicto anterior sin plantear una pregunta nueva. Si pregunta por efectos, causas, consecuencias o una posibilidad distinta, marca followUp false y escribe esa nueva pregunta o afirmación como claim autónomo, aunque se refiera al mismo tema. Recupera del contexto el nombre, programa y período cuando apliquen. No des por cierto el contenido de una afirmación anterior ni agregues datos.' +
+          'Identifica la afirmación verificable o la pregunta factual. Devuelve solo JSON con claim (texto breve y autónomo en español, o null para un saludo) y followUp (booleano). Marca followUp true solo si el usuario pide explicar el cálculo, la fuente o el veredicto anterior sin plantear una pregunta nueva. Si pregunta por efectos, causas, consecuencias o una posibilidad distinta, marca followUp false y escribe esa nueva pregunta o afirmación como claim autónomo, aunque se refiera al mismo tema. Recupera del contexto el nombre, programa y período cuando apliquen. No des por cierto el contenido de una afirmación anterior ni agregues datos. Si pregunta quién tiene más o menos asistencia o inasistencias, o un ranking parlamentario, conserva esa pregunta como claim y marca informational true.' +
           (input.profile
-            ? ' El campo profile es la persona por defecto para preguntas sobre su ficha, declaraciones o posturas. Si el usuario pregunta por otra persona, conserva a esa persona como sujeto. Distingue quién habla y a quién se menciona. Usa namedPeople para expandir apellidos identificados. Resuelve referencias al sujeto y tema de previousClaim en preguntas de seguimiento, salvo que el usuario cambie de tema o de persona. Expande el nombre del sujeto en claim. Añade hypothetical true para preguntas sobre qué podría pasar o cómo podría actuar una persona en una situación futura o supuesta. Conserva la condición original en claim. Añade informational true para consultas sobre la ficha o para resumir dichos documentados, nunca para comprobar una afirmación ni para una hipótesis.'
+            ? ' El campo profile es la persona por defecto para preguntas sobre su ficha, declaraciones o posturas. Si el usuario pregunta por otra persona, conserva a esa persona como sujeto. Distingue quién habla y a quién se menciona. Usa namedPeople para expandir apellidos identificados. Resuelve referencias al sujeto y tema de previousClaim en preguntas de seguimiento, salvo que el usuario cambie de tema o de persona. Expande el nombre del sujeto en claim. Añade hypothetical true para preguntas sobre qué podría pasar o cómo podría actuar una persona en una situación futura o supuesta. Conserva la condición original en claim. Añade informational true para consultas sobre la ficha, rankings de asistencia o para resumir dichos documentados, nunca para comprobar una afirmación ni para una hipótesis.'
             : ''),
       },
       { role: 'user', content: JSON.stringify(input) },
@@ -45,26 +47,48 @@ export async function verifyChatMessage(
       sources: [],
     };
   }
-  const hits = await retrieve(claim);
+  let hits = await retrieve(claim);
   const hypothetical =
     input.profile &&
     (intent.hypothetical === true ||
       /¿\s*(?:es probable|qu[eé] tan probable|qu[eé] har[ií]a|c[oó]mo actuar[ií]a|apoyar[ií]a|votar[ií]a|respaldar[ií]a)\b/iu.test(
         input.message,
       ));
-  const verdict = hypothetical
+  const judgedClaim = { id: randomUUID(), text: claim, sourceIds: [] };
+  const judgeOptions = input.profile ? { profile: input.profile } : undefined;
+  let verdict = hypothetical
     ? {
         label: 'unverifiable' as const,
         rationale: 'La evidencia indexada no confirma qué ocurriría en esa situación.',
-        evidenceSourceIds: [],
+        evidenceSourceIds: [] as string[],
       }
-    : await judgeEvidence(
-        { id: randomUUID(), text: claim, sourceIds: [] },
-        hits,
-        followUp,
-        runChat,
-        input.profile ? { profile: input.profile } : undefined,
-      );
+    : await judgeEvidence(judgedClaim, hits, followUp, runChat, judgeOptions);
+
+  let webSearch: 'searched' | 'unavailable' | undefined;
+  // KB first. Firecrawl only when the judge cannot close the claim and the UI enabled web search.
+  if (web && !hypothetical && verdict.label === 'unverifiable') {
+    let external: SearchKbHit[] = [];
+    try {
+      external = await web.search({
+        sentence: claim,
+        speakerName: input.profile,
+        pastSpeech: false,
+      });
+      webSearch = 'searched';
+    } catch {
+      webSearch = 'unavailable';
+    }
+    if (external.length) {
+      hits = [...hits, ...external];
+      verdict = await judgeEvidence(judgedClaim, hits, followUp, runChat, judgeOptions);
+      if (verdict.label !== 'unverifiable') {
+        const citedWeb = new Set(verdict.evidenceSourceIds);
+        const used = external.filter(({ sourceId }) => citedWeb.has(sourceId));
+        if (used.length) await web.index(used);
+      }
+    }
+  }
+
   const inference =
     verdict.label === 'unverifiable' && hits.length
       ? await inferFromEvidence(
@@ -101,6 +125,7 @@ export async function verifyChatMessage(
       input.profile && intent.informational === true && verdict.label === 'true'
         ? null
         : verdict.label,
+    ...(webSearch ? { webSearch } : {}),
     ...(inference
       ? {
           inference: {

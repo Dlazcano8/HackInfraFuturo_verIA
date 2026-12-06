@@ -35,7 +35,13 @@ type ResolvedVideo = {
   error?: string;
 };
 
-export function VodFeed({ politician }: { politician: Politician | null }) {
+export function VodFeed({
+  politician,
+  allowWebSearch = false,
+}: {
+  politician: Politician | null;
+  allowWebSearch?: boolean;
+}) {
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [videoId, setVideoId] = useState<string | null>(null);
@@ -50,7 +56,9 @@ export function VodFeed({ politician }: { politician: Politician | null }) {
   const sentencesRef = useRef<LiveSentence[]>([]);
   const generationRef = useRef(0);
   const politicianRef = useRef(politician);
+  const allowWebSearchRef = useRef(allowWebSearch);
   politicianRef.current = politician;
+  allowWebSearchRef.current = allowWebSearch;
 
   function commitSentences(next: LiveSentence[]) {
     sentencesRef.current = next;
@@ -70,7 +78,11 @@ export function VodFeed({ politician }: { politician: Politician | null }) {
       void verifySpokenSentence(
         sentence.id,
         sentence.text,
-        { personId: speaker?.id, speakerName: speaker?.nombre },
+        {
+          personId: speaker?.id,
+          speakerName: speaker?.nombre,
+          allowWebSearch: allowWebSearchRef.current,
+        },
         patchSentence,
       );
     }

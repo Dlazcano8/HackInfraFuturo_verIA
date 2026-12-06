@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import type { SearchKbHit } from '@veria/agents';
+import { chat, type ChatMessage, type ChatOptions, type SearchKbHit } from '@veria/agents';
 import { z } from 'zod';
 
-const DOMAINS = [
+const OFFICIAL_DOMAINS = [
   'bcn.cl',
   'camara.cl',
   'senado.cl',
@@ -13,11 +13,7 @@ const DOMAINS = [
 const TIMEOUT_MS = 8_000;
 const SEARCH_LIMIT = 6;
 const PAGE_LIMIT = 2;
-const OMIT = new Set(
-  'para como sobre entre este esta esto dijo dicho nunca donde cuando quien ellos ellas años segun desde hasta'.split(
-    ' ',
-  ),
-);
+const PAGE_CHARS = 24_000;
 
 const searchSchema = z.object({
   success: z.literal(true),
@@ -42,15 +38,62 @@ const scrapeSchema = z.object({
   }),
 });
 
+const planSchema = z.object({
+  objective: z.string().trim().min(8).max(400),
+  query: z.string().trim().min(3).max(420),
+});
+
+const extractSchema = z.object({
+  relevant: z.boolean(),
+  excerpt: z.string().trim().min(1).max(1800).nullable(),
+});
+
+const planOptions: ChatOptions = { model: 'fast', maxTokens: 1024, temperature: 0 };
+const extractOptions: ChatOptions = { model: 'fast', maxTokens: 2048, temperature: 0 };
+
+const planPrompt = `Sos el planificador de una investigación web para fact-checking en Chile.
+Te dan una oración (a menudo en primera persona) y opcionalmente el nombre de quien habla.
+Definí:
+1) objective: qué hecho concreto hay que comprobar (no si la persona acaba de decir la frase).
+2) query: consulta corta para buscar páginas que contengan ese hecho (nombre + conceptos clave: cónyuge, ley, cifra, cargo, etc.).
+Si pastSpeech es true, el hecho es un dicho/publicación previa; si no, es un hecho externo o biográfico.
+Devuelve solo JSON {"objective":"...","query":"..."}.`;
+
+const extractPrompt = `Sos un analista de evidencia web para fact-checking.
+Te pasan un objetivo de investigación, la afirmación original y el texto scrappeado de una página (puede incluir infoboxes, tablas y biografías).
+Extraé SOLO lo de la página que aporta al objetivo. No inventes. No evalúes si alguien pronunció la frase: evaluá el hecho del objetivo.
+Incluí filas de infobox (Cónyuge, fechas, cargos, cifras) cuando apliquen.
+Devuelve solo JSON {"relevant": true, "excerpt": "..."} (extracto fiel ≤ 1200 caracteres) o {"relevant": false, "excerpt": null}.`;
+
+export type WebClaim = {
+  sentence: string;
+  speakerName?: string;
+  pastSpeech: boolean;
+};
+
+export type WebInvestigationPlan = {
+  objective: string;
+  query: string;
+};
+
+export type PageEvidenceExtract = (input: {
+  objective: string;
+  claimText: string;
+  pageTitle: string;
+  markdown: string;
+}) => Promise<string | null>;
+
+export type PlanWebInvestigation = (claim: WebClaim) => Promise<WebInvestigationPlan>;
+
 function matchesDomain(host: string, domain: string) {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
-function officialUrl(raw: string) {
+function publicUrl(raw: string) {
   if (!URL.canParse(raw)) return null;
   const url = new URL(raw);
   if (url.protocol !== 'https:' || url.port || url.username || url.password) return null;
-  if (!DOMAINS.some((domain) => matchesDomain(url.hostname, domain))) return null;
+  if (!url.hostname.includes('.')) return null;
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
     if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
@@ -61,73 +104,147 @@ function officialUrl(raw: string) {
 
 function provenance(url: URL): Pick<SearchKbHit, 'kind' | 'authorityTier'> {
   if (
+    matchesDomain(url.hostname, 'bcn.cl') ||
     matchesDomain(url.hostname, 'diariooficial.interior.gob.cl') ||
-    /\/leychile(?:\/|$)/i.test(url.pathname)
+    /\/leychile(?:\/|$)/i.test(url.pathname) ||
+    url.searchParams.has('idNorma')
   ) {
     return { kind: 'law', authorityTier: 5 };
   }
   if (matchesDomain(url.hostname, 'camara.cl') || matchesDomain(url.hostname, 'senado.cl')) {
     return { kind: 'chamber_session', authorityTier: 4 };
   }
-  return { kind: 'ministry_doc', authorityTier: 4 };
-}
-
-function terms(text: string) {
-  return (
-    text
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .match(/[\p{L}\p{N}]+/gu) ?? []
-  );
-}
-
-function relevantPassage(markdown: string, query: string) {
-  const wanted = new Set(
-    terms(query).filter((word) => (word.length >= 4 || /^\d+$/.test(word)) && !OMIT.has(word)),
-  );
-  const plain = markdown.slice(0, 160_000).replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1');
-  // Paragraphs stay together when possible. Sliding windows cover long official PDFs.
-  const paragraphs = plain
-    .split(/\n\s*\n/)
-    .map((value) => value.trim().replace(/\s+/g, ' '))
-    .filter(Boolean);
-  let passage = '';
-  let best = 0;
-  for (const [index, paragraph] of paragraphs.entries()) {
-    const block = [paragraph, ...paragraphs.slice(index + 1, index + 3)].join(' ');
-    for (let start = 0; start < paragraph.length; start += 1100) {
-      const candidate = block.slice(start, start + 1650);
-      const matches = new Set(terms(candidate).filter((word) => wanted.has(word))).size;
-      if (matches > best && candidate.length >= 60) {
-        best = matches;
-        passage = candidate;
-      }
-    }
+  if (OFFICIAL_DOMAINS.some((domain) => matchesDomain(url.hostname, domain))) {
+    return { kind: 'ministry_doc', authorityTier: 4 };
   }
-  return passage;
+  return { kind: 'news', authorityTier: 2 };
 }
 
-export async function searchOfficialEvidence(
-  apiKey: string,
-  claim: { sentence: string; speakerName?: string; pastSpeech: boolean },
-  request: typeof fetch = fetch,
-): Promise<SearchKbHit[]> {
-  const topic = claim.pastSpeech
-    ? claim.sentence.replace(
-        /^.{0,130}?\b(?:dije|dicho|publiqu[eé]|publicado|tuite[eé]|tuiteado)\b\s*(?:que\s+)?/iu,
-        '',
-      )
-    : claim.sentence;
-  const query = [claim.speakerName, topic]
+function parseJsonObject(raw: string): unknown {
+  const cleaned = raw.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start < 0 || end < start) return null;
+  try {
+    return JSON.parse(cleaned.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+}
+
+/** Heuristic query only if the planner LLM fails. */
+export function factualWebQuery(claim: WebClaim): string {
+  let topic = claim.sentence.trim();
+  if (claim.pastSpeech) {
+    topic = topic.replace(
+      /^.{0,130}?\b(?:dije|dicho|publiqu[eé]|publicado|tuite[eé]|tuiteado)\b\s*(?:que\s+)?/iu,
+      '',
+    );
+  } else {
+    topic = topic
+      .replace(/\ben esta vida\b/gi, ' ')
+      .replace(/\b(?:yo|me|mi|mis|mí)\b/gi, ' ')
+      .replace(/\b(?:nunca|jam[aá]s|siempre)\b/gi, ' ')
+      .replace(/\b(?:no\s+)?he\s+(?:estado|sido|hecho|tenido)\b/gi, ' ')
+      .replace(/\bhe\s+/gi, ' ')
+      .replace(/\b(?:estoy|estuve|era|fui|soy)\b/gi, ' ');
+  }
+  return [claim.speakerName, topic]
     .filter(Boolean)
     .join(' ')
-    .replace(/[^\p{L}\p{N}\s.,%-]/gu, ' ')
+    .replace(/[^\p{L}\p{N}\s%-]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 420);
-  if (!query) return [];
+}
+
+function fallbackPlan(claim: WebClaim): WebInvestigationPlan {
+  const query = factualWebQuery(claim);
+  const who = claim.speakerName ? ` de ${claim.speakerName}` : '';
+  return {
+    objective: claim.pastSpeech
+      ? `Comprobar si existe un dicho o publicación previa${who} sobre: ${claim.sentence}`
+      : `Comprobar el hecho afirmado${who}: ${claim.sentence}`,
+    query: query || claim.sentence.slice(0, 420),
+  };
+}
+
+/** LLM: define investigation objective + search query from the spoken/chat claim. */
+export async function planWebInvestigation(
+  claim: WebClaim,
+  runChat: (messages: ChatMessage[], options?: ChatOptions) => Promise<string> = chat,
+): Promise<WebInvestigationPlan> {
+  try {
+    const raw = await runChat(
+      [
+        { role: 'system', content: planPrompt },
+        {
+          role: 'user',
+          content: JSON.stringify({
+            sentence: claim.sentence,
+            speakerName: claim.speakerName ?? null,
+            pastSpeech: claim.pastSpeech,
+          }),
+        },
+      ],
+      planOptions,
+    );
+    const parsed = planSchema.safeParse(parseJsonObject(raw));
+    if (!parsed.success) return fallbackPlan(claim);
+    return {
+      objective: parsed.data.objective,
+      query: parsed.data.query.replace(/\s+/g, ' ').trim().slice(0, 420),
+    };
+  } catch {
+    return fallbackPlan(claim);
+  }
+}
+
+/** LLM: read a Firecrawl page and pull evidence for the investigation objective. */
+export async function extractEvidenceFromPage(
+  input: { objective: string; claimText: string; pageTitle: string; markdown: string },
+  runChat: (messages: ChatMessage[], options?: ChatOptions) => Promise<string> = chat,
+): Promise<string | null> {
+  const page = input.markdown.slice(0, PAGE_CHARS).replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1');
+  if (page.trim().length < 40) return null;
+  const raw = await runChat(
+    [
+      { role: 'system', content: extractPrompt },
+      {
+        role: 'user',
+        content: JSON.stringify({
+          objective: input.objective,
+          claim: input.claimText,
+          title: input.pageTitle,
+          page,
+        }),
+      },
+    ],
+    extractOptions,
+  );
+  const parsed = extractSchema.safeParse(parseJsonObject(raw));
+  if (!parsed.success || !parsed.data.relevant || !parsed.data.excerpt) return null;
+  return parsed.data.excerpt.slice(0, 1600);
+}
+
+/**
+ * Full Firecrawl pipeline used by Voz and chat:
+ * 1) LLM plans objective + query
+ * 2) Firecrawl search + scrape
+ * 3) LLM extracts evidence for that objective
+ */
+export async function searchOfficialEvidence(
+  apiKey: string,
+  claim: WebClaim,
+  request: typeof fetch = fetch,
+  extract: PageEvidenceExtract = extractEvidenceFromPage,
+  plan: PlanWebInvestigation = planWebInvestigation,
+): Promise<SearchKbHit[]> {
+  const investigation = await plan(claim);
+  if (!investigation.query) return [];
+  const claimText = [claim.speakerName, claim.sentence].filter(Boolean).join(' — ');
   const signal = AbortSignal.timeout(TIMEOUT_MS);
+
   async function post(endpoint: 'search' | 'scrape', body: object): Promise<unknown> {
     const response = await request(`https://api.firecrawl.dev/v2/${endpoint}`, {
       method: 'POST',
@@ -142,8 +259,7 @@ export async function searchOfficialEvidence(
 
   const results = searchSchema.parse(
     await post('search', {
-      query,
-      includeDomains: DOMAINS,
+      query: investigation.query,
       sources: ['web'],
       limit: SEARCH_LIMIT,
       timeout: TIMEOUT_MS,
@@ -151,10 +267,11 @@ export async function searchOfficialEvidence(
   );
   const candidates = new Map<string, { url: URL; title?: string }>();
   for (const result of results.data.web) {
-    const url = officialUrl(result.url);
+    const url = publicUrl(result.url);
     if (url && !candidates.has(url.href)) candidates.set(url.href, { url, title: result.title });
     if (candidates.size >= PAGE_LIMIT) break;
   }
+
   const pages = await Promise.allSettled(
     [...candidates.values()].map(async ({ url, title }) => {
       const { data } = scrapeSchema.parse(
@@ -166,10 +283,17 @@ export async function searchOfficialEvidence(
         }),
       );
       if (data.metadata.statusCode && data.metadata.statusCode >= 400) return null;
-      if (data.metadata.sourceURL && !officialUrl(data.metadata.sourceURL)) return null;
-      const finalUrl = officialUrl(data.metadata.url ?? data.metadata.sourceURL ?? url.href);
-      const content = relevantPassage(data.markdown, query);
-      if (!finalUrl || !content) return null;
+      if (data.metadata.sourceURL && !publicUrl(data.metadata.sourceURL)) return null;
+      const finalUrl = publicUrl(data.metadata.url ?? data.metadata.sourceURL ?? url.href);
+      if (!finalUrl) return null;
+      const pageTitle = (data.metadata.title?.trim() || title?.trim() || finalUrl.hostname).slice(0, 300);
+      const content = await extract({
+        objective: investigation.objective,
+        claimText,
+        pageTitle,
+        markdown: data.markdown,
+      });
+      if (!content) return null;
       const published = data.metadata.publishedTime ?? data.metadata['article:published_time'];
       const date = published ? new Date(published) : null;
       const sourceId = `firecrawl-${createHash('sha256').update(finalUrl.href).update('\n').update(content).digest('hex')}`;
@@ -177,7 +301,7 @@ export async function searchOfficialEvidence(
         ...provenance(finalUrl),
         sourceId,
         chunkId: `${sourceId}-0`,
-        title: (data.metadata.title?.trim() || title?.trim() || finalUrl.hostname).slice(0, 300),
+        title: pageTitle,
         url: finalUrl.href,
         content,
         publishedAt: date && Number.isFinite(date.getTime()) ? date : null,
@@ -186,8 +310,10 @@ export async function searchOfficialEvidence(
       } satisfies SearchKbHit;
     }),
   );
-  if (pages.length && pages.every((page) => page.status === 'rejected'))
+
+  if (pages.length && pages.every((page) => page.status === 'rejected')) {
     throw new Error('Firecrawl no pudo extraer las páginas.');
+  }
   const hits = pages.flatMap((page) =>
     page.status === 'fulfilled' && page.value ? [page.value] : [],
   );

@@ -199,7 +199,7 @@ describe('factcheckSpokenSentence', () => {
     assert.equal(result.score, 0);
   });
 
-  it('searches when the KB cannot verify a claim and only indexes cited web evidence', async () => {
+  it('searches the web when the KB cannot verify and only indexes cited evidence', async () => {
     const webHit = { ...hit, sourceId: 'web-vote', kind: 'chamber_session' as const };
     const uncited = { ...webHit, sourceId: 'web-uncited' };
     const indexed: string[] = [];
@@ -227,6 +227,42 @@ describe('factcheckSpokenSentence', () => {
     assert.equal(response.label, 'true');
     assert.equal(response.webSearch, 'searched');
     assert.deepEqual(indexed, ['web-vote']);
+  });
+
+  it('skips Firecrawl when the KB already backs the claim', async () => {
+    const result = await factcheckSpokenSentence(
+      'Se rechazó el proyecto de ley.',
+      async () => [hit],
+      async (messages) => messages[0]?.content.includes('factchecable')
+        ? '{"checkable":true,"kinds":["law"]}'
+        : '{"label":"true","confidence":0.9,"rationale":"La ley lo confirma.","evidenceSourceIds":["S1"]}',
+      undefined,
+      {
+        search: async () => assert.fail('a backed verdict must skip Firecrawl'),
+        index: async () => assert.fail('no web fragment to index'),
+      },
+    );
+    assert.ok(result.checkable);
+    assert.equal(result.label, 'true');
+    assert.equal(result.webSearch, undefined);
+  });
+
+  it('marks incomplete when the web search finds nothing', async () => {
+    const result = await factcheckSpokenSentence(
+      'Se rechazó el proyecto de ley.',
+      async () => [],
+      async () => '{"checkable":true,"kinds":["chamber_session"]}',
+      undefined,
+      {
+        search: async () => [],
+        index: async () => assert.fail('empty web results must not be indexed'),
+      },
+    );
+    assert.ok(result.checkable);
+    assert.equal(result.label, 'unverifiable');
+    assert.equal(result.webSearch, 'searched');
+    assert.match(result.rationale, /No se encontraron fuentes/);
+    assert.deepEqual(result.sources, []);
   });
 
   it('keeps a missing public remark unverifiable when the web search fails', async () => {
@@ -419,7 +455,8 @@ describe('factcheckSpokenSentence', () => {
 describe('POST /sentences/factcheck', () => {
   it('streams the web progress and the final verdict in order', async () => {
     const app = await buildApp(env, {
-      factcheckSpokenSentence: async (_text, _personId, onWebSearch) => {
+      factcheckSpokenSentence: async (_text, _personId, onWebSearch, allowWebSearch) => {
+        assert.equal(allowWebSearch, true);
         onWebSearch?.();
         return {
           checkable: true,
@@ -437,7 +474,7 @@ describe('POST /sentences/factcheck', () => {
         method: 'POST',
         url: '/sentences/factcheck',
         headers: { accept: SPOKEN_FACTCHECK_STREAM },
-        payload: { text: 'Esta ley ya está publicada.' },
+        payload: { text: 'Esta ley ya está publicada.', allowWebSearch: true },
       });
       assert.equal(res.statusCode, 200);
       assert.match(res.headers['content-type'] ?? '', /application\/x-ndjson/);
@@ -448,6 +485,28 @@ describe('POST /sentences/factcheck', () => {
       await app.close();
     }
   });
+
+  it('forwards allowWebSearch=false to the checker', async () => {
+    let seen: boolean | undefined;
+    const app = await buildApp(env, {
+      factcheckSpokenSentence: async (_text, _personId, _onWebSearch, allowWebSearch) => {
+        seen = allowWebSearch;
+        return { checkable: false };
+      },
+    });
+    try {
+      const res = await app.inject({
+        method: 'POST',
+        url: '/sentences/factcheck',
+        payload: { text: 'Esta ley ya está publicada.', allowWebSearch: false },
+      });
+      assert.equal(res.statusCode, 200);
+      assert.equal(seen, false);
+    } finally {
+      await app.close();
+    }
+  });
+
   it('returns the verdict from the injected checker', async () => {
     const app = await buildApp(env, {
       factcheckSpokenSentence: async () => ({
