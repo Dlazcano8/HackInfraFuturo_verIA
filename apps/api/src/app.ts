@@ -22,6 +22,8 @@ import {
 } from '@veria/agents';
 import {
   CHILE_NEWS_KB_ID,
+  POLLS_KB_ID,
+  findPersonPolls,
   createDb,
   findPersonPosts,
   findPatrimonyEvidence,
@@ -815,6 +817,18 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.postId.localeCompare(a.postId));
   });
 
+  app.get('/politicos/:id/encuestas', async (req, reply) => {
+    const params = politicoParamsSchema.safeParse(req.params);
+    if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
+    if (!env.DATABASE_URL) return reply.status(503).send({ error: 'Las encuestas no están disponibles.' });
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      return await findPersonPolls(db, params.data.id);
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  });
+
   app.get('/politicos/:id/asistencias', async (req, reply) => {
     const params = politicoParamsSchema.safeParse(req.params);
     if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
@@ -877,7 +891,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
       if (mode === 'politico' && !profile) {
         return reply.status(404).send({ error: 'No encontramos ese perfil en la nómina.' });
       }
-      const previousPeople = profile && previousClaim ? politicianMentions(previousClaim, roster).ids : [];
+      const previousPeople = previousClaim ? politicianMentions(previousClaim, roster).ids : [];
       const knownPeople = profile ? [...new Set([profile.id, ...previousPeople])] : [];
       const mentions = profile ? politicianMentions(message, roster, knownPeople) : undefined;
       if (mentions?.ambiguous.length) {
@@ -910,10 +924,18 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           const attendanceRank = wantsAttendanceData(asked)
             ? await loadAttendanceRankingEvidence(asked)
             : [];
+          const wantsPolls = /encuest|sondeo|criteria|cadem|pulso ciudadano|\bcep\b|aprobaci[oó]n|desaprob|aprueba|credibil|popularidad|evaluaci[oó]n|imagen (?:positiva|negativa)|conocimiento|lo conoce|la conoce/i.test(
+            `${message} ${query}`,
+          );
+          const pollSearch = (ids: string[]) => wantsPolls && ids.length
+            ? searchKb({ query: `${query} ${message}`, kbId: POLLS_KB_ID, personIds: ids, topK: 6 }, db)
+            : [];
           if (!profile) {
             const speakerIds = personIdsNamed(asked, people);
             const subjects = wantsPatrimony ? politicianMentions(asked, roster).ids : [];
-            const [statements, news, ownAttendance, patrimony] = await Promise.all([
+            const named = wantsPolls ? politicianMentions(message, roster, previousPeople) : undefined;
+            const pollIds = named?.ids.length ? named.ids : named?.ambiguous.length ? [] : previousPeople;
+            const [statements, news, ownAttendance, patrimony, polls] = await Promise.all([
               speakerIds.length ? loadStatements(db, { query, personIds: speakerIds }) : [],
               searchKb({ query, includeFirecrawl: true }, db),
               speakerIds.length && wantsAttendanceData(asked) && !attendanceRank.length
@@ -925,6 +947,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
                   )
                 : Promise.resolve([]),
               Promise.all(subjects.map((id) => findPatrimonyEvidence(db, query, id))),
+              pollSearch(pollIds),
             ]);
             const assembled = assembleChatEvidence({
               mode,
@@ -932,7 +955,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
                 ...ownAttendance.filter((hit): hit is NonNullable<typeof hit> => hit !== null),
                 ...statements,
               ],
-              news: [...patrimony.flat(), ...news],
+              news: [...polls, ...patrimony.flat(), ...news],
             });
             // Rankings answer comparative questions; keep them ahead of generic news hits.
             return attendanceRank.length
@@ -953,7 +976,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             ...previousPeople.filter((id) => queryIds.includes(id)),
           ]);
           const profiles = roster.filter((person) => speakerIds.has(person.id));
-          const [statements, posts, attendance, news, patrimony] = await Promise.all([
+          const [statements, posts, attendance, news, patrimony, polls] = await Promise.all([
             loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
             Promise.all(profiles.map((person) => searchKb(
               { query, scope: { socialBy: person.id }, topK: 4 },
@@ -969,11 +992,13 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             wantsPatrimony
               ? Promise.all(profiles.map(({ id }) => findPatrimonyEvidence(db, query, id)))
               : [],
+            pollSearch(mentions?.ids.length ? mentions.ids : [...speakerIds]),
           ]);
           const assembled = assembleChatEvidence({
             mode,
             statements: [
               ...patrimony.flat(),
+              ...polls,
               ...profiles.map(profileEvidence),
               ...statements,
               ...posts.flat(),

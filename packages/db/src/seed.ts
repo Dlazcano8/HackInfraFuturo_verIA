@@ -1,4 +1,4 @@
-import { sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { pollEditionSchema, sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
 import { count, eq, sql } from 'drizzle-orm';
 import fs from 'node:fs/promises';
@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDb } from './client.js';
 import { indexCongressAttendance } from './attendance.js';
+import { storePollEdition } from './polls.js';
 import { indexCuratedXPosts } from './x-posts.js';
 import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
 import { claims, kbs, organs, parties, persons, sources, terms, verdicts } from './schema.js';
@@ -312,6 +313,19 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await seedOfficialSources(databaseUrl);
   await indexCuratedXPosts(databaseUrl);
   await indexCongressAttendance(databaseUrl);
+  await seedPolls(databaseUrl);
+}
+
+async function seedPolls(databaseUrl: string): Promise<void> {
+  const editions = pollEditionSchema.array().parse(
+    await readJson<unknown>(path.join(resolveProcessedDir(), 'encuestas-cl.json')),
+  );
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    for (const edition of editions) await storePollEdition(db, edition, { reviewed: true });
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 async function seedOfficialSources(databaseUrl: string): Promise<void> {
@@ -367,6 +381,7 @@ async function main(): Promise<void> {
   await seedOfficialSources(databaseUrl);
   await indexCuratedXPosts(databaseUrl);
   await indexCongressAttendance(databaseUrl);
+  await seedPolls(databaseUrl);
 }
 
 const isDirectRun =

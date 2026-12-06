@@ -1,0 +1,308 @@
+[
+  {
+    "series": "activa",
+    "publishedAt": "2026-11-29",
+    "fieldwork": {
+      "to": "2026-11-27",
+      "from": "2026-11-25"
+    },
+    "sampleSize": 1038,
+    "methodology": "Encuesta aplicada mediante panel en línea.",
+    "url": "https://chile.activasite.com/estudios/credibilidad-del-presidente-j-a-kast-179-lo-considera-creible-y-622-poco-o-nada-creible-y-su-aprobacion-se-ubica-en-214/",
+    "reportUrl": "https://chile.activasite.com/wp-content/uploads/2026/11/260988_PULSO_CIUDADANO_NOVIEMBRE_26_1128_V1.pdf",
+    "people": [
+      {
+        "personId": "960779a1-13da-599f-9f88-c46bdfb5dce1",
+        "name": "José Antonio Kast Rist",
+        "results": [
+          {
+            "indicator": "Aprobación de la gestión presidencial",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Aprueba",
+                "percent": 21.4
+              },
+              {
+                "label": "Desaprueba",
+                "percent": 66.5
+              },
+              {
+                "label": "No sabe",
+                "percent": 12.1
+              }
+            ]
+          },
+          {
+            "indicator": "Credibilidad del presidente",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Muy creíble o creíble",
+                "percent": 17.9
+              },
+              {
+                "label": "Medianamente creíble",
+                "percent": 20
+              },
+              {
+                "label": "Poco o nada creíble",
+                "percent": 62.2
+              }
+            ]
+          },
+          {
+            "indicator": "Confianza en el presidente",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Mucha o total",
+                "percent": 16.6
+              },
+              {
+                "label": "Mediana",
+                "percent": 21.2
+              },
+              {
+                "label": "Poca o ninguna",
+                "percent": 62.2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series": "criteria",
+    "publishedAt": "2026-11-29",
+    "fieldwork": {
+      "to": "2026-11-27",
+      "from": "2026-11-26"
+    },
+    "sampleSize": 802,
+    "methodology": "Panel en línea no probabilístico, estratificado por cuotas.",
+    "url": "https://www.criteria.cl/agenda/agenda-criteria-29-noviembre-2026/",
+    "reportUrl": "https://www.criteria.cl/site/wp-content/uploads/2026/11/Agenda_Criteria_29_Noviembre_2026_cBn4x.pdf",
+    "people": [
+      {
+        "personId": "960779a1-13da-599f-9f88-c46bdfb5dce1",
+        "name": "José Antonio Kast Rist",
+        "results": [
+          {
+            "indicator": "Aprobación de la gestión presidencial",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Aprueba",
+                "percent": 26
+              },
+              {
+                "label": "Desaprueba",
+                "percent": 64
+              },
+              {
+                "label": "No sabe",
+                "percent": 10
+              }
+            ]
+          },
+          {
+            "indicator": "Emociones ante el cambio en 100 días planteado por el presidente",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Decepción",
+                "percent": 39
+              },
+              {
+                "label": "Esperanza",
+                "percent": 31
+              },
+              {
+                "label": "Desprecio",
+                "percent": 23
+              },
+              {
+                "label": "Rabia",
+                "percent": 23
+              },
+              {
+                "label": "Miedo",
+                "percent": 21
+              }
+            ],
+            "note": "La decepción y la esperanza fueron las emociones más mencionadas. Los porcentajes corresponden a menciones y no suman 100%."
+          },
+          {
+            "indicator": "Emociones ante el cambio en 100 días planteado por el presidente",
+            "base": "Personas que votaron por Kast en primera vuelta",
+            "values": [
+              {
+                "label": "Esperanza",
+                "percent": 58
+              },
+              {
+                "label": "Confianza",
+                "percent": 40
+              },
+              {
+                "label": "Decepción",
+                "percent": 19
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series": "cadem",
+    "publishedAt": "2026-11-29",
+    "fieldwork": {
+      "to": "2026-11-27",
+      "from": "2026-11-27"
+    },
+    "sampleSize": 1001,
+    "methodology": "Encuesta en línea con muestreo no probabilístico por cuotas.",
+    "url": "https://cadem.cl/estudios/expectativas-2027-solo-29-cree-que-el-proximo-ano-sera-mejor-para-el-pais-23-piensa-que-sera-igual-y-45-peor/",
+    "reportUrl": "https://cadem.cl/wp-content/uploads/2026/11/Track-PP-706-Noviembre-S4-M1-VF.pdf",
+    "people": [
+      {
+        "personId": "960779a1-13da-599f-9f88-c46bdfb5dce1",
+        "name": "José Antonio Kast Rist",
+        "results": [
+          {
+            "indicator": "Aprobación de la gestión presidencial",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "Aprueba",
+                "percent": 28
+              },
+              {
+                "label": "Desaprueba",
+                "percent": 68
+              },
+              {
+                "label": "No responde",
+                "percent": 4
+              }
+            ],
+            "page": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "series": "cep",
+    "publishedAt": "2026-12-01",
+    "fieldwork": {
+      "to": "2026-11-17",
+      "from": "2026-10-09"
+    },
+    "sampleSize": 1495,
+    "methodology": "Muestra probabilística con entrevistas presenciales.",
+    "url": "https://www.cepchile.cl/encuesta/encuesta-cep-n-97-octubre-noviembre-2026/",
+    "reportUrl": "https://static.cepchile.cl/uploads/cepchile/2026/11/01-114938_wsg9_Encuesta-CEP-97.pdf",
+    "people": [
+      {
+        "personId": "960779a1-13da-599f-9f88-c46bdfb5dce1",
+        "name": "José Antonio Kast Rist",
+        "results": [
+          {
+            "indicator": "Conocimiento de la figura",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "La conoce",
+                "percent": 98
+              }
+            ],
+            "page": 67
+          },
+          {
+            "indicator": "Evaluación de la figura",
+            "base": "Personas que conocen a la figura",
+            "values": [
+              {
+                "label": "Positiva",
+                "percent": 20
+              },
+              {
+                "label": "Negativa",
+                "percent": 56
+              }
+            ],
+            "page": 68
+          }
+        ]
+      },
+      {
+        "personId": "ef74f5db-663a-5b20-8543-c9b5a403d060",
+        "name": "Claudio Patricio Alvarado Andrade",
+        "results": [
+          {
+            "indicator": "Conocimiento de la figura",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "La conoce",
+                "percent": 25
+              }
+            ],
+            "page": 67
+          },
+          {
+            "indicator": "Evaluación de la figura",
+            "base": "Personas que conocen a la figura",
+            "values": [
+              {
+                "label": "Positiva",
+                "percent": 22
+              },
+              {
+                "label": "Negativa",
+                "percent": 36
+              }
+            ],
+            "page": 68
+          }
+        ]
+      },
+      {
+        "personId": "74c16e5d-07e4-5358-9a99-6aeb72e6cca2",
+        "name": "Jorge Quiroz Castro",
+        "results": [
+          {
+            "indicator": "Conocimiento de la figura",
+            "base": "Muestra total",
+            "values": [
+              {
+                "label": "La conoce",
+                "percent": 51
+              }
+            ],
+            "page": 67
+          },
+          {
+            "indicator": "Evaluación de la figura",
+            "base": "Personas que conocen a la figura",
+            "values": [
+              {
+                "label": "Positiva",
+                "percent": 13
+              },
+              {
+                "label": "Negativa",
+                "percent": 64
+              }
+            ],
+            "page": 68
+          }
+        ]
+      }
+    ]
+  }
+]

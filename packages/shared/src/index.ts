@@ -60,3 +60,4 @@ export {
   type SpokenFactcheckEvent,
 } from './sentence-screen.js';
 export { patrimonyDeclarationSchema, type PatrimonyDeclaration } from './patrimony.js';
+export { POLL_SERIES, personPollSchema, pollEditionSchema, type PersonPoll, type PollEdition } from './polling.js';

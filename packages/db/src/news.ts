@@ -27,24 +27,24 @@ export async function storeChileSource(
   db: Db,
   source: Omit<typeof sources.$inferInsert, 'kbId'>,
   excerpts: string[],
-  { refresh = false } = {},
+  {
+    refresh = false,
+    kb = { id: CHILE_NEWS_KB_ID, ...chileEvidenceMetadata },
+  }: { refresh?: boolean; kb?: typeof kbs.$inferInsert } = {},
 ): Promise<boolean> {
   return db.transaction(async (tx) => {
     await tx
       .insert(kbs)
-      .values({
-        id: CHILE_NEWS_KB_ID,
-        ...chileEvidenceMetadata,
-      })
+      .values(kb)
       .onConflictDoNothing();
-    const insert = tx.insert(sources).values({ ...source, kbId: CHILE_NEWS_KB_ID });
+    const insert = tx.insert(sources).values({ ...source, kbId: kb.id });
     const inserted = await (
       refresh
         ? insert.onConflictDoUpdate({
             target: sources.id,
             set: source,
             setWhere: and(
-              eq(sources.kbId, CHILE_NEWS_KB_ID),
+              eq(sources.kbId, kb.id),
               sql`(${sources.body} IS DISTINCT FROM excluded.body OR ${sources.metadata} IS DISTINCT FROM excluded.metadata)`,
             ),
           })
@@ -85,7 +85,13 @@ export async function findEvidence(
   query: string,
   kbId: string,
   limit: number,
-  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope; includeFirecrawl?: boolean; sourceId?: string },
+  filter?: {
+    kinds?: readonly SourceKind[];
+    scope?: EvidenceScope;
+    includeFirecrawl?: boolean;
+    sourceId?: string;
+    personIds?: readonly string[];
+  },
 ) {
   const kindScope = filter?.kinds?.length ? inArray(sources.kind, [...filter.kinds]) : undefined;
   const scope = filter?.scope;
@@ -98,9 +104,13 @@ export async function findEvidence(
   const discovered = filter?.includeFirecrawl
     ? sql`${sources.metadata}->>'ingestedBy' = 'firecrawl'`
     : undefined;
+  const personFilter = filter?.personIds
+    ? (filter.personIds.length ? inArray(sql`${sources.metadata}->>'personId'`, [...filter.personIds]) : sql`false`)
+    : undefined;
   const sourceFilter = and(
     or(kindScope, discovered),
     scoped,
+    personFilter,
     filter?.sourceId ? eq(sources.id, filter.sourceId) : undefined,
   );
   const pinnedIds = scope && typeof scope === 'object' ? [] : constitutionSourceIds(query);
@@ -133,7 +143,7 @@ export async function findEvidence(
         pinnedIds.length ? notInArray(sources.id, pinnedIds) : undefined,
       ),
     )
-    .orderBy(desc(score), sourceChunks.id)
+    .orderBy(desc(score), desc(sources.publishedAt), sourceChunks.id)
     .limit(limit - leading.length);
   return [...leading, ...ranked];
 }

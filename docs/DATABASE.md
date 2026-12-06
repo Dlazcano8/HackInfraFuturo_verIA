@@ -65,6 +65,16 @@ Cada perfil tiene una fuente `patrimonio-<personId>` en `kb-patrimonio-cl`. `met
 
 Para probar en local, ejecuta `pnpm kb:import:patrimony --person=matias-walker-prieto --person=constanza-schonhaut-soto`. Sin filtros se consulta toda la nómina. El cron usa el `DATABASE_URL` de `veria-db` y corre a las 08:00 UTC, con el mismo comando de ingesta y la configuración de producción. Se puede lanzar la primera carga con **Trigger Run** del cron en Render una vez desplegado.
 
+### Encuestas políticas
+
+La KB `kb-encuestas-cl` reutiliza `sources` y `source_chunks` con `kind: poll`. Guarda una fuente por serie, fecha de publicación y UUID de la persona chilena medida, junto a su URL oficial. La metadata contiene las distribuciones porcentuales, la base de cada indicador y, cuando están disponibles, las fechas de campo, la muestra total, el método, la página y un hallazgo breve atribuido a la edición. El perfil usa `GET /politicos/:id/encuestas`. El chat general y el de perfil recuperan los fragmentos por persona para preguntas de encuestas. Los agentes también pueden buscar con `searchKb({ query, kbId: 'kb-encuestas-cl', personIds })`.
+
+El arranque de la API y `pnpm db:seed` cargan las cuatro ediciones revisadas en `data/processed/encuestas-cl.json`. El piloto cubre a José Antonio Kast Rist, Claudio Alvarado y Jorge Quiroz. Para ampliar el catálogo, usa UUID de `cl-persons.json` y registra cada indicador con la base y las cifras tal como se publicaron. En CEP, la evaluación usa la base de personas que conocen a la figura y el conocimiento usa la muestra total.
+
+Tras configurar `DATABASE_URL` y aplicar las migraciones, `pnpm kb:import:polls` carga el catálogo y revisa los índices de Activa, Criteria, Cadem y CEP. `pnpm kb:import:polls --solo-curadas` carga solamente el catálogo. El cron `veria-encuestas` del Blueprint ejecuta la pasada diaria a las 08:15 UTC. La importación es idempotente y una extracción automática no reemplaza una edición revisada.
+
+La extracción actual publica aprobación presidencial cuando el resumen HTML de Activa, Criteria o Cadem identifica a la persona, la fecha y porcentajes consistentes. Deja en el log como `requiere revisión` las ediciones nuevas con cifras en gráficos PDF, otro formato o un sujeto ambiguo. Esto incluye las nuevas ediciones CEP. Para publicarlas, verifica el cuadro del informe, agrega sus mediciones al catálogo y vuelve a cargarlo. La ficha y los agentes muestran el dato más reciente que tienen indexado junto a su fecha.
+
 ### Demo de la API de X
 
 Después de `pnpm db:migrate`, `pnpm kb:import:x-demo` vuelve a cargar exclusivamente las publicaciones de X. El lector simulado devuelve `data` y `meta.result_count`, con publicaciones ordenadas por ID y un filtro equivalente a `since_id`. El campo simulado `text` contiene el resumen curado. Los IDs y enlaces remiten a publicaciones reales. Para añadir un ejemplo manual, comprueba autor y fecha, registra el ID y redacta el resumen en `publicaciones-x-cl.json`. No se hace ninguna petición a X durante esta carga.

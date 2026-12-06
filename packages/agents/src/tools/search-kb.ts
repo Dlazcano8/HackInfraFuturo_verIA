@@ -8,6 +8,7 @@ export type SearchKbArgs = {
   scope?: EvidenceScope;
   kinds?: SourceKind[];
   includeFirecrawl?: boolean;
+  personIds?: string[];
 };
 
 export type SearchKbHit = Awaited<ReturnType<typeof findEvidence>>[number];
@@ -18,7 +19,7 @@ export function searchKb(args: SearchKbArgs, db: Db): Promise<SearchKbHit[]> {
     args.query,
     args.kbId ?? CHILE_NEWS_KB_ID,
     Math.min(20, Math.max(1, Math.trunc(args.topK ?? 5))),
-    { kinds: args.kinds, scope: args.scope, includeFirecrawl: args.includeFirecrawl },
+    { kinds: args.kinds, scope: args.scope, includeFirecrawl: args.includeFirecrawl, personIds: args.personIds },
   );
 }
 
