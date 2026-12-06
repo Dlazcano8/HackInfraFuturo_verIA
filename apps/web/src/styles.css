@@ -114,6 +114,15 @@ a {
   background: #000;
 }
 
+.slide-stage.is-instant,
+.slide-stage.is-instant *,
+.slide-stage.is-instant *::before,
+.slide-stage.is-instant *::after {
+  animation-delay: -30s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
 .slide-blackout {
   position: absolute;
   inset: 0;

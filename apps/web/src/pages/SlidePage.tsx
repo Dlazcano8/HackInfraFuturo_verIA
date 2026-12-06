@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { SlideFour } from './SlideFour';
 import { SlideMorph } from './SlideMorph';
 
@@ -26,19 +26,34 @@ export function nextSlidePath(current: number, known: Record<number, string | un
   return known[next] ? `/slide-${next}` : '/';
 }
 
+export function previousSlidePath(current: number, known: Record<number, string | undefined> = slides): string | null {
+  const previous = current - 1;
+  return known[previous] ? `/slide-${previous}` : null;
+}
+
 export function SlidePage({ index }: { index: number }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const instant = Boolean((location.state as { instant?: boolean } | null)?.instant);
   const kind = slides[index];
 
   useEffect(() => {
     if (!kind) return;
 
     const advance = () => navigate(nextSlidePath(index));
+    const back = () => {
+      const path = previousSlidePath(index);
+      if (path) navigate(path, { state: { instant: true } });
+    };
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
         advance();
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        back();
       }
     };
 
@@ -70,8 +85,8 @@ export function SlidePage({ index }: { index: number }) {
     kind === 'black';
 
   return (
-    <div className="slide-stage">
-      <SlideMorph index={displayIndex} />
+    <div className={instant ? 'slide-stage is-instant' : 'slide-stage'} onClick={() => navigate(nextSlidePath(index))}>
+      <SlideMorph index={displayIndex} instant={instant} />
       {hasPeople ? <SlideFour index={displayIndex} /> : null}
       {kind === 'black' ? <div className="slide-blackout" aria-label="Pantalla negra" /> : null}
     </div>

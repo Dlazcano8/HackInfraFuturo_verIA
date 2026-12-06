@@ -25,7 +25,7 @@ const MORPH_MS = 1000;
 const ZOOM_IN = 1.42;
 const ZOOM_IN_MS = Math.round((14000 / 3) * 2);
 
-export function SlideMorph({ index }: { index: number }) {
+export function SlideMorph({ index, instant = false }: { index: number; instant?: boolean }) {
   const [elephant, setElephant] = useState<Pt[] | null>(null);
   const [chile, setChile] = useState<Pt[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +39,14 @@ export function SlideMorph({ index }: { index: number }) {
   const poseRef = useRef(pose);
   const hoverIdRef = useRef<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const targetPose = index >= 3 ? 'title' : index >= 2 ? 'map' : 'elephant';
+  if (instant && (pose !== targetPose || zoomMs !== 0 || !settled || zoom !== (index < 2 ? ZOOM_IN : 1))) {
+    poseRef.current = targetPose;
+    setPose(targetPose);
+    setSettled(true);
+    setZoomMs(0);
+    setZoom(index < 2 ? ZOOM_IN : 1);
+  }
   poseRef.current = pose;
   hoverIdRef.current = hoverId;
 
@@ -87,7 +95,7 @@ export function SlideMorph({ index }: { index: number }) {
   const elephantReady = elephant !== null && chile !== null && index < 2;
 
   useEffect(() => {
-    if (!elephantReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (instant || !elephantReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setZoom(1);
     setZoomMs(0);
     let inner = 0;
@@ -102,10 +110,10 @@ export function SlideMorph({ index }: { index: number }) {
       cancelAnimationFrame(outer);
       cancelAnimationFrame(inner);
     };
-  }, [elephantReady]);
+  }, [elephantReady, instant]);
 
   useEffect(() => {
-    if (index !== 2 || poseRef.current !== 'elephant') return;
+    if (instant || index !== 2 || poseRef.current !== 'elephant') return;
     setHoverId(null);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setSettled(false);
@@ -124,10 +132,10 @@ export function SlideMorph({ index }: { index: number }) {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [index]);
+  }, [index, instant]);
 
   useEffect(() => {
-    if (index < 3 || poseRef.current === 'title') return;
+    if (instant || index < 3 || poseRef.current === 'title') return;
     setHoverId(null);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setSettled(false);
@@ -144,7 +152,7 @@ export function SlideMorph({ index }: { index: number }) {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [index]);
+  }, [index, instant]);
 
   const layout = useMemo(() => {
     if (!elephant || !chile || size.w < 2 || size.h < 2) return null;
