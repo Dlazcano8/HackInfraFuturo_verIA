@@ -1,10 +1,13 @@
 export {
   SOURCE_KINDS,
   sourceKindSchema,
+  profileNewsSchema,
+  newsSnapshotSchema,
   sourceBaseSchema,
   sourceSchemas,
   sourceSchema,
   type SourceKind,
+  type ProfileNews,
   type SourceBase,
   type SourceMap,
   type Source,

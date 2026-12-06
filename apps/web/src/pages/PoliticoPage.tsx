@@ -11,6 +11,7 @@ import { ChatConversation } from '../components/ChatConversation';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
 import { PatrimonySection } from '../politicos/PatrimonySection';
+import { NewsSection } from '../politicos/NewsSection';
 import { PollsSection } from '../politicos/PollsSection';
 import { XPostCard } from '../politicos/XPostCard';
 import '../politicos.css';
@@ -167,6 +168,7 @@ function Profile({ person }: { person: Politician }) {
             </>
           ) : null}
           <XPublications personId={person.id} />
+          <NewsSection apiBase={apiBase} personId={person.id} />
           <PollsSection apiBase={apiBase} personId={person.id} />
         </div>
         <section className="profile-chat" id="chat" ref={chatRef} aria-labelledby="profile-chat-title">

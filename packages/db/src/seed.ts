@@ -1,4 +1,4 @@
-import { billSchema, pollEditionSchema, sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
+import { billSchema, newsSnapshotSchema, pollEditionSchema, sourceSchema, VERDICT_LABELS, type SourceKind, type VerdictLabel } from '@veria/shared';
 import { config as loadDotenv } from 'dotenv';
 import { count, eq, sql } from 'drizzle-orm';
 import fs from 'node:fs/promises';
@@ -9,7 +9,7 @@ import { createDb } from './client.js';
 import { indexCongressAttendance } from './attendance.js';
 import { storePollEdition } from './polls.js';
 import { indexCuratedXPosts } from './x-posts.js';
-import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, storeChileSource } from './news.js';
+import { CHILE_NEWS_KB_ID, chileEvidenceMetadata, linkNewsPeople, storeChileSource, storeNews } from './news.js';
 import { claims, kbs, organs, parties, persons, sources, terms, verdicts } from './schema.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -316,6 +316,30 @@ export async function ensureMigratedAndSeeded(databaseUrl: string): Promise<void
   await indexCongressAttendance(databaseUrl);
   await seedPolls(databaseUrl);
   await seedBills(databaseUrl);
+  await seedNewsSnapshot(databaseUrl);
+}
+
+async function seedNewsSnapshot(databaseUrl: string): Promise<void> {
+  const { articles } = newsSnapshotSchema.parse(
+    await readJson<unknown>(path.join(resolveProcessedDir(), 'noticias-semana-cl.json')),
+  );
+  const { db, sql } = createDb(databaseUrl);
+  try {
+    let inserted = 0;
+    for (const { publishedAt, outlet, personIds, excerpts, ...source } of articles) {
+      const added = await storeNews(db, {
+        ...source,
+        publishedAt: new Date(publishedAt),
+        body: excerpts.join('\n'),
+        metadata: { outlet, personIds },
+      }, excerpts);
+      if (added) inserted++;
+      else if (personIds.length) await linkNewsPeople(db, source.id, personIds);
+    }
+    console.log(`Noticias de la carga semanal incorporadas: ${inserted}/${articles.length}.`);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
 }
 
 async function seedBills(databaseUrl: string): Promise<void> {
@@ -397,6 +421,7 @@ async function main(): Promise<void> {
   await indexCongressAttendance(databaseUrl);
   await seedPolls(databaseUrl);
   await seedBills(databaseUrl);
+  await seedNewsSnapshot(databaseUrl);
 }
 
 const isDirectRun =
