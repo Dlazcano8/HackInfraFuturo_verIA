@@ -85,7 +85,7 @@ export async function findEvidence(
   query: string,
   kbId: string,
   limit: number,
-  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope; includeFirecrawl?: boolean },
+  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope; includeFirecrawl?: boolean; sourceId?: string },
 ) {
   const kindScope = filter?.kinds?.length ? inArray(sources.kind, [...filter.kinds]) : undefined;
   const scope = filter?.scope;
@@ -98,7 +98,11 @@ export async function findEvidence(
   const discovered = filter?.includeFirecrawl
     ? sql`${sources.metadata}->>'ingestedBy' = 'firecrawl'`
     : undefined;
-  const sourceFilter = and(or(kindScope, discovered), scoped);
+  const sourceFilter = and(
+    or(kindScope, discovered),
+    scoped,
+    filter?.sourceId ? eq(sources.id, filter.sourceId) : undefined,
+  );
   const pinnedIds = scope && typeof scope === 'object' ? [] : constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db

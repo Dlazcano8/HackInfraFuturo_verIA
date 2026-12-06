@@ -57,6 +57,14 @@ La muestra de X se versiona en `data/processed/publicaciones-x-cl.json`. Cada re
 
 La asistencia a sesiones de sala de diputados y senadores se versiona en `data/processed/asistencias-congreso-cl.json`. Se recolecta desde las páginas de Ficha Pública (`/persona/<slug>/asistencia`), con respaldo del JSON abierto de Congreso Visible. Cada ficha guarda presente, justificados, ausentes, tasa, detalle mensual y justificaciones. El arranque y `pnpm db:seed` la indexan como `serve_record` con ID `asistencia-<personId>` y `metadata.contentType = attendance`. El perfil la muestra con `GET /politicos/:id/asistencias`. Los agentes pueden leerla con la tool `get_attendance` o al buscar `serve_record` en la KB. Recargar con `pnpm kb:import:attendance`.
 
+### Patrimonio e intereses
+
+El importador diario de Render `veria-patrimonio` toma la nómina parlamentaria versionada y consulta la sección **Contenido de la última declaración** de Ficha Pública. Usa los rubros públicos del declarante y conserva el ID y enlace del documento de InfoProbidad, la fecha de declaración, el tipo, el cargo declarado y la fecha de la fuente cuando está publicada. El cargo consignado en el documento puede diferir del que la persona ocupa hoy. Guarda los importes con su etiqueta original y distingue un monto ausente de cero. El proveedor entrega el contenido público filtrado de InfoProbidad. [Metodología de Ficha Pública](https://fichapublica.cl/fuentes)
+
+Cada perfil tiene una fuente `patrimonio-<personId>` en `kb-patrimonio-cl`. `metadata.declaration` contiene el detalle que sirve `GET /politicos/:id/patrimonio`. Los fragmentos por rubro alimentan el chat, que los consulta por el mismo UUID. La declaración y sus fragmentos se actualizan en una transacción. Repetir los mismos datos no duplica fuentes y una declaración anterior no sustituye a una más reciente. Un error de descarga o de formato conserva el último registro válido y queda visible en el log.
+
+Para probar en local, ejecuta `pnpm kb:import:patrimony --person=matias-walker-prieto --person=constanza-schonhaut-soto`. Sin filtros se consulta toda la nómina. El cron usa el `DATABASE_URL` de `veria-db` y corre a las 08:00 UTC, con el mismo comando de ingesta y la configuración de producción. Se puede lanzar la primera carga con **Trigger Run** del cron en Render una vez desplegado.
+
 ### Demo de la API de X
 
 Después de `pnpm db:migrate`, `pnpm kb:import:x-demo` vuelve a cargar exclusivamente las publicaciones de X. El lector simulado devuelve `data` y `meta.result_count`, con publicaciones ordenadas por ID y un filtro equivalente a `since_id`. El campo simulado `text` contiene el resumen curado. Los IDs y enlaces remiten a publicaciones reales. Para añadir un ejemplo manual, comprueba autor y fecha, registra el ID y redacta el resumen en `publicaciones-x-cl.json`. No se hace ninguna petición a X durante esta carga.

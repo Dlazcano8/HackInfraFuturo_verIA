@@ -21,3 +21,4 @@ export {
   indexCongressAttendance,
   readCongressAttendance,
 } from './attendance.js';
+export { findPatrimonyEvidence, findPersonPatrimony, storePatrimonyDeclaration } from './patrimony.js';

@@ -21,6 +21,8 @@ import {
   CHILE_NEWS_KB_ID,
   createDb,
   findPersonPosts,
+  findPatrimonyEvidence,
+  findPersonPatrimony,
   findStatements,
   kbs,
   mergeHits,
@@ -34,7 +36,7 @@ import {
   storeChileSource,
   terms,
 } from '@veria/db';
-import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck, SpokenFactcheckEvent } from '@veria/shared';
+import type { FactcheckKind, PatrimonyDeclaration, Persona, SentenceScreen, SpokenFactcheck, SpokenFactcheckEvent } from '@veria/shared';
 import { personaSchema, SPOKEN_FACTCHECK_STREAM, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
@@ -62,6 +64,7 @@ import {
 
 export type AppDeps = {
   fetch?: typeof fetch;
+  findPersonPatrimony?: (personId: string) => Promise<PatrimonyDeclaration | null>;
   screenSentence?: (text: string) => Promise<SentenceScreen>;
   classifySentence?: (text: string) => Promise<boolean>;
   suggestSentenceSource?: (text: string) => Promise<string>;
@@ -100,6 +103,8 @@ const chatBodySchema = z.object({
 const politicoParamsSchema = z.object({
   id: z.string().uuid(),
 });
+
+const patrimonyQuestion = /patrimonio|patrimonial|(?:declaraci[oó]n|declar[oó]).{0,45}(?:intereses|bienes|deuda)|inmuebles?|veh[ií]culos?|sociedades?|pasivos?|deudas?|grav[aá]menes|aval[uú]o|instrumentos financieros|acciones declaradas/i;
 
 function resolveKbsDir(): string {
   return path.resolve(__dirname, '../../../data/kbs');
@@ -788,6 +793,25 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     return attendance;
   });
 
+  app.get('/politicos/:id/patrimonio', async (req, reply) => {
+    const params = politicoParamsSchema.safeParse(req.params);
+    if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
+    const databaseUrl = env.DATABASE_URL;
+    if (!databaseUrl && !deps.findPersonPatrimony) {
+      return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
+    }
+    const connection = databaseUrl && !deps.findPersonPatrimony ? createDb(databaseUrl) : null;
+    try {
+      const declaration = connection
+        ? await findPersonPatrimony(connection.db, params.data.id)
+        : await deps.findPersonPatrimony?.(params.data.id);
+      if (!declaration) return reply.status(404).send({ error: 'No hay una declaración patrimonial disponible.' });
+      return declaration;
+    } finally {
+      await connection?.sql.end({ timeout: 5 });
+    }
+  });
+
   app.post('/chat', async (req, reply) => {
     const body = chatBodySchema.safeParse(req.body);
     if (!body.success) {
@@ -849,13 +873,16 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             : {}),
         },
         async (query) => {
+          const wantsPatrimony = patrimonyQuestion.test(`${message}\n${query}`);
           if (!profile) {
             const speakerIds = personIdsNamed(`${message}\n${query}`, people);
-            const [statements, news] = await Promise.all([
+            const subjects = wantsPatrimony ? politicianMentions(`${message}\n${query}`, roster).ids : [];
+            const [statements, news, patrimony] = await Promise.all([
               speakerIds.length ? loadStatements(db, { query, personIds: speakerIds }) : [],
               searchKb({ query }, db),
+              Promise.all(subjects.map((id) => findPatrimonyEvidence(db, query, id))),
             ]);
-            return assembleChatEvidence({ mode, statements, news });
+            return assembleChatEvidence({ mode, statements, news: [...patrimony.flat(), ...news] });
           }
 
           // A reformulated query can keep an earlier subject, but cannot introduce new speakers.
@@ -869,7 +896,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           const wantsAttendance = /asistenc|inasistenc|presente en (?:el )?congreso|sesiones de sala/i.test(
             `${message}\n${query}`,
           );
-          const [statements, posts, attendance, news] = await Promise.all([
+          const [statements, posts, attendance, news, patrimony] = await Promise.all([
             loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
             Promise.all(profiles.map((person) => searchKb(
               { query, scope: { socialBy: person.id }, topK: 4 },
@@ -882,10 +909,14 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
                 }))
               : Promise.resolve([]),
             searchKb({ query, scope: 'independent' }, db),
+            wantsPatrimony
+              ? Promise.all(profiles.map(({ id }) => findPatrimonyEvidence(db, query, id)))
+              : [],
           ]);
           return assembleChatEvidence({
             mode,
             statements: [
+              ...patrimony.flat(),
               ...profiles.map(profileEvidence),
               ...statements,
               ...posts.flat(),
