@@ -16,6 +16,30 @@ export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 export const sourceKindSchema = z.enum(SOURCE_KINDS);
 
+export const profileNewsSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  url: z.string().url().startsWith('https:').nullable(),
+  publishedAt: z.string().datetime().nullable(),
+  outlet: z.string().nullable(),
+});
+
+export type ProfileNews = z.infer<typeof profileNewsSchema>;
+
+export const newsSnapshotSchema = z.object({
+  from: z.string().datetime(),
+  to: z.string().datetime(),
+  articles: z.array(z.object({
+    id: z.string().regex(/^news-[a-f0-9]{64}$/),
+    title: z.string().min(1),
+    url: z.string().url().startsWith('https:'),
+    publishedAt: z.string().datetime(),
+    outlet: z.string().min(1),
+    personIds: z.array(z.string().uuid()),
+    excerpts: z.array(z.string().min(1).max(300)).min(1).max(3),
+  })),
+});
+
 export const sourceBaseSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),

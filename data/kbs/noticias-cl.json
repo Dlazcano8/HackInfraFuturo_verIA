@@ -6,11 +6,19 @@
   "feeds": [
     {
       "outlet": "Cooperativa",
-      "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml"
+      "url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml",
+      "archive": {
+        "kind": "cooperativa",
+        "url": "https://www.cooperativa.cl/noticias/sitemap_pags.xml"
+      }
     },
     {
       "outlet": "CIPER",
-      "url": "https://www.ciperchile.cl/feed/"
+      "url": "https://www.ciperchile.cl/feed/",
+      "archive": {
+        "kind": "wordpress",
+        "url": "https://www.ciperchile.cl/wp-json/wp/v2/posts"
+      }
     }
   ]
 }
