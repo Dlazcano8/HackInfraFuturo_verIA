@@ -11,6 +11,7 @@ import { ChatConversation } from '../components/ChatConversation';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
 import { PatrimonySection } from '../politicos/PatrimonySection';
+import { NewsSection } from '../politicos/NewsSection';
 import { PollsSection } from '../politicos/PollsSection';
 import { XPostCard } from '../politicos/XPostCard';
 import '../politicos.css';
@@ -147,7 +148,8 @@ function Profile({ person }: { person: Politician }) {
           ) : null}
         </div>
         <div className="profile-col">
-          <PollsSection apiBase={apiBase} personId={person.id} heading="Noticias y Encuestas" />
+          <NewsSection apiBase={apiBase} personId={person.id} />
+          <PollsSection apiBase={apiBase} personId={person.id} />
         </div>
         <section
           className="profile-chat-card"

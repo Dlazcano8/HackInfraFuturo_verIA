@@ -23,6 +23,57 @@ export async function storeNews(
   return storeChileSource(db, { ...source, kind: 'news' }, excerpts);
 }
 
+function linkedNewsPeople(personIds: readonly string[]) {
+  return or(
+    ...personIds.map(
+      (id) => sql`${sources.metadata}->'personIds' @> ${JSON.stringify([id])}::jsonb`,
+    ),
+  );
+}
+
+export async function linkNewsPeople(db: Db, sourceId: string, personIds: string[]) {
+  if (!personIds.length) return;
+  const incoming = JSON.stringify(personIds);
+  const existing = sql`coalesce(${sources.metadata}->'personIds', '[]'::jsonb)`;
+  await db
+    .update(sources)
+    .set({
+      metadata: sql`jsonb_set(coalesce(${sources.metadata}, '{}'::jsonb), '{personIds}', (
+      SELECT jsonb_agg(DISTINCT person_id ORDER BY person_id)
+      FROM jsonb_array_elements_text(${existing} || ${incoming}::jsonb) AS links(person_id)
+    ))`,
+    })
+    .where(
+      and(
+        eq(sources.id, sourceId),
+        eq(sources.kbId, CHILE_NEWS_KB_ID),
+        eq(sources.kind, 'news'),
+        sql`NOT (${existing} @> ${incoming}::jsonb)`,
+      ),
+    );
+}
+
+export async function findPersonNews(db: Db, personId: string, limit = 40) {
+  return db
+    .select({
+      id: sources.id,
+      title: sources.title,
+      url: sources.url,
+      publishedAt: sources.publishedAt,
+      outlet: sql<string | null>`${sources.metadata}->>'outlet'`,
+    })
+    .from(sources)
+    .where(
+      and(
+        eq(sources.kbId, CHILE_NEWS_KB_ID),
+        eq(sources.kind, 'news'),
+        linkedNewsPeople([personId]),
+      ),
+    )
+    .orderBy(sql`${sources.publishedAt} DESC NULLS LAST`, sources.id)
+    .limit(limit);
+}
+
 export async function storeChileSource(
   db: Db,
   source: Omit<typeof sources.$inferInsert, 'kbId'>,
@@ -33,10 +84,7 @@ export async function storeChileSource(
   }: { refresh?: boolean; kb?: typeof kbs.$inferInsert } = {},
 ): Promise<boolean> {
   return db.transaction(async (tx) => {
-    await tx
-      .insert(kbs)
-      .values(kb)
-      .onConflictDoNothing();
+    await tx.insert(kbs).values(kb).onConflictDoNothing();
     const insert = tx.insert(sources).values({ ...source, kbId: kb.id });
     const inserted = await (
       refresh
@@ -78,6 +126,26 @@ function evidenceColumns(score: ReturnType<typeof sql<number>>) {
   };
 }
 
+export async function recentPersonNewsEvidence(db: Db, personIds: readonly string[], limit = 5) {
+  if (!personIds.length) return [];
+  return db
+    .select(evidenceColumns(sql<number>`1`))
+    .from(sources)
+    .innerJoin(
+      sourceChunks,
+      and(eq(sourceChunks.sourceId, sources.id), eq(sourceChunks.id, sql`${sources.id} || '-0'`)),
+    )
+    .where(
+      and(
+        eq(sources.kbId, CHILE_NEWS_KB_ID),
+        eq(sources.kind, 'news'),
+        linkedNewsPeople(personIds),
+      ),
+    )
+    .orderBy(sql`${sources.publishedAt} DESC NULLS LAST`, sources.id)
+    .limit(limit);
+}
+
 export type EvidenceScope = 'independent' | { socialBy: string };
 
 export async function findEvidence(
@@ -99,13 +167,21 @@ export async function findEvidence(
     scope === 'independent'
       ? ne(sources.kind, 'social_post')
       : scope
-        ? and(eq(sources.kind, 'social_post'), sql`${sources.metadata}->>'personId' = ${scope.socialBy}`)
+        ? and(
+            eq(sources.kind, 'social_post'),
+            sql`${sources.metadata}->>'personId' = ${scope.socialBy}`,
+          )
         : undefined;
   const discovered = filter?.includeFirecrawl
     ? sql`${sources.metadata}->>'ingestedBy' = 'firecrawl'`
     : undefined;
   const personFilter = filter?.personIds
-    ? (filter.personIds.length ? inArray(sql`${sources.metadata}->>'personId'`, [...filter.personIds]) : sql`false`)
+    ? filter.personIds.length
+      ? or(
+          inArray(sql`${sources.metadata}->>'personId'`, [...filter.personIds]),
+          and(eq(sources.kind, 'news'), linkedNewsPeople(filter.personIds)),
+        )
+      : sql`false`
     : undefined;
   const sourceFilter = and(
     or(kindScope, discovered),
@@ -122,10 +198,12 @@ export async function findEvidence(
         .where(and(eq(sources.kbId, kbId), sourceFilter, inArray(sources.id, pinnedIds)))
     : [];
   const pinnedById = new Map(pinned.map((hit) => [hit.sourceId, hit]));
-  const leading = pinnedIds.flatMap((id) => {
-    const hit = pinnedById.get(id);
-    return hit ? [hit] : [];
-  }).slice(0, limit);
+  const leading = pinnedIds
+    .flatMap((id) => {
+      const hit = pinnedById.get(id);
+      return hit ? [hit] : [];
+    })
+    .slice(0, limit);
   const words = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]+/gu))].slice(0, 24);
   if (!words.length || leading.length >= limit) return leading;
   const terms = sql`to_tsquery('spanish', ${words.join(' | ')})`;
