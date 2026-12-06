@@ -42,12 +42,12 @@ test('the simulated timeline returns the selected account’s posts in reverse o
   const posts = await readCuratedXPosts();
   const personId = '960779a1-13da-599f-9f88-c46bdfb5dce1';
   const timeline = getMockXTimeline(posts, personId);
-  const ids = ['1904309986387210299', '1904309749769711964'];
+  const ids = ['1904309986387210299', '1904309749769711964', '865025655750225920'];
   assert.deepEqual(
     timeline.data.map(({ id }) => id),
     ids,
   );
-  assert.equal(timeline.meta.result_count, 2);
+  assert.equal(timeline.meta.result_count, 3);
   assert.equal(timeline.data[0]?.text, posts.find((post) => post.postId === ids[0])?.summary);
   assert.deepEqual(
     getMockXTimeline(posts, personId, ids[1]).data.map(({ id }) => id),

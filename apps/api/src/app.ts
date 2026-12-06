@@ -5,6 +5,7 @@ import {
   classifySentence,
   createEmbeddingProvider,
   declarationTitle,
+  factcheckSpokenSentence,
   judgeEvidence,
   models,
   personIdsNamed,
@@ -17,6 +18,7 @@ import {
 import {
   CHILE_NEWS_KB_ID,
   createDb,
+  findPersonPosts,
   findStatements,
   kbs,
   mergeHits,
@@ -29,7 +31,7 @@ import {
   sources,
   terms,
 } from '@veria/db';
-import type { Persona, SentenceScreen } from '@veria/shared';
+import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck } from '@veria/shared';
 import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
 import { count, eq, sql as dsql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
@@ -51,6 +53,7 @@ export type AppDeps = {
   screenSentence?: (text: string) => Promise<SentenceScreen>;
   classifySentence?: (text: string) => Promise<boolean>;
   suggestSentenceSource?: (text: string) => Promise<string>;
+  factcheckSpokenSentence?: (text: string, personId?: string) => Promise<SpokenFactcheck>;
   saveDeclaration?: (input: {
     personId: string;
     nombre: string;
@@ -473,9 +476,70 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     }
     try {
       const checkable = await (deps.classifySentence ?? classifySentence)(body.data.text);
+      req.log.info({ text: body.data.text, checkable }, 'voz: clasificación');
       return reply.send({ checkable });
-    } catch {
+    } catch (err) {
+      req.log.error({ err, text: body.data.text }, 'voz: clasificación falló');
       return reply.status(502).send({ error: 'No se pudo clasificar la oración.' });
+    }
+  });
+
+  const factcheckSentenceSchema = z.object({
+    text: z.string().trim().min(1).max(1000),
+    personId: z.string().uuid().optional(),
+    speakerName: z.string().trim().min(1).max(120).optional(),
+  });
+
+  async function retrieveFactcheckHits(text: string, kinds: FactcheckKind[], personId?: string) {
+    if (!env.DATABASE_URL) return [];
+    const { db, sql } = createDb(env.DATABASE_URL);
+    try {
+      const ownPosts = kinds.includes('social_post') && Boolean(personId);
+      const kbKinds = kinds.filter((kind) => kind !== 'statement' && !(kind === 'social_post' && ownPosts));
+      const documents = kbKinds.length ? await searchKb({ query: text, kinds: kbKinds, topK: 5 }, db) : [];
+      const statements =
+        kinds.includes('statement') && personId
+          ? await findStatements(db, { query: text, personIds: [personId], limit: 4 })
+          : [];
+      const posts =
+        ownPosts && personId ? await findPersonPosts(db, { query: text, personId, limit: 4 }) : [];
+      return [...statements, ...posts, ...documents].slice(0, 8);
+    } finally {
+      await sql.end({ timeout: 5 });
+    }
+  }
+
+  app.post('/sentences/factcheck', async (req, reply) => {
+    const body = factcheckSentenceSchema.safeParse(req.body);
+    if (!body.success) {
+      return reply.status(400).send({ error: 'Invalid body', details: body.error.flatten() });
+    }
+    if (!env.DATABASE_URL && !deps.factcheckSpokenSentence) {
+      return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
+    }
+    try {
+      const result = deps.factcheckSpokenSentence
+        ? await deps.factcheckSpokenSentence(body.data.text, body.data.personId)
+        : await factcheckSpokenSentence(
+            body.data.text,
+            (kinds) => retrieveFactcheckHits(body.data.text, kinds, body.data.personId),
+            chat,
+            body.data.speakerName,
+          );
+      req.log.info(
+        {
+          text: body.data.text,
+          speakerName: body.data.speakerName,
+          checkable: result.checkable,
+          label: result.checkable ? result.label : undefined,
+          kinds: result.checkable ? result.kinds : undefined,
+        },
+        'voz: factcheck',
+      );
+      return reply.send(result);
+    } catch (err) {
+      req.log.error({ err, text: body.data.text }, 'voz: factcheck falló');
+      return reply.status(502).send({ error: 'No se pudo verificar la oración.' });
     }
   });
 

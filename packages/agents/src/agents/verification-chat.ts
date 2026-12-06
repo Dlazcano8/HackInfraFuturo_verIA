@@ -63,7 +63,7 @@ export async function verifyChatMessage(
         hits,
         followUp,
         runChat,
-        input.profile,
+        input.profile ? { profile: input.profile } : undefined,
       );
   const inference =
     verdict.label === 'unverifiable' && hits.length

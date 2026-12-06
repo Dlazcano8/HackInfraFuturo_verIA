@@ -9,7 +9,15 @@ const screenMaxTokens = 4096;
 const screenOptions: ChatOptions = { model: 'fast', maxTokens: screenMaxTokens, temperature: 0 };
 
 const classifyPrompt =
-  'Decidí si la oración es una afirmación factchecable: un hecho público comprobable, como una cifra, fecha, ley, cargo o resultado. Opiniones, saludos, preguntas y frases vagas no lo son. Devuelve solo JSON {"checkable": true} o {"checkable": false}.';
+  'Decidí si la oración es una afirmación factchecable: un hecho público comprobable, como una cifra, fecha, ley, cargo o resultado. También es factchecable afirmar o negar un dicho anterior, aunque esté en primera persona: «nunca he dicho», «yo dije», «no publiqué», «jamás tuiteé». Opiniones, saludos, preguntas y frases vagas no lo son. Devuelve solo JSON {"checkable": true} o {"checkable": false}.';
+
+const pastSpeechClaim =
+  /\b(?:nunca|jamas)\s+(?:he\s+)?(?:dicho|dije|publique|tuitee|afirme)\b|\bno\s+(?:he\s+)?(?:dicho|dije|publique|tuitee)\b|\b(?:yo\s+)?(?:he dicho|dije|publique|tuitee)\b/;
+
+export function claimsPastSpeech(text: string): boolean {
+  const folded = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  return pastSpeechClaim.test(folded);
+}
 
 const sourcePrompt =
   'La oración es una afirmación factchecable sobre Chile. Responde en una frase corta qué fuente debería contener el dato para verificarla. Elegí la más directa: ley, documento de ministerio, registro de cargo, sesión del Congreso, noticia, encuesta o wiki. Devuelve solo JSON {"source": "..."}.';
@@ -28,6 +36,7 @@ export async function classifySentence(
 ): Promise<boolean> {
   const sentence = text.trim();
   if (!sentence) return false;
+  if (claimsPastSpeech(sentence)) return true;
 
   const verdict = await runChat(
     [

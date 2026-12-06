@@ -1,3 +1,4 @@
+import type { SourceKind } from '@veria/shared';
 import { and, desc, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
 import { constitutionSourceIds } from './constitution-locators.js';
@@ -77,20 +78,25 @@ function evidenceColumns(score: ReturnType<typeof sql<number>>) {
   };
 }
 
+export type EvidenceScope = 'independent' | { socialBy: string };
+
 export async function findEvidence(
   db: Db,
   query: string,
   kbId: string,
   limit: number,
-  scope?: 'independent' | { socialBy: string },
+  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope },
 ) {
-  const sourceFilter =
+  const kindScope = filter?.kinds?.length ? inArray(sources.kind, [...filter.kinds]) : undefined;
+  const scope = filter?.scope;
+  const scoped =
     scope === 'independent'
       ? ne(sources.kind, 'social_post')
       : scope
         ? and(eq(sources.kind, 'social_post'), sql`${sources.metadata}->>'personId' = ${scope.socialBy}`)
         : undefined;
-  const pinnedIds = typeof scope === 'object' ? [] : constitutionSourceIds(query);
+  const sourceFilter = and(kindScope, scoped);
+  const pinnedIds = scope && typeof scope === 'object' ? [] : constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db
         .select(evidenceColumns(sql<number>`1`))
