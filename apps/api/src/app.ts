@@ -21,6 +21,10 @@ import {
   type SearchKbHit,
 } from '@veria/agents';
 import {
+  billEvidence,
+  readBills,
+  readBill,
+  storeBill,
   CHILE_NEWS_KB_ID,
   POLLS_KB_ID,
   findPersonPolls,
@@ -52,6 +56,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { createBillImporter, fetchLegislativeDocument } from '../../../scripts/ingest/bill-snapshot.mjs';
+import { confirmsBillTitle, mentionedBulletins, officialBillCandidates, storeMissingWebBill, summarizeWebBill } from './bill-web.js';
+import { registerBillRoutes } from './bill-routes.js';
 import { getDeployInfo } from './deploy-info.js';
 import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
 import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
@@ -808,6 +815,8 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     }
   });
 
+  registerBillRoutes(app, env.DATABASE_URL);
+
   app.get('/politicos/:id/publicaciones', async (req, reply) => {
     const params = politicoParamsSchema.safeParse(req.params);
     if (!params.success) return reply.status(400).send({ error: 'Identificador inválido.' });
@@ -870,7 +879,9 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
       return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
     }
     const firecrawlKey = env.FIRECRAWL_API_KEY;
-    const useWeb = allowWebSearch === true && Boolean(firecrawlKey);
+    const requested = mentionedBulletins(message);
+    const requestedBill = requested.length === 1 ? requested[0] : undefined;
+    const useWeb = allowWebSearch === true && Boolean(firecrawlKey || requestedBill);
     const { db, sql } = createDb(env.DATABASE_URL);
     try {
       const people = await db
@@ -919,6 +930,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             : {}),
         },
         async (query) => {
+          if (useWeb && requestedBill && !await readBill(db, requestedBill)) return [];
           const asked = `${message}\n${query}`;
           const wantsPatrimony = patrimonyQuestion.test(asked);
           const attendanceRank = wantsAttendanceData(asked)
@@ -930,12 +942,14 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
           const pollSearch = (ids: string[]) => wantsPolls && ids.length
             ? searchKb({ query: `${query} ${message}`, kbId: POLLS_KB_ID, personIds: ids, topK: 6 }, db)
             : [];
+          const wantsBills = /bolet[ií]n|\d{4,6}-\d{2}|proyecto|vot[oóe]|votaci[oó]n|legisl[ao]|moci[oó]n|ley del mono|tramitaci[oó]n/i.test(asked);
+          const retrieveBills = async (ids: string[]) => wantsBills ? billEvidence(await readBills(db), asked, ids) : [];
           if (!profile) {
             const speakerIds = personIdsNamed(asked, people);
             const subjects = wantsPatrimony ? politicianMentions(asked, roster).ids : [];
-            const named = wantsPolls ? politicianMentions(message, roster, previousPeople) : undefined;
+            const named = wantsPolls || wantsBills ? politicianMentions(message, roster, previousPeople) : undefined;
             const pollIds = named?.ids.length ? named.ids : named?.ambiguous.length ? [] : previousPeople;
-            const [statements, news, ownAttendance, patrimony, polls] = await Promise.all([
+            const [statements, news, ownAttendance, patrimony, polls, legislation] = await Promise.all([
               speakerIds.length ? loadStatements(db, { query, personIds: speakerIds }) : [],
               searchKb({ query, includeFirecrawl: true }, db),
               speakerIds.length && wantsAttendanceData(asked) && !attendanceRank.length
@@ -948,6 +962,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
                 : Promise.resolve([]),
               Promise.all(subjects.map((id) => findPatrimonyEvidence(db, query, id))),
               pollSearch(pollIds),
+              retrieveBills(pollIds),
             ]);
             const assembled = assembleChatEvidence({
               mode,
@@ -955,7 +970,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
                 ...ownAttendance.filter((hit): hit is NonNullable<typeof hit> => hit !== null),
                 ...statements,
               ],
-              news: [...polls, ...patrimony.flat(), ...news],
+              news: [...legislation, ...polls, ...patrimony.flat(), ...news],
             });
             // Rankings answer comparative questions; keep them ahead of generic news hits.
             return attendanceRank.length
@@ -976,7 +991,7 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
             ...previousPeople.filter((id) => queryIds.includes(id)),
           ]);
           const profiles = roster.filter((person) => speakerIds.has(person.id));
-          const [statements, posts, attendance, news, patrimony, polls] = await Promise.all([
+          const [statements, posts, attendance, news, patrimony, polls, legislation] = await Promise.all([
             loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
             Promise.all(profiles.map((person) => searchKb(
               { query, scope: { socialBy: person.id }, topK: 4 },
@@ -993,10 +1008,12 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
               ? Promise.all(profiles.map(({ id }) => findPatrimonyEvidence(db, query, id)))
               : [],
             pollSearch(mentions?.ids.length ? mentions.ids : [...speakerIds]),
+            retrieveBills(mentions?.ids.length ? mentions.ids : [...speakerIds]),
           ]);
           const assembled = assembleChatEvidence({
             mode,
             statements: [
+              ...legislation,
               ...patrimony.flat(),
               ...polls,
               ...profiles.map(profileEvidence),
@@ -1019,11 +1036,47 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
         useWeb
           ? {
               async search(claim) {
-                return searchOfficialEvidence(firecrawlKey!, claim, deps.fetch ?? fetch);
+                const fetcher = deps.fetch ?? fetch;
+                const ids = politicianMentions(claim.sentence, roster, knownPeople).ids;
+                const subjects = ids.length ? ids : profile ? [profile.id] : [];
+                const importBill = async (bulletin: string, confirmTitle = false) => {
+                  try {
+                    const deadline = AbortSignal.timeout(16_000);
+                    const bill = await storeMissingWebBill(bulletin, {
+                      find: (id) => readBill(db, id),
+                      load: async (id) => {
+                        const importer = await createBillImporter({
+                          fetchDocument: (url) => fetchLegislativeDocument(url, fetcher, deadline),
+                        });
+                        const snapshot = await importer.read(id);
+                        return importer.editorialIds.includes(id) ? snapshot : summarizeWebBill(snapshot);
+                      },
+                      save: (snapshot) => storeBill(db, snapshot),
+                    }, confirmTitle ? (snapshot) => confirmsBillTitle(snapshot, `${message} ${claim.sentence}`) : undefined);
+                    return bill ? billEvidence([bill], `${bulletin} ${message} ${claim.sentence}`, subjects) : [];
+                  } catch (error) {
+                    req.log.warn({ bulletin, message: formatError(error) }, 'chat: no se pudo cargar el proyecto desde la fuente oficial');
+                    return [];
+                  }
+                };
+
+                if (requestedBill) {
+                  const legislation = await importBill(requestedBill);
+                  if (legislation.length) return legislation;
+                }
+                if (!firecrawlKey) return [];
+                const external = await searchOfficialEvidence(firecrawlKey, claim, fetcher);
+                if (!requested.length && /\b(?:proyecto de ley|moci[oó]n|bolet[ií]n)\b/i.test(`${message} ${claim.sentence}`)) {
+                  const candidates = officialBillCandidates(external);
+                  if (candidates.length === 1) {
+                    return [...await importBill(candidates[0]!, true), ...external];
+                  }
+                }
+                return external;
               },
               async index(hits) {
                 try {
-                  await storeFirecrawlHits(db, hits, {
+                  await storeFirecrawlHits(db, hits.filter((hit) => hit.sourceId.startsWith('firecrawl-')), {
                     personId: profile?.id ?? personId,
                     speakerName: profile?.nombre,
                   });

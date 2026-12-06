@@ -5,6 +5,7 @@ const links: { to: string; label: string; end?: boolean }[] = [
   { to: '/demo', label: 'Demo' },
   { to: '/dev', label: 'Dev' },
   { to: '/politicos', label: 'Políticos' },
+  { to: '/proyectos', label: 'Proyectos de ley' },
   { to: '/chat', label: 'Chat' },
   { to: '/voz', label: 'Voz' },
   { to: '/redes', label: 'Redes' },

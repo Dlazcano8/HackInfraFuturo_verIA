@@ -1,0 +1,66 @@
+{
+  "16397-15": {
+    "summary": "Busca aumentar las sanciones por trasladar a menores de 12 años en el asiento delantero o por no usar un sistema de retención infantil. La medida afecta a quienes transportan a menores en vehículos.",
+    "asOf": "2026-12-02",
+    "status": "Artículo único aprobado en particular en la Cámara, en primer trámite",
+    "news": [
+      {
+        "title": "La Cámara vota el artículo único sobre retención infantil",
+        "date": "2026-12-02",
+        "url": "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=91820",
+        "summary": "El registro público de la sesión informa 134 votos a favor y uno en contra en la votación particular."
+      }
+    ]
+  },
+  "18189-14": {
+    "summary": "Busca ampliar el régimen excepcional de la Ley del Mono para regularizar viviendas de autoconstrucción y actualizar el plazo para acogerse al procedimiento.",
+    "asOf": "2026-12-01",
+    "status": "La Cámara aprobó las modificaciones del Senado en tercer trámite",
+    "timeline": [
+      {
+        "date": "2026-11-24",
+        "label": "El Senado aprobó en general y en particular con modificaciones",
+        "url": "https://tramitacion.senado.cl/appsenado/index.php?ac=ultimos_vistos&mo=tramitacion"
+      }
+    ],
+    "news": [
+      {
+        "title": "Nueva Ley del Mono avanza a su debate en particular",
+        "url": "https://www.senado.cl/comunicaciones/noticias/nueva-ley-del-mono-avanza-su-debate-en-particular",
+        "summary": "El Senado explicó el alcance de la prórroga debatida y las condiciones del procedimiento excepcional para regularizar viviendas."
+      }
+    ],
+    "statements": [
+      {
+        "title": "Intervención ante la Comisión de Vivienda",
+        "name": "Javier Muñoz Riquelme",
+        "date": "2026-06-03",
+        "personId": "08d3d3fb-85f3-5c2e-a038-a800ae9b8366",
+        "url": "https://www.camara.cl/verDoc.aspx?prmID=270139&prmTipo=DOCUMENTO_COMISIONSESIONACTA#page=13",
+        "summary": "El diputado explicó que la moción buscaba facilitar la regularización para familias que ampliaron sus viviendas con recursos de los retiros previsionales y que enfrentaban dificultades con el procedimiento."
+      }
+    ]
+  },
+  "18912-07": {
+    "summary": "Propone prohibir constitucionalmente los impuestos específicos a los combustibles de uso vehicular, derogar los gravámenes vigentes y terminar con el MEPCO.",
+    "asOf": "2026-11-25",
+    "status": "Ingresado y remitido a comisión. Sin votación nominal sobre el proyecto en el registro de la Cámara.",
+    "timeline": [
+      {
+        "date": "2026-11-25",
+        "label": "El proyecto fue informado en la cuenta de la Comisión de Constitución",
+        "url": "https://www.camara.cl/verDoc.aspx?prmID=286758&prmTipo=DOCUMENTO_COMISIONSESIONCUENTA#page=1"
+      }
+    ],
+    "statements": [
+      {
+        "title": "Solicitud sobre la comisión que estudiaría el proyecto",
+        "date": "2026-11-25",
+        "name": "Roberto Arroyo Muñoz",
+        "personId": "ce6fc534-2d0e-5dd5-a000-fd633cd2a1ce",
+        "url": "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=91732",
+        "summary": "El diputado solicitó radicar el boletín en la Comisión de Economía. La solicitud aborda dónde se estudia el proyecto."
+      }
+    ]
+  }
+}

@@ -23,3 +23,4 @@ export {
 } from './attendance.js';
 export { findPatrimonyEvidence, findPersonPatrimony, storePatrimonyDeclaration } from './patrimony.js';
 export { POLLS_KB_ID, findPersonPolls, storePollEdition } from './polls.js';
+export { billEvidence, profileBillVotes, readBill, readBills, readBillSummaries, storeBill } from './bills.js';

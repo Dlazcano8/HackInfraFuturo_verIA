@@ -61,3 +61,4 @@ export {
 } from './sentence-screen.js';
 export { patrimonyDeclarationSchema, type PatrimonyDeclaration } from './patrimony.js';
 export { POLL_SERIES, personPollSchema, pollEditionSchema, type PersonPoll, type PollEdition } from './polling.js';
+export { bulletinSchema, billSchema, billSummarySchema, billProfileVoteSchema, groupBillBallots, type Bill, type BillVote, type BillProfileVote } from './bills.js';
