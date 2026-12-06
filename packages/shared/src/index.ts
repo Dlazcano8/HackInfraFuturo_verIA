@@ -49,10 +49,13 @@ export {
   sentenceCheckSchema,
   sentenceScreenSchema,
   sentenceSourceSchema,
+  SPOKEN_FACTCHECK_STREAM,
+  spokenFactcheckEventSchema,
   spokenFactcheckSchema,
   type FactcheckKind,
   type SentenceCheck,
   type SentenceScreen,
   type SentenceSource,
   type SpokenFactcheck,
+  type SpokenFactcheckEvent,
 } from './sentence-screen.js';

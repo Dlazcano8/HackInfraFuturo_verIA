@@ -1,5 +1,5 @@
 import type { SourceKind } from '@veria/shared';
-import { and, desc, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, notInArray, or, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
 import { constitutionSourceIds } from './constitution-locators.js';
 import { kbs, sourceChunks, sources } from './schema.js';
@@ -85,7 +85,7 @@ export async function findEvidence(
   query: string,
   kbId: string,
   limit: number,
-  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope },
+  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope; includeFirecrawl?: boolean },
 ) {
   const kindScope = filter?.kinds?.length ? inArray(sources.kind, [...filter.kinds]) : undefined;
   const scope = filter?.scope;
@@ -95,7 +95,10 @@ export async function findEvidence(
       : scope
         ? and(eq(sources.kind, 'social_post'), sql`${sources.metadata}->>'personId' = ${scope.socialBy}`)
         : undefined;
-  const sourceFilter = and(kindScope, scoped);
+  const discovered = filter?.includeFirecrawl
+    ? sql`${sources.metadata}->>'ingestedBy' = 'firecrawl'`
+    : undefined;
+  const sourceFilter = and(or(kindScope, discovered), scoped);
   const pinnedIds = scope && typeof scope === 'object' ? [] : constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db

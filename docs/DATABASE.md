@@ -67,6 +67,14 @@ En la ficha, el widget oficial de X muestra la publicación original con las im�
 
 Tras aplicar las migraciones, configura `DATABASE_URL` y `VELUM_API_KEY` en `.env`. Ejecuta `pnpm news:ingest` para una pasada o `pnpm news:ingest --watch` para repetir cada 30 minutos mientras el proceso esté activo. Las pruebas del parser y de reingesta corren con `pnpm test:news`.
 
+### Respaldo web en Voz
+
+Configura `FIRECRAWL_API_KEY` en el entorno de la API para habilitar el respaldo web de `POST /sentences/factcheck`. Cuando la KB no alcanza, la API envía una consulta de texto a Firecrawl, limitada a fuentes oficiales chilenas, y extrae hasta dos páginas por afirmación con un presupuesto total de ocho segundos para la búsqueda y extracción. El juez contrasta esos fragmentos con la evidencia indexada. Un dicho anterior requiere evidencia atribuible a la persona y, si la evidencia no alcanza, el resultado es **No verificable**.
+
+Una fuente web citada en un veredicto respaldado se guarda con su URL, título, fecha de publicación si está disponible y el fragmento utilizado. Se escribe en `sources` y `source_chunks` de `kb-noticias-cl` con `metadata.ingestedBy = firecrawl` y la fecha de recuperación. El ID se deriva de la URL normalizada y del fragmento, de modo que repetir la ingesta no duplica la misma evidencia. Voz puede recuperar esos fragmentos aunque el clasificador haya seleccionado otro tipo de fuente.
+
+La pantalla de Voz solicita `application/x-ndjson` para recibir el estado **Buscando fuentes en la web…** y el resultado en la misma conexión. Los clientes que solicitan JSON reciben el resultado final.
+
 El piloto `pnpm kb:import:dipres` descarga los XML de la Ley de Presupuestos 2025 y 2026 y valida que ambos sean de presupuesto inicial. Extrae el campo `totalGastosCLP` del programa FONASA `16.02.01` en miles de pesos nominales, calcula la variación en código e indexa el comparativo con ambos enlaces. El importador solo necesita `DATABASE_URL`; Velum usa el fragmento indexado cuando responde a través de `/factcheck`. Repetir el comando conserva una sola fuente y actualiza su fragmento si cambian los datos.
 
 ```

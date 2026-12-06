@@ -6,6 +6,7 @@ import {
   parseSentencePlan,
   type SearchKbHit,
 } from '@veria/agents';
+import { SPOKEN_FACTCHECK_STREAM } from '@veria/shared';
 import { buildApp } from './app.js';
 import type { Env } from './env.js';
 
@@ -87,12 +88,18 @@ describe('factcheckSpokenSentence', () => {
           evidenceSourceIds: ['S1'],
         });
       },
+      undefined,
+      {
+        search: async () => assert.fail('a backed verdict must skip Firecrawl'),
+        index: async () => assert.fail('no web fragment to index'),
+      },
     );
     assert.deepEqual(seen, [['law']]);
     assert.equal(result.checkable, true);
     if (!result.checkable) return;
     assert.equal(result.score, 86);
     assert.equal(result.label, 'true');
+    assert.equal(result.webSearch, undefined);
     assert.deepEqual(result.sources, [
       {
         title: hit.title,
@@ -120,7 +127,7 @@ describe('factcheckSpokenSentence', () => {
     assert.equal(calls, 1);
     assert.equal(result.checkable, true);
     if (!result.checkable) return;
-    assert.equal(result.label, 'false');
+    assert.equal(result.label, 'unverifiable');
     assert.match(result.rationale, /declaraciones/);
     assert.deepEqual(result.sources, []);
   });
@@ -154,11 +161,16 @@ describe('factcheckSpokenSentence', () => {
         });
       },
       'Benjamín Israel Lorca Inzunza',
+      {
+        search: async () => assert.fail('el registro de asistencia debe evitar la búsqueda web'),
+        index: async () => assert.fail('no hay fragmentos externos'),
+      },
     );
     assert.deepEqual(seen, [['serve_record']]);
     assert.equal(result.checkable, true);
     if (!result.checkable) return;
     assert.equal(result.label, 'false');
+    assert.equal(result.webSearch, undefined);
     assert.match(result.rationale, /95/);
   });
 
@@ -175,7 +187,90 @@ describe('factcheckSpokenSentence', () => {
     assert.deepEqual(seen, [['statement', 'social_post']]);
     assert.equal(result.checkable, true);
     if (!result.checkable) return;
-    assert.equal(result.label, 'false');
+    assert.equal(result.label, 'unverifiable');
+  });
+
+  it('searches when the KB cannot verify a claim and only indexes cited web evidence', async () => {
+    const webHit = { ...hit, sourceId: 'web-vote', kind: 'chamber_session' as const };
+    const uncited = { ...webHit, sourceId: 'web-uncited' };
+    const indexed: string[] = [];
+    const response = await factcheckSpokenSentence(
+      'Se rechazó el proyecto de ley.',
+      async () => [hit],
+      async (messages) => {
+        if (messages[0]?.content.includes('factchecable')) {
+          return '{"checkable":true,"kinds":["law"]}';
+        }
+        return messages[1]?.content.includes('S2')
+          ? '{"label":"true","confidence":0.9,"rationale":"La sesión registra el rechazo.","evidenceSourceIds":["S2"]}'
+          : '{"label":"unverifiable","confidence":0,"rationale":"No hay votación en la KB.","evidenceSourceIds":[]}';
+      },
+      undefined,
+      {
+        search: async ({ sentence }) => {
+          assert.match(sentence, /rechazó/);
+          return [webHit, uncited];
+        },
+        index: async (hits) => { indexed.push(...hits.map(({ sourceId }) => sourceId)); },
+      },
+    );
+    assert.ok(response.checkable);
+    assert.equal(response.label, 'true');
+    assert.equal(response.webSearch, 'searched');
+    assert.deepEqual(indexed, ['web-vote']);
+  });
+
+  it('keeps a missing public remark unverifiable when the web search fails', async () => {
+    const result = await factcheckSpokenSentence(
+      'Yo nunca dije que iba a renunciar.',
+      async () => [],
+      async () => '{"checkable":true,"kinds":["statement"],"pastSpeech":true}',
+      'Persona de prueba',
+      {
+        search: async ({ speakerName }) => {
+          assert.equal(speakerName, 'Persona de prueba');
+          throw new Error('service timeout');
+        },
+        index: async () => assert.fail('no web fragment to index'),
+      },
+    );
+    assert.ok(result.checkable);
+    assert.equal(result.label, 'unverifiable');
+    assert.equal(result.webSearch, 'unavailable');
+    assert.deepEqual(result.sources, []);
+  });
+
+  it('does not index web results that leave the statement unverifiable', async () => {
+    const result = await factcheckSpokenSentence(
+      'La Cámara aprobó la propuesta.',
+      async () => [],
+      async (messages) => messages[0]?.content.includes('factchecable')
+        ? '{"checkable":true,"kinds":["chamber_session"]}'
+        : '{"label":"unverifiable","confidence":0,"rationale":"El documento no registra la votación.","evidenceSourceIds":["S1"]}',
+      undefined,
+      {
+        search: async () => [hit],
+        index: async () => assert.fail('an inconclusive fragment must not be indexed'),
+      },
+    );
+    assert.ok(result.checkable);
+    assert.equal(result.webSearch, 'searched');
+    assert.equal(result.label, 'unverifiable');
+  });
+
+  it('can reuse an official fragment with the same wording as the sentence', async () => {
+    const sentence = 'El proyecto de jornada fue aprobado por 100 votos.';
+    const indexed = { ...hit, content: `Acta oficial. ${sentence}`, kind: 'chamber_session' as const };
+    const result = await factcheckSpokenSentence(
+      sentence,
+      async () => [indexed],
+      async (messages) => messages[0]?.content.includes('factchecable')
+        ? '{"checkable":true,"kinds":["chamber_session"]}'
+        : '{"label":"true","confidence":0.9,"rationale":"El acta lo registra.","evidenceSourceIds":["S1"]}',
+    );
+    assert.ok(result.checkable);
+    assert.equal(result.label, 'true');
+    assert.equal(result.sources[0]?.kind, 'chamber_session');
   });
 
   it('drops the sentence just spoken and judges the denial against an earlier post', async () => {
@@ -227,6 +322,37 @@ describe('factcheckSpokenSentence', () => {
 });
 
 describe('POST /sentences/factcheck', () => {
+  it('streams the web progress and the final verdict in order', async () => {
+    const app = await buildApp(env, {
+      factcheckSpokenSentence: async (_text, _personId, onWebSearch) => {
+        onWebSearch?.();
+        return {
+          checkable: true,
+          kinds: ['law'],
+          label: 'unverifiable',
+          score: 0,
+          rationale: 'No hay respaldo suficiente.',
+          sources: [],
+          webSearch: 'searched',
+        };
+      },
+    });
+    try {
+      const res = await app.inject({
+        method: 'POST',
+        url: '/sentences/factcheck',
+        headers: { accept: SPOKEN_FACTCHECK_STREAM },
+        payload: { text: 'Esta ley ya está publicada.' },
+      });
+      assert.equal(res.statusCode, 200);
+      assert.match(res.headers['content-type'] ?? '', /application\/x-ndjson/);
+      const steps = res.body.trim().split('\n').map((line) => JSON.parse(line));
+      assert.deepEqual(steps.map(({ type }) => type), ['web_search', 'result']);
+      assert.equal(steps[1].result.label, 'unverifiable');
+    } finally {
+      await app.close();
+    }
+  });
   it('returns the verdict from the injected checker', async () => {
     const app = await buildApp(env, {
       factcheckSpokenSentence: async () => ({
