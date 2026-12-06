@@ -36,6 +36,10 @@ pnpm dev
 - API: http://localhost:3001/health  
 - Web: http://localhost:5173
 
+Para probar el **chat de verificación**, usa `LLM_PROVIDER=velum` y configura `VELUM_API_KEY` en `.env`. Ejecuta `pnpm kb:import:dipres` para cargar el ejemplo y abre [Chat de VerIA](http://localhost:5173/chat). Selecciona **Usar ejemplo de FONASA**, verifica la afirmación y pregunta de dónde sale el porcentaje. El chat conserva la última afirmación de la conversación abierta y muestra las fuentes citadas.
+
+Una pregunta como «¿Con ese aumento FONASA podrá financiar más prestaciones?» puede mostrar **Inferencia** debajo de **No verificable** si hay evidencia relacionada pero insuficiente. El chat identifica qué dato respalda la hipótesis y qué falta para comprobarla. Si no hay evidencia relevante, muestra el veredicto sin una inferencia.
+
 ## Scripts
 
 | Script | Qué hace |

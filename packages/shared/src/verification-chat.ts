@@ -1,0 +1,18 @@
+import { z } from 'zod';
+import { verdictLabelSchema } from './verdict.js';
+
+export const VERIFICATION_MESSAGE_LIMIT = 2000;
+export const verificationChatResponseSchema = z.object({
+  reply: z.string().min(1),
+  claim: z.string().min(1).nullable(),
+  verdict: verdictLabelSchema.nullable(),
+  inference: z
+    .object({
+      conclusion: z.string().min(1),
+      missingEvidence: z.string().min(1),
+    })
+    .optional(),
+  sources: z.array(z.object({ title: z.string(), url: z.string().url() })),
+});
+
+export type VerificationChatResponse = z.infer<typeof verificationChatResponseSchema>;

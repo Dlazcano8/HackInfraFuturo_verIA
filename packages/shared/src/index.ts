@@ -26,3 +26,9 @@ export {
   isProgramEmphasis,
   type ProgramEmphasis,
 } from './program-emphasis.js';
+
+export {
+  VERIFICATION_MESSAGE_LIMIT,
+  verificationChatResponseSchema,
+  type VerificationChatResponse,
+} from './verification-chat.js';
