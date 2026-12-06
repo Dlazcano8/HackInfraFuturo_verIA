@@ -33,3 +33,12 @@ export {
   verificationChatResponseSchema,
   type VerificationChatResponse,
 } from './verification-chat.js';
+
+export {
+  sentenceCheckSchema,
+  sentenceScreenSchema,
+  sentenceSourceSchema,
+  type SentenceCheck,
+  type SentenceScreen,
+  type SentenceSource,
+} from './sentence-screen.js';

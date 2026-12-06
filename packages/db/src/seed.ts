@@ -21,6 +21,7 @@ const SOURCE_KINDS = new Set<SourceKind>([
   'poll',
   'wiki',
   'social_post',
+  'statement',
 ]);
 
 const VERDICT_LABEL_SET = new Set<string>(VERDICT_LABELS);

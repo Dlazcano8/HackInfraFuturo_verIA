@@ -50,9 +50,12 @@ export async function verifyChatMessage(
       ? await inferFromEvidence(claim, hits, runChat)
       : null;
   const cited = new Set([...verdict.evidenceSourceIds, ...(inference?.sourceIds ?? [])]);
-  const sources = new Map<string, { title: string; url: string }>();
+  const sources = new Map<string, { title: string; url: string | null }>();
   for (const hit of hits) {
     if (!cited.has(hit.sourceId)) continue;
+    if (hit.kind === 'statement' && !sources.has(hit.sourceId)) {
+      sources.set(hit.sourceId, { title: hit.title, url: null });
+    }
     const references: unknown[] = Array.isArray(hit.references) ? hit.references : [];
     for (const reference of references) {
       if (!reference || typeof reference !== 'object' || !('url' in reference)) continue;
