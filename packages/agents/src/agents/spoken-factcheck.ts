@@ -140,7 +140,7 @@ export async function factcheckSpokenSentence(
     hits,
     undefined,
     runChat,
-    spokenGuidance,
+    { guidance: spokenGuidance },
   );
   if (plan.pastSpeech && verdict.label === 'unverifiable') {
     return spokenFactcheckSchema.parse({

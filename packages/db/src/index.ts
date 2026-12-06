@@ -2,7 +2,7 @@ export { createDb, type Db } from './client.js';
 export { runMigrations } from './migrate.js';
 export { seedIfEmpty, ensureMigratedAndSeeded } from './seed.js';
 export { constitutionSourceIds } from './constitution-locators.js';
-export { CHILE_NEWS_KB_ID, findEvidence, hasNews, storeChileSource, storeNews } from './news.js';
+export { CHILE_NEWS_KB_ID, findEvidence, hasNews, storeChileSource, storeNews, type EvidenceScope } from './news.js';
 export {
   DECLARATIONS_KB_ID,
   findStatements,

@@ -156,7 +156,9 @@ KB propia: `kb-declaraciones`. No se mezcla con `kb-noticias-cl`.
 
 Cada clic en **Guardar declaración** inserta una `source` nueva (no pisa la anterior). `body` es la transcripción de las oraciones ya cerradas. `metadata` guarda `personId`, `nombre` y `cargo`. `authority_tier` es 2: se puede citar y usar como evidencia, por debajo de una ley.
 
-`POST /declarations` con `{ personId, nombre, cargo, sentences }`. El chat del político (`mode: politico` y `personId`, también `/chat?personId=`) pone esas declaraciones antes que las noticias. El chat general solo las recupera si la pregunta nombra a la persona.
+`POST /declarations` recibe `{ personId, nombre, cargo, sentences }`. El chat general solo recupera declaraciones si la pregunta nombra a la persona.
+
+El chat de cada perfil aparece debajo de las publicaciones de X en `/politicos/<UUID>#chat`. Los enlaces anteriores con `/chat?personId=<UUID>` redirigen al perfil. El chat llama a `POST /chat` con `mode: politico`, el UUID del perfil, el mensaje y la pregunta anterior si existe. Usa la nómina chilena, las declaraciones y las publicaciones de X del perfil y de las personas de la nómina identificadas en la conversación. Las declaraciones y publicaciones se filtran por `metadata.personId`. Para verificar hechos, se consulta además la KB chilena sin las publicaciones de X. El agente puede presentar una inferencia condicional con referencias y el dato que falta para confirmarla. Las menciones se resuelven por la nómina sin consultar la tabla `relations`.
 
 ---
 

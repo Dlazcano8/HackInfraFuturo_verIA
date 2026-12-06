@@ -1,5 +1,5 @@
 import type { SourceKind } from '@veria/shared';
-import { and, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
 import type { Db } from './client.js';
 import { constitutionSourceIds } from './constitution-locators.js';
 import { kbs, sourceChunks, sources } from './schema.js';
@@ -78,21 +78,31 @@ function evidenceColumns(score: ReturnType<typeof sql<number>>) {
   };
 }
 
+export type EvidenceScope = 'independent' | { socialBy: string };
+
 export async function findEvidence(
   db: Db,
   query: string,
   kbId: string,
   limit: number,
-  kinds?: readonly SourceKind[],
+  filter?: { kinds?: readonly SourceKind[]; scope?: EvidenceScope },
 ) {
-  const kindScope = kinds?.length ? inArray(sources.kind, [...kinds]) : undefined;
-  const pinnedIds = constitutionSourceIds(query);
+  const kindScope = filter?.kinds?.length ? inArray(sources.kind, [...filter.kinds]) : undefined;
+  const scope = filter?.scope;
+  const scoped =
+    scope === 'independent'
+      ? ne(sources.kind, 'social_post')
+      : scope
+        ? and(eq(sources.kind, 'social_post'), sql`${sources.metadata}->>'personId' = ${scope.socialBy}`)
+        : undefined;
+  const sourceFilter = and(kindScope, scoped);
+  const pinnedIds = scope && typeof scope === 'object' ? [] : constitutionSourceIds(query);
   const pinned = pinnedIds.length
     ? await db
         .select(evidenceColumns(sql<number>`1`))
         .from(sourceChunks)
         .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
-        .where(and(eq(sources.kbId, kbId), kindScope, inArray(sources.id, pinnedIds)))
+        .where(and(eq(sources.kbId, kbId), sourceFilter, inArray(sources.id, pinnedIds)))
     : [];
   const pinnedById = new Map(pinned.map((hit) => [hit.sourceId, hit]));
   const leading = pinnedIds.flatMap((id) => {
@@ -103,19 +113,20 @@ export async function findEvidence(
   if (!words.length || leading.length >= limit) return leading;
   const terms = sql`to_tsquery('spanish', ${words.join(' | ')})`;
   const document = sql`to_tsvector('spanish', ${sourceChunks.content} || ' ' || ${sources.title})`;
+  const score = sql<number>`ts_rank(${document}, (${terms}))`;
   const ranked = await db
-    .select(evidenceColumns(sql<number>`ts_rank(${document}, (${terms}))`))
+    .select(evidenceColumns(score))
     .from(sourceChunks)
     .innerJoin(sources, eq(sourceChunks.sourceId, sources.id))
     .where(
       and(
         eq(sources.kbId, kbId),
-        kindScope,
+        sourceFilter,
         sql`${document} @@ (${terms})`,
         pinnedIds.length ? notInArray(sources.id, pinnedIds) : undefined,
       ),
     )
-    .orderBy(desc(sql`ts_rank(${document}, (${terms}))`), sourceChunks.id)
+    .orderBy(desc(score), sourceChunks.id)
     .limit(limit - leading.length);
   return [...leading, ...ranked];
 }

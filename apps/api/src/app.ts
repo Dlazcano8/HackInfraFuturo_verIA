@@ -22,12 +22,14 @@ import {
   findStatements,
   kbs,
   mergeHits,
+  parties,
   persons,
   readCuratedXPosts,
   recentStatements,
   sanityCounters,
   saveDeclaration,
   sources,
+  terms,
 } from '@veria/db';
 import type { FactcheckKind, Persona, SentenceScreen, SpokenFactcheck } from '@veria/shared';
 import { personaSchema, VERIFICATION_MESSAGE_LIMIT } from '@veria/shared';
@@ -43,6 +45,7 @@ import { fetchFileTableRows, listFileTableTotals } from './dev-files.js';
 import { fetchDevTableRows, listDevTableTotals, parseDevTableName } from './dev-tables.js';
 import type { Env } from './env.js';
 import { formatError } from './errors.js';
+import { politicianMentions, profileEvidence } from './politician-chat.js';
 import { elevenLabsApiKey, requestSttToken } from './stt.js';
 
 export type AppDeps = {
@@ -613,26 +616,90 @@ export async function buildApp(env: Env, deps: AppDeps = {}): Promise<FastifyIns
     }
 
     const { message, mode, personId, previousClaim } = body.data;
+    if (mode === 'politico' && !personId) {
+      return reply.status(400).send({ error: 'Selecciona un perfil para iniciar el chat.' });
+    }
     if (!env.DATABASE_URL) {
       return reply.status(503).send({ error: 'La base de evidencia no está disponible.' });
     }
     const { db, sql } = createDb(env.DATABASE_URL);
     try {
-      const people = await db.select({ id: persons.id, nombre: persons.nombre }).from(persons);
+      const people = await db
+        .select({
+          id: persons.id,
+          nombre: persons.nombre,
+          externalIds: persons.externalIds,
+          party: parties.nombre,
+          offices: dsql<string | null>`(
+            select string_agg(distinct ${terms.cargo}, ' · ' order by ${terms.cargo})
+            from ${terms} where ${terms.personId} = ${persons.id}
+          )`,
+        })
+        .from(persons)
+        .leftJoin(parties, eq(parties.abbreviation, dsql<string>`${persons.externalIds}->>'partido'`));
+      const roster = people.filter((person) => person.externalIds?.pais === 'CL');
+      const profile = mode === 'politico' ? roster.find((person) => person.id === personId) : undefined;
+      if (mode === 'politico' && !profile) {
+        return reply.status(404).send({ error: 'No encontramos ese perfil en la nómina.' });
+      }
+      const previousPeople = profile && previousClaim ? politicianMentions(previousClaim, roster).ids : [];
+      const knownPeople = profile ? [...new Set([profile.id, ...previousPeople])] : [];
+      const mentions = profile ? politicianMentions(message, roster, knownPeople) : undefined;
+      if (mentions?.ambiguous.length) {
+        const { text, ids } = mentions.ambiguous[0]!;
+        const names = roster.filter((person) => ids.includes(person.id)).map((person) => person.nombre);
+        return reply.send({
+          mode,
+          personId,
+          reply: `¿A quién te refieres con «${text}»? En la nómina aparecen ${new Intl.ListFormat('es-CL', { type: 'disjunction' }).format(names)}.`,
+          claim: null,
+          verdict: null,
+          sources: [],
+        });
+      }
+      const candidates = [...new Set([...(mentions?.ids ?? []), ...previousPeople])];
       const answer = await verifyChatMessage(
-        { message, ...(previousClaim ? { previousClaim } : {}) },
+        {
+          message,
+          ...(previousClaim ? { previousClaim } : {}),
+          ...(profile
+            ? {
+                profile: profile.nombre,
+                namedPeople: roster.filter((person) => candidates.includes(person.id)).map((person) => person.nombre),
+              }
+            : {}),
+        },
         async (query) => {
-          const speakerIds =
-            mode === 'politico' && personId ? [personId] : personIdsNamed(`${message}\n${query}`, people);
-          const statements = speakerIds.length
-            ? await loadStatements(db, {
-                query,
-                personIds: speakerIds,
-                recentPersonId: mode === 'politico' ? personId : undefined,
-              })
-            : [];
-          const news = await searchKb({ query }, db);
-          return assembleChatEvidence({ mode, statements, news });
+          if (!profile) {
+            const speakerIds = personIdsNamed(`${message}\n${query}`, people);
+            const [statements, news] = await Promise.all([
+              speakerIds.length ? loadStatements(db, { query, personIds: speakerIds }) : [],
+              searchKb({ query }, db),
+            ]);
+            return assembleChatEvidence({ mode, statements, news });
+          }
+
+          // A reformulated query can keep an earlier subject, but cannot introduce new speakers.
+          const queryIds = politicianMentions(query, roster, knownPeople).ids;
+          const speakerIds = new Set([
+            profile.id,
+            ...(mentions?.ids ?? []),
+            ...previousPeople.filter((id) => queryIds.includes(id)),
+          ]);
+          const profiles = roster.filter((person) => speakerIds.has(person.id));
+          const [statements, posts, news] = await Promise.all([
+            loadStatements(db, { query, personIds: [...speakerIds], recentPersonId: profile.id }),
+            Promise.all(profiles.map((person) => searchKb(
+              { query, scope: { socialBy: person.id }, topK: 4 },
+              db,
+            ))),
+            searchKb({ query, scope: 'independent' }, db),
+          ]);
+          return assembleChatEvidence({
+            mode,
+            statements: [...profiles.map(profileEvidence), ...statements, ...posts.flat()],
+            news,
+          });
         },
       );
       return reply.send({ mode, personId: personId ?? null, ...answer });

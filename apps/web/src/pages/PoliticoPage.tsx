@@ -1,6 +1,7 @@
 import { curatedXPostSchema, type CuratedXPost } from '@veria/shared';
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { ChatConversation } from '../components/ChatConversation';
 import { usePoliticosMode } from '../politicos/Diagram';
 import { formatDay, loadRoster, type Politician } from '../politicos/model';
 import { XPostCard } from '../politicos/XPostCard';
@@ -40,13 +41,36 @@ export function PoliticoPage() {
           Esa persona no está en la nómina del 5 de diciembre de 2026.
         </p>
       ) : null}
-      {person ? <Profile person={person} /> : null}
+      {person ? <Profile key={person.id} person={person} /> : null}
     </section>
   );
 }
 
 function Profile({ person }: { person: Politician }) {
   const [broken, setBroken] = useState(false);
+  const { hash } = useLocation();
+  const chatRef = useRef<HTMLElement>(null);
+  const publicationsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (hash !== '#chat' || !publicationsRef.current) return;
+    const scrollToChat = () => chatRef.current?.scrollIntoView();
+    scrollToChat();
+
+    // Loading the X embeds can move the anchor after the first scroll.
+    const observer = new ResizeObserver(scrollToChat);
+    observer.observe(publicationsRef.current);
+    const input = new AbortController();
+    const stopFollowing = () => {
+      observer.disconnect();
+      input.abort();
+    };
+    for (const event of ['wheel', 'pointerdown', 'keydown']) {
+      window.addEventListener(event, stopFollowing, { passive: true, signal: input.signal });
+    }
+    return stopFollowing;
+  }, [hash]);
+
   const facts = [
     person.nacimiento ? ['Nacimiento', formatDay(person.nacimiento)] : null,
     person.sexo ? ['Sexo', person.sexo] : null,
@@ -99,7 +123,16 @@ function Profile({ person }: { person: Politician }) {
             </a>
           </p>
         ) : null}
-        <XPublications personId={person.id} />
+        <p className="profile-link">
+          <Link to="#chat">Ir al chat</Link>
+        </p>
+        <div ref={publicationsRef}>
+          <XPublications personId={person.id} />
+        </div>
+        <section className="profile-chat" id="chat" ref={chatRef} aria-labelledby="profile-chat-title">
+          <h2 id="profile-chat-title">Chat</h2>
+          <ChatConversation personId={person.id} />
+        </section>
       </div>
     </article>
   );
