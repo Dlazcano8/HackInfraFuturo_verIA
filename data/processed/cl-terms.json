@@ -1,0 +1,2055 @@
+[
+  {
+    "id": "term-cl-dip-1009",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e49b56f0-2244-50cb-9a32-0b1b0410bbda"
+  },
+  {
+    "id": "term-cl-dip-1012",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "14ab259e-783d-5019-acbd-5cc3a8e3ebcf"
+  },
+  {
+    "id": "term-cl-dip-1013",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8cf54ba7-d0c2-51a7-9b6c-ca2edd295177"
+  },
+  {
+    "id": "term-cl-dip-1015",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "2b705ff7-24df-5553-8928-aebe4150d05c"
+  },
+  {
+    "id": "term-cl-dip-1017",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "c79f22be-78e8-598e-b052-7cfef99921fb"
+  },
+  {
+    "id": "term-cl-dip-1021",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "c9066f7e-b925-57cc-9f75-6a4a7c429240"
+  },
+  {
+    "id": "term-cl-dip-1025",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "bc414852-cfd1-5814-b088-c91edcb645d8"
+  },
+  {
+    "id": "term-cl-dip-1028",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5c26d8ec-8602-5782-8676-0e62589f19d8"
+  },
+  {
+    "id": "term-cl-dip-1038",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a671dd88-c658-50c7-b1c7-7a8d0b7d7515"
+  },
+  {
+    "id": "term-cl-dip-1039",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "be621928-9c84-558c-a500-d1bd92057141"
+  },
+  {
+    "id": "term-cl-dip-1044",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5dde9484-0f7e-55aa-a952-c53733942141"
+  },
+  {
+    "id": "term-cl-dip-1054",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pcch",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "d8f13512-bd26-52b2-8b34-dc8249844f46"
+  },
+  {
+    "id": "term-cl-dip-1056",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "447148f6-f586-51f2-9125-f3341a399397"
+  },
+  {
+    "id": "term-cl-dip-1059",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "64fac356-8786-5210-aa42-87ca11d2d0c4"
+  },
+  {
+    "id": "term-cl-dip-1060",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7bf450ea-6e5d-5c48-bf64-74a676be1add"
+  },
+  {
+    "id": "term-cl-dip-1061",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ppd",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a77b1393-66e1-5381-9fd6-529f1cba1946"
+  },
+  {
+    "id": "term-cl-dip-1062",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dem",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f7f0c8ad-b783-5b91-8ef2-900a019c2b2d"
+  },
+  {
+    "id": "term-cl-dip-1065",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "bd986397-909b-502f-8fa9-b9404956a611"
+  },
+  {
+    "id": "term-cl-dip-1073",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "51bd32f2-f873-5c87-a54f-39cd5d3d6f92"
+  },
+  {
+    "id": "term-cl-dip-1074",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "9c0bb521-513f-5c9a-8c8d-e3b291c60d16"
+  },
+  {
+    "id": "term-cl-dip-1075",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f67407ab-b77b-5937-a170-e9918b8c2380"
+  },
+  {
+    "id": "term-cl-dip-1077",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ppd",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "0aedfbf1-90cd-5721-b987-0902f98bcb00"
+  },
+  {
+    "id": "term-cl-dip-1082",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "2e6e0244-6ee9-596e-8bbf-e89122099faf"
+  },
+  {
+    "id": "term-cl-dip-1086",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a7b5f096-a362-5c37-aef9-e48ab78c0c1b"
+  },
+  {
+    "id": "term-cl-dip-1087",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b068f42e-5d41-5540-ad2f-ade057bfd1f3"
+  },
+  {
+    "id": "term-cl-dip-1099",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "fbc84a6a-e3f8-5dfd-b0bd-3e9a32b316b1"
+  },
+  {
+    "id": "term-cl-dip-1100",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "bf947cff-b213-54f9-a767-59fa09309d9d"
+  },
+  {
+    "id": "term-cl-dip-1102",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ce6fc534-2d0e-5dd5-a000-fd633cd2a1ce"
+  },
+  {
+    "id": "term-cl-dip-1104",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "9a780bb4-4b3a-5be8-a9ac-3c481a1f0c5f"
+  },
+  {
+    "id": "term-cl-dip-1105",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6288c901-92ae-5667-9f08-e43f736df04a"
+  },
+  {
+    "id": "term-cl-dip-1107",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ddedabd4-30db-58d1-a1c7-07b626721077"
+  },
+  {
+    "id": "term-cl-dip-1108",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "050387fd-6092-5b31-9f8a-9d08b07a31bd"
+  },
+  {
+    "id": "term-cl-dip-1110",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a6c80503-c274-5198-a4d5-c02b20afa6ff"
+  },
+  {
+    "id": "term-cl-dip-1114",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "dfe6c357-8225-5cd2-902b-609f3f965892"
+  },
+  {
+    "id": "term-cl-dip-1116",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a6ba4944-8dd4-58d0-b9dc-bacc39ec3c57"
+  },
+  {
+    "id": "term-cl-dip-1117",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3a76e2bf-2259-5e6a-9e5a-8b206b4c9833"
+  },
+  {
+    "id": "term-cl-dip-1119",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pcch",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "0419b65e-d072-52cd-b544-d51c9a9aed48"
+  },
+  {
+    "id": "term-cl-dip-1122",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7bdb4110-e25c-512f-b69c-f5717cea2b4a"
+  },
+  {
+    "id": "term-cl-dip-1127",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e2d5209f-5415-5141-ad22-47938dfa9c5d"
+  },
+  {
+    "id": "term-cl-dip-1128",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pah",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "76f94ed7-3788-5ff2-8931-bd6d5d37bd52"
+  },
+  {
+    "id": "term-cl-dip-1131",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ed49ab3c-0538-5696-a727-f2f03add3bbf"
+  },
+  {
+    "id": "term-cl-dip-1132",
+    "organ_id": "organ-camara",
+    "party_id": "partido-evop",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8e143619-e05e-5a22-a246-cdcfb2a1357e"
+  },
+  {
+    "id": "term-cl-dip-1133",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "9b2fbca9-b408-55d9-a71a-e47f9cad9064"
+  },
+  {
+    "id": "term-cl-dip-1140",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "d62cdc4e-f053-5a45-a71f-c83272be9887"
+  },
+  {
+    "id": "term-cl-dip-1141",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ebd2ffc0-f163-5cf5-87cf-2e49b89d5d9b"
+  },
+  {
+    "id": "term-cl-dip-1142",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "c7dfff3d-747b-5eb4-9a4c-d7b868f3e141"
+  },
+  {
+    "id": "term-cl-dip-1143",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "df1b43c3-f05d-5778-8446-6a50e20ba8cd"
+  },
+  {
+    "id": "term-cl-dip-1146",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "92815eed-c1c2-5cbe-93d7-350a85f99018"
+  },
+  {
+    "id": "term-cl-dip-1148",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f89a338f-a62d-52ae-a2ea-bd5e39ed547a"
+  },
+  {
+    "id": "term-cl-dip-1150",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8da9d818-16a3-59e8-af8f-86060cb9ee6f"
+  },
+  {
+    "id": "term-cl-dip-1152",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7609982f-06e9-57fa-9d76-80117df5e889"
+  },
+  {
+    "id": "term-cl-dip-1153",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "42ff7bf3-5630-5811-92a9-263c4c23b0f6"
+  },
+  {
+    "id": "term-cl-dip-1157",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "fcbf2070-e1d6-59d9-b5fa-905563dbd434"
+  },
+  {
+    "id": "term-cl-dip-1159",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "abcd967f-1271-539a-8236-ba54364eb481"
+  },
+  {
+    "id": "term-cl-dip-1165",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "672c0819-ddcd-5c17-8947-3662f54eba7e"
+  },
+  {
+    "id": "term-cl-dip-1166",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "0958fff3-c128-53ad-b8ae-34af9b56150b"
+  },
+  {
+    "id": "term-cl-dip-1170",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "86b5dc7d-5244-5b79-a2e3-d0d72cd3374e"
+  },
+  {
+    "id": "term-cl-dip-1171",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "d15733b4-aeb8-59cb-a301-0c46d3e5586b"
+  },
+  {
+    "id": "term-cl-dip-1172",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3442ea4c-2b66-5f11-b279-a574685f4fc2"
+  },
+  {
+    "id": "term-cl-dip-1173",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "4f8beeca-57c9-5156-8859-2c1cbd9e0db2"
+  },
+  {
+    "id": "term-cl-dip-1174",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "fb318cfe-a458-59e1-865e-688e9736488b"
+  },
+  {
+    "id": "term-cl-dip-1175",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "603eb249-7699-5e57-99f2-c4e5cd911ef8"
+  },
+  {
+    "id": "term-cl-dip-1176",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6883a3ff-ea99-5878-81f9-c66704f92e8d"
+  },
+  {
+    "id": "term-cl-dip-1177",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8fdb06e5-0017-5098-8f9a-0d85a6009246"
+  },
+  {
+    "id": "term-cl-dip-1178",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3843e265-aea3-52d8-ac3f-20de110352d3"
+  },
+  {
+    "id": "term-cl-dip-1180",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ebf63184-da1b-5c36-a523-748ce1d96986"
+  },
+  {
+    "id": "term-cl-dip-1181",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b76c193f-24c0-50cf-8171-19e195e5e9ba"
+  },
+  {
+    "id": "term-cl-dip-1182",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b15823e6-8fd0-53b5-8c01-b37df0828941"
+  },
+  {
+    "id": "term-cl-dip-1183",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f4680f3e-e7d4-57d8-8ff2-139166afd6c6"
+  },
+  {
+    "id": "term-cl-dip-1184",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7afcefdb-11f8-56b5-ab06-b8c1aa63d1cc"
+  },
+  {
+    "id": "term-cl-dip-1186",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "261a303c-03a5-5eee-aac2-b29742f7fd37"
+  },
+  {
+    "id": "term-cl-dip-1187",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f8c54b04-784a-55fb-a2c9-aabaee8c63fe"
+  },
+  {
+    "id": "term-cl-dip-1188",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "05026015-9eee-54e9-96cc-4093e285afd0"
+  },
+  {
+    "id": "term-cl-dip-1189",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "adb31068-2938-5dc7-8116-19f2b658bb61"
+  },
+  {
+    "id": "term-cl-dip-1190",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "4dfeae70-caa9-5ed2-9221-4b021df1d153"
+  },
+  {
+    "id": "term-cl-dip-1191",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7804dc17-939d-5760-bdf9-61000a7a244e"
+  },
+  {
+    "id": "term-cl-dip-1192",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "1bd8e4f0-8be4-5466-80dd-75a6034e3460"
+  },
+  {
+    "id": "term-cl-dip-1193",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e19f7c02-31bf-5a37-9dc6-51b9c9f11bdd"
+  },
+  {
+    "id": "term-cl-dip-1194",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ef9ef083-58fd-5a87-a22c-dd5e85b46f25"
+  },
+  {
+    "id": "term-cl-dip-1195",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "267878e5-bd42-59f2-8f54-193cd2721b1a"
+  },
+  {
+    "id": "term-cl-dip-1196",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7ac9bca1-e38b-5a50-9e3d-59eac4414e8a"
+  },
+  {
+    "id": "term-cl-dip-1197",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ab0a8c86-2fae-506d-9f55-69c8ac405c0d"
+  },
+  {
+    "id": "term-cl-dip-1198",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "0f5fbae5-2f17-5e88-9233-f9ed5fec0643"
+  },
+  {
+    "id": "term-cl-dip-1199",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "84429415-f475-5ee6-8749-27ff5f2be81c"
+  },
+  {
+    "id": "term-cl-dip-1200",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "9865c629-2af2-5863-8cda-635ffaaf713b"
+  },
+  {
+    "id": "term-cl-dip-1201",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5e484b83-65d9-534f-8c00-bbee687f6699"
+  },
+  {
+    "id": "term-cl-dip-1202",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "c1539860-c457-5163-99fa-0d51a5157f2f"
+  },
+  {
+    "id": "term-cl-dip-1203",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "9e4c7719-51fe-50be-ab43-21aa45b9c0b5"
+  },
+  {
+    "id": "term-cl-dip-1204",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8d06f8a5-7cdc-5f2f-8c99-51ffad6d5f2a"
+  },
+  {
+    "id": "term-cl-dip-1205",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ppd",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ea85ce16-545a-57fb-842e-7d94dd96624b"
+  },
+  {
+    "id": "term-cl-dip-1206",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "18251f25-9b35-51c1-8b13-bfc306c44694"
+  },
+  {
+    "id": "term-cl-dip-1207",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "36f997f8-4429-54ef-a9e7-b4c1eb7317e6"
+  },
+  {
+    "id": "term-cl-dip-1208",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "60855d93-7752-54cf-b60f-3b537663fede"
+  },
+  {
+    "id": "term-cl-dip-1209",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "03fd2540-d482-50dc-b1b8-091f469cfc63"
+  },
+  {
+    "id": "term-cl-dip-1210",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "0d6d9441-3ce4-57d4-b09b-b358ee5c300e"
+  },
+  {
+    "id": "term-cl-dip-1211",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "794d465d-1b6f-5200-b9c9-bc45514e1f48"
+  },
+  {
+    "id": "term-cl-dip-1212",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a04d7410-7dff-59ad-80b1-6a506fdb833b"
+  },
+  {
+    "id": "term-cl-dip-1213",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "bdb8ba7c-f40d-5369-9aa8-49521002f5ea"
+  },
+  {
+    "id": "term-cl-dip-1214",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8a9e6607-aad5-5d62-90c8-eb192984fb55"
+  },
+  {
+    "id": "term-cl-dip-1215",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "df4db198-042f-55fd-8acc-c19b8a43a91d"
+  },
+  {
+    "id": "term-cl-dip-1216",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "7b84037e-f78c-5fd8-a67e-3e5885ef7942"
+  },
+  {
+    "id": "term-cl-dip-1217",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3fe33a69-132d-569d-8306-fb68a6d907c4"
+  },
+  {
+    "id": "term-cl-dip-1218",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "2cc0d3a5-5aa2-536f-8665-283416c2977a"
+  },
+  {
+    "id": "term-cl-dip-1219",
+    "organ_id": "organ-camara",
+    "party_id": "partido-evop",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5553b422-7273-5909-82eb-7463d7dcf5cf"
+  },
+  {
+    "id": "term-cl-dip-1220",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "24e13c7f-f868-5602-a58c-4d8b84278728"
+  },
+  {
+    "id": "term-cl-dip-1221",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b7caa8d7-edc4-548f-be6d-81f7c67aeb2b"
+  },
+  {
+    "id": "term-cl-dip-1222",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "340c84cf-b784-5450-8f3e-8e3788b9a9f9"
+  },
+  {
+    "id": "term-cl-dip-1223",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "1c137118-3c1c-53df-93d2-d0d66df74270"
+  },
+  {
+    "id": "term-cl-dip-1224",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8c708f8f-15c9-5e25-9586-0c3ab0570fb4"
+  },
+  {
+    "id": "term-cl-dip-1225",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e43cf2a3-148f-5d63-bfa7-1549145f04b7"
+  },
+  {
+    "id": "term-cl-dip-1226",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "dac4876e-1d78-5cb9-8c76-4e158ef2f360"
+  },
+  {
+    "id": "term-cl-dip-1227",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5a0dd825-6a23-5df4-81ce-e82a0849f39a"
+  },
+  {
+    "id": "term-cl-dip-1228",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "f189bd71-1da8-52ae-8c6b-d83c3659a0d0"
+  },
+  {
+    "id": "term-cl-dip-1229",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "08d3d3fb-85f3-5c2e-a038-a800ae9b8366"
+  },
+  {
+    "id": "term-cl-dip-1230",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8d9c022b-f4f7-5a10-bf87-bc9bbe78f872"
+  },
+  {
+    "id": "term-cl-dip-1231",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e2a8b62f-fcba-5d36-905d-59b88eaed7fe"
+  },
+  {
+    "id": "term-cl-dip-1232",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ff99b959-4af0-5df1-8786-722b8574a8ba"
+  },
+  {
+    "id": "term-cl-dip-1233",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "4fc93042-551a-58b9-9647-0cb136f2bb26"
+  },
+  {
+    "id": "term-cl-dip-1234",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8d92c7b0-b10a-5dae-b3f8-319cb142719b"
+  },
+  {
+    "id": "term-cl-dip-1235",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "d7eac1a5-7fc9-5f49-8b82-a417c06635e0"
+  },
+  {
+    "id": "term-cl-dip-1236",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "de5c6f41-2a0c-5bcf-80d8-da0f3adc8d5c"
+  },
+  {
+    "id": "term-cl-dip-1237",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b3d42c5b-bafe-5773-8e01-2d52cf81d3d4"
+  },
+  {
+    "id": "term-cl-dip-1238",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "67f9e535-94f8-54dc-8c90-38825d5f6b99"
+  },
+  {
+    "id": "term-cl-dip-1239",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6e24c9db-5909-5c28-9f89-bde94e2db5cc"
+  },
+  {
+    "id": "term-cl-dip-1240",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "89394315-8e57-5d2f-a8e5-98aecdaba038"
+  },
+  {
+    "id": "term-cl-dip-1241",
+    "organ_id": "organ-camara",
+    "party_id": "partido-dc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "45eccf23-3747-59b9-9285-399d8a1c84cb"
+  },
+  {
+    "id": "term-cl-dip-1242",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "1f8ed3ae-3fd6-5dff-9b88-e69fcb3bc996"
+  },
+  {
+    "id": "term-cl-dip-1243",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "40e1f54e-dbb6-58bc-abe1-6f0a6792ad02"
+  },
+  {
+    "id": "term-cl-dip-1244",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "32ec802b-b6ce-5b7f-bc57-83f0d72a8bc9"
+  },
+  {
+    "id": "term-cl-dip-1245",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ba1d2a90-8601-530f-b1ef-5d2676c51477"
+  },
+  {
+    "id": "term-cl-dip-1246",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "fb3e946b-c890-56c9-8472-74dd8764214f"
+  },
+  {
+    "id": "term-cl-dip-1247",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ca2db4c7-791a-51c2-b84b-57c273391499"
+  },
+  {
+    "id": "term-cl-dip-1248",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "e56a6e36-c316-5dbf-ade1-d121c8274d3f"
+  },
+  {
+    "id": "term-cl-dip-1249",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5fdf1bff-b58a-5ded-83da-9d8bbc59f8bf"
+  },
+  {
+    "id": "term-cl-dip-1250",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pc",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "79450552-47f3-50c1-bfeb-e7e6039432c5"
+  },
+  {
+    "id": "term-cl-dip-1251",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "13285937-79f4-5785-a9dd-8597286b13c4"
+  },
+  {
+    "id": "term-cl-dip-1252",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "a0f4334a-c8d2-5dbe-b6a4-9a65f1a2f482"
+  },
+  {
+    "id": "term-cl-dip-1253",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "744aad46-dfb3-5847-b705-7944041f9d24"
+  },
+  {
+    "id": "term-cl-dip-1254",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b20c58ae-023c-59ac-b874-e033047f866f"
+  },
+  {
+    "id": "term-cl-dip-1255",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "5fc5c7d0-8bce-5138-ae32-7165ab82e681"
+  },
+  {
+    "id": "term-cl-dip-1256",
+    "organ_id": "organ-camara",
+    "party_id": "partido-fa",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8c912aca-56c5-5d6b-b194-fbff7cb29344"
+  },
+  {
+    "id": "term-cl-dip-1257",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "00d31e99-dbe3-5f16-b09c-f881dfba3a2c"
+  },
+  {
+    "id": "term-cl-dip-1258",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "8a2d4f0b-eaed-5d34-9462-ebd44bfa95fc"
+  },
+  {
+    "id": "term-cl-dip-1259",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pdg",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "23777bac-6af0-596b-98fb-de56630a30b6"
+  },
+  {
+    "id": "term-cl-dip-1260",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ps",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "4af0e5fb-3df3-53a0-9bda-c0331264d1c7"
+  },
+  {
+    "id": "term-cl-dip-1261",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "151b1bdd-445d-517f-8d3f-a88f62538906"
+  },
+  {
+    "id": "term-cl-dip-1262",
+    "organ_id": "organ-camara",
+    "party_id": "partido-prep",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "1bd7bb2a-b701-522b-8b79-6439c9ce892f"
+  },
+  {
+    "id": "term-cl-dip-1263",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6199ccc8-b5ff-5265-b692-7f8a6c3de4ca"
+  },
+  {
+    "id": "term-cl-dip-1264",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ppd",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "41ed6b0c-b1e8-54d4-bfd5-4ee9122073a9"
+  },
+  {
+    "id": "term-cl-dip-803",
+    "organ_id": "organ-camara",
+    "party_id": "partido-ind",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "83766033-cec9-5937-9fb4-fc31ea1c9036"
+  },
+  {
+    "id": "term-cl-dip-815",
+    "organ_id": "organ-camara",
+    "party_id": "partido-udi",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "b23530b3-54c6-5f53-b148-1705cfc70feb"
+  },
+  {
+    "id": "term-cl-dip-843",
+    "organ_id": "organ-camara",
+    "party_id": "partido-rn",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "df75665c-3be8-5a62-aee0-8afe4b9aa14b"
+  },
+  {
+    "id": "term-cl-dip-872",
+    "organ_id": "organ-camara",
+    "party_id": "partido-frvs",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "4f3c9d3e-56da-5a4b-b5e1-70cf68216058"
+  },
+  {
+    "id": "term-cl-dip-915",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pnl",
+    "cargo": "Diputado",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6bcc0a6e-816b-5b6d-b8ef-acc6d56fa531"
+  },
+  {
+    "id": "term-cl-dip-986",
+    "organ_id": "organ-camara",
+    "party_id": "partido-pr",
+    "cargo": "Diputada",
+    "start_date": "2026-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3bef1704-da78-5750-8685-d638d9d5f8d3"
+  },
+  {
+    "id": "term-cl-min-agricultura",
+    "organ_id": "organ-min-agricultura",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Agricultura",
+    "start_date": "2026-03-11",
+    "person_id": "b11a311e-22bd-5a91-8005-ac1d9f9e6ff6"
+  },
+  {
+    "id": "term-cl-min-bienes-nacionales",
+    "organ_id": "organ-min-bienes-nacionales",
+    "party_id": "partido-evop",
+    "cargo": "Ministra de Bienes Nacionales",
+    "start_date": "2026-03-11",
+    "person_id": "6dba4406-40e6-57ba-aad3-dffe162ac479"
+  },
+  {
+    "id": "term-cl-min-ciencia",
+    "organ_id": "organ-min-ciencia",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de Ciencia, Tecnología, Conocimiento e Innovación",
+    "start_date": "2026-03-11",
+    "person_id": "f10ce4b3-d3b4-5ead-8eff-8dc2cd53a9fc"
+  },
+  {
+    "id": "term-cl-min-culturas",
+    "organ_id": "organ-min-culturas",
+    "party_id": "partido-evop",
+    "cargo": "Ministro de las Culturas, las Artes y el Patrimonio",
+    "start_date": "2026-03-11",
+    "person_id": "5d205ed1-6ff0-5119-8dbf-2082a1d935b7"
+  },
+  {
+    "id": "term-cl-min-defensa",
+    "organ_id": "organ-min-defensa",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Defensa Nacional",
+    "start_date": "2026-03-11",
+    "person_id": "c5eab725-f8fa-5dd1-b6db-369b79607245"
+  },
+  {
+    "id": "term-cl-min-deporte",
+    "organ_id": "organ-min-deporte",
+    "party_id": "partido-ind",
+    "cargo": "Ministro del Deporte",
+    "start_date": "2026-08-14",
+    "person_id": "96d9c984-3a60-56e5-93ce-cb047ca5f6f8"
+  },
+  {
+    "id": "term-cl-min-desarrollo-social",
+    "organ_id": "organ-min-desarrollo-social",
+    "party_id": "partido-prep",
+    "cargo": "Ministra de Desarrollo Social y Familia",
+    "start_date": "2026-03-11",
+    "person_id": "0e04a404-bf31-5a98-86e5-e05d500b2467"
+  },
+  {
+    "id": "term-cl-min-economia",
+    "organ_id": "organ-min-economia",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Economía, Fomento y Turismo",
+    "start_date": "2026-03-11",
+    "person_id": "cb1f7ac0-2da1-5715-93e7-5a214cfcd9f1"
+  },
+  {
+    "id": "term-cl-min-educacion",
+    "organ_id": "organ-min-educacion",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de Educación",
+    "start_date": "2026-03-11",
+    "person_id": "4ab47cbf-1a8e-53cc-8299-fa9549d38cad"
+  },
+  {
+    "id": "term-cl-min-energia",
+    "organ_id": "organ-min-energia",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de Energía",
+    "start_date": "2026-03-11",
+    "person_id": "0e006039-202f-53da-8465-2d6a59938d25"
+  },
+  {
+    "id": "term-cl-min-hacienda",
+    "organ_id": "organ-min-hacienda",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Hacienda",
+    "start_date": "2026-03-11",
+    "person_id": "74c16e5d-07e4-5358-9a99-6aeb72e6cca2"
+  },
+  {
+    "id": "term-cl-min-interior",
+    "organ_id": "organ-min-interior",
+    "party_id": "partido-udi",
+    "cargo": "Ministro del Interior",
+    "start_date": "2026-03-11",
+    "person_id": "ef74f5db-663a-5b20-8543-c9b5a403d060"
+  },
+  {
+    "id": "term-cl-min-justicia",
+    "organ_id": "organ-min-justicia",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Justicia y Derechos Humanos",
+    "start_date": "2026-03-11",
+    "person_id": "c87c647f-74d1-599d-9292-448620f7133e"
+  },
+  {
+    "id": "term-cl-min-medio-ambiente",
+    "organ_id": "organ-min-medio-ambiente",
+    "party_id": "partido-ind",
+    "cargo": "Ministra del Medio Ambiente",
+    "start_date": "2026-03-11",
+    "person_id": "d37c497e-a786-5e6e-a04d-833961198308"
+  },
+  {
+    "id": "term-cl-min-mineria",
+    "organ_id": "organ-min-mineria",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Minería",
+    "start_date": "2026-03-11",
+    "person_id": "cb1f7ac0-2da1-5715-93e7-5a214cfcd9f1"
+  },
+  {
+    "id": "term-cl-min-mujer",
+    "organ_id": "organ-min-mujer",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de la Mujer y la Equidad de Género",
+    "start_date": "2026-03-11",
+    "person_id": "9eb75b58-0461-50cc-a71e-bceda0db8127"
+  },
+  {
+    "id": "term-cl-min-obras-publicas",
+    "organ_id": "organ-min-obras-publicas",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Obras Públicas",
+    "start_date": "2026-05-19",
+    "person_id": "2c146282-2bbf-5ed0-a53d-2b25679d803f"
+  },
+  {
+    "id": "term-cl-min-relaciones-exteriores",
+    "organ_id": "organ-min-relaciones-exteriores",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Relaciones Exteriores",
+    "start_date": "2026-03-11",
+    "person_id": "9110ede8-036e-5412-8a06-d4a7aa668413"
+  },
+  {
+    "id": "term-cl-min-salud",
+    "organ_id": "organ-min-salud",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de Salud",
+    "start_date": "2026-03-11",
+    "person_id": "aaacf55c-aced-524d-ab68-52dcd1d41f09"
+  },
+  {
+    "id": "term-cl-min-segegob",
+    "organ_id": "organ-min-segegob",
+    "party_id": "partido-udi",
+    "cargo": "Ministro Secretario General de Gobierno",
+    "start_date": "2026-05-19",
+    "person_id": "ef74f5db-663a-5b20-8543-c9b5a403d060"
+  },
+  {
+    "id": "term-cl-min-segpres",
+    "organ_id": "organ-min-segpres",
+    "party_id": "partido-rn",
+    "cargo": "Ministro Secretario General de la Presidencia",
+    "start_date": "2026-03-11",
+    "person_id": "4e03275a-5029-5ffc-bd04-d66b114a72f0"
+  },
+  {
+    "id": "term-cl-min-seguridad",
+    "organ_id": "organ-min-seguridad",
+    "party_id": "partido-prep",
+    "cargo": "Ministro de Seguridad Pública",
+    "start_date": "2026-05-19",
+    "person_id": "4b04026e-d643-5fd8-b63a-90f6c21c7670"
+  },
+  {
+    "id": "term-cl-min-trabajo",
+    "organ_id": "organ-min-trabajo",
+    "party_id": "partido-ind",
+    "cargo": "Ministro del Trabajo y Previsión Social",
+    "start_date": "2026-03-11",
+    "person_id": "b71aa638-d8e0-5a27-a0a5-57c159545dcb"
+  },
+  {
+    "id": "term-cl-min-transportes",
+    "organ_id": "organ-min-transportes",
+    "party_id": "partido-ind",
+    "cargo": "Ministro de Transportes y Telecomunicaciones",
+    "start_date": "2026-03-11",
+    "person_id": "2c146282-2bbf-5ed0-a53d-2b25679d803f"
+  },
+  {
+    "id": "term-cl-min-vivienda",
+    "organ_id": "organ-min-vivienda",
+    "party_id": "partido-ind",
+    "cargo": "Ministra de Vivienda y Urbanismo (subrogante)",
+    "start_date": "2026-12-05",
+    "person_id": "c1f694fc-a15c-5f6a-81a6-4378a5613c71"
+  },
+  {
+    "id": "term-cl-presidencia",
+    "organ_id": "organ-presidencia",
+    "party_id": "partido-prep",
+    "cargo": "Presidente de la República",
+    "start_date": "2026-03-11",
+    "person_id": "960779a1-13da-599f-9f88-c46bdfb5dce1"
+  },
+  {
+    "id": "term-cl-sen-alejandra-sepulveda-orbenes",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "0baf644f-0206-5724-82ae-0e739fcae6b0"
+  },
+  {
+    "id": "term-cl-sen-alejandro-kusanovic-glusevic",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "7f0eb752-d27e-5b23-9c51-b99a8891e287"
+  },
+  {
+    "id": "term-cl-sen-alfonso-de-urresti-longton",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "0e3ec216-8c1b-53ba-8e96-b704d3200a63"
+  },
+  {
+    "id": "term-cl-sen-andrea-balladares-letelier",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "f7b10c19-a1e2-5cbc-b189-e23206d45a53"
+  },
+  {
+    "id": "term-cl-sen-andres-longton-herrera",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "bf344071-7a0b-5def-8512-1dcb52f87017"
+  },
+  {
+    "id": "term-cl-sen-arturo-squella-ovalle",
+    "organ_id": "organ-senado",
+    "party_id": "partido-prep",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "0ac22e88-f9a8-57c7-b775-988ce06c3a81"
+  },
+  {
+    "id": "term-cl-sen-beatriz-sanchez-munoz",
+    "organ_id": "organ-senado",
+    "party_id": "partido-fa",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "e8266ee3-e4b9-515d-91af-e003f9a72d2f"
+  },
+  {
+    "id": "term-cl-sen-camila-flores-oporto",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "690d8ac1-943c-5e6d-b116-909725b295f6"
+  },
+  {
+    "id": "term-cl-sen-carlos-ignacio-kuschel-silva",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "2c9224c2-e568-5fa5-943a-8424ee127792"
+  },
+  {
+    "id": "term-cl-sen-claudia-pascual-grau",
+    "organ_id": "organ-senado",
+    "party_id": "partido-pc",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "da46aee0-5fe5-5353-ad29-157f7641bfb6"
+  },
+  {
+    "id": "term-cl-sen-cristian-vial-maceratta",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "883da66c-42ec-52e4-9f6c-f6e4409f9133"
+  },
+  {
+    "id": "term-cl-sen-daniel-nunez-arancibia",
+    "organ_id": "organ-senado",
+    "party_id": "partido-pc",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "06086f4a-de46-546c-98d4-336601c935e9"
+  },
+  {
+    "id": "term-cl-sen-daniella-cicardini-milla",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "ab9272b0-72eb-5338-9768-6bb36b19d026"
+  },
+  {
+    "id": "term-cl-sen-danisa-astudillo-peiretti",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "47817bd5-6c9b-50db-b496-0436ec65d0b7"
+  },
+  {
+    "id": "term-cl-sen-diego-ibanez-cotroneo",
+    "organ_id": "organ-senado",
+    "party_id": "partido-fa",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "3456221e-2350-5f0f-b26f-a8b5f195dbbf"
+  },
+  {
+    "id": "term-cl-sen-enrique-lee-flores",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "a9d9d0f8-aff8-552c-a5ed-e29d681e54b6"
+  },
+  {
+    "id": "term-cl-sen-enrique-van-rysselberghe-herrera",
+    "organ_id": "organ-senado",
+    "party_id": "partido-udi",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "18681c84-72c3-56ac-a17b-0d619a45b3b1"
+  },
+  {
+    "id": "term-cl-sen-esteban-velasquez-nunez",
+    "organ_id": "organ-senado",
+    "party_id": "partido-frvs",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "6fb16381-7d94-5389-9ccc-689a7be83bf5"
+  },
+  {
+    "id": "term-cl-sen-fabiola-campillai-rojas",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "d9a4b6d4-067e-53bd-b80c-e48493f7e737"
+  },
+  {
+    "id": "term-cl-sen-fidel-espinoza-sandoval",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "2b10fcae-419b-5ff9-9533-8865c5788c48"
+  },
+  {
+    "id": "term-cl-sen-francisco-huenchumilla-jaramillo",
+    "organ_id": "organ-senado",
+    "party_id": "partido-dc",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "59c851e3-1bd2-5ae6-89f6-3c10bae1f17f"
+  },
+  {
+    "id": "term-cl-sen-gaston-saavedra-chandia",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "1045c107-8d26-5d37-9b98-9865e00489d3"
+  },
+  {
+    "id": "term-cl-sen-gustavo-sanhueza-duenas",
+    "organ_id": "organ-senado",
+    "party_id": "partido-udi",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "3c48da91-91e5-578b-8267-7bda2a0950a7"
+  },
+  {
+    "id": "term-cl-sen-ignacio-urrutia-bonilla",
+    "organ_id": "organ-senado",
+    "party_id": "partido-prep",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "535b5c8f-7a0a-5032-93a9-386db920f825"
+  },
+  {
+    "id": "term-cl-sen-ivan-flores-garcia",
+    "organ_id": "organ-senado",
+    "party_id": "partido-dc",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "88e5afbc-3156-538b-ba82-f814bdb612a9"
+  },
+  {
+    "id": "term-cl-sen-ivan-moreira-barros",
+    "organ_id": "organ-senado",
+    "party_id": "partido-udi",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "6c1cf23e-b24d-51a5-9d12-eb88fb6521e7"
+  },
+  {
+    "id": "term-cl-sen-javier-macaya-danus",
+    "organ_id": "organ-senado",
+    "party_id": "partido-udi",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ae9fc735-06cf-5c01-a424-e329cf790bda"
+  },
+  {
+    "id": "term-cl-sen-juan-luis-castro-gonzalez",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "39aed2d5-2d7a-594c-aad0-118af6b4b13a"
+  },
+  {
+    "id": "term-cl-sen-karim-bianchi-retamales",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "908b0667-cb70-5176-89e6-6925944c9f3b"
+  },
+  {
+    "id": "term-cl-sen-karol-cariola-oliva",
+    "organ_id": "organ-senado",
+    "party_id": "partido-pc",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "c8ba6a65-a554-57ed-aee0-30afa564e0d5"
+  },
+  {
+    "id": "term-cl-sen-loreto-carvajal-ambiado",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ppd",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "277825da-e1b0-5b23-869e-eca5125c2149"
+  },
+  {
+    "id": "term-cl-sen-luciano-cruz-coke-carvallo",
+    "organ_id": "organ-senado",
+    "party_id": "partido-evop",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "95d8b995-10e7-5d73-9dab-0b1583a600d7"
+  },
+  {
+    "id": "term-cl-sen-manuel-jose-ossandon-irarrazabal",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "ce0db5c0-892d-5b85-bdb3-26a2685ec22a"
+  },
+  {
+    "id": "term-cl-sen-maria-jose-gatica-bertin",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "12b68e3c-3cb2-5acc-8c38-da5372855bc8"
+  },
+  {
+    "id": "term-cl-sen-matias-walker-prieto",
+    "organ_id": "organ-senado",
+    "party_id": "partido-dem",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "ebfd3cbf-e38f-5934-b850-a7d03b67ccd1"
+  },
+  {
+    "id": "term-cl-sen-miguel-angel-becker-alvear",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "ef12d83c-8e94-5032-9713-ee8384257ea4"
+  },
+  {
+    "id": "term-cl-sen-miguel-angel-calisto-aguila",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "29ef413c-5f3a-59b7-bd23-f1f8457376a1"
+  },
+  {
+    "id": "term-cl-sen-paulina-nunez-urrutia",
+    "organ_id": "organ-senado",
+    "party_id": "partido-rn",
+    "cargo": "Senadora",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "cc5583d1-c6f6-5406-bdf4-142f245e460a"
+  },
+  {
+    "id": "term-cl-sen-paulina-vodanovic-rojas",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ps",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "b3776a52-e8f2-56ac-9d7d-0ecaf7113504"
+  },
+  {
+    "id": "term-cl-sen-pedro-araya-guerrero",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ppd",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-10",
+    "person_id": "653f763e-9828-5f4c-b749-f59a192bc4d3"
+  },
+  {
+    "id": "term-cl-sen-renzo-trisotti-martinez",
+    "organ_id": "organ-senado",
+    "party_id": "partido-prep",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "8f3f57eb-4cb8-5d91-a352-d61195225069"
+  },
+  {
+    "id": "term-cl-sen-ricardo-celis-araya",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ppd",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "a21be24a-de9e-50b2-b338-ba14453bba40"
+  },
+  {
+    "id": "term-cl-sen-rodolfo-carter-fernandez",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "8be9e0b8-7209-5e8f-b33f-d844c9006d2b"
+  },
+  {
+    "id": "term-cl-sen-rojo-edwards",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "97ad07f8-0f75-5311-90d7-4e5a0aa4d8c5"
+  },
+  {
+    "id": "term-cl-sen-sebastian-keitel-bianchi",
+    "organ_id": "organ-senado",
+    "party_id": "partido-evop",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "8b4ee56e-e6b8-56d5-bf84-d64897ddf313"
+  },
+  {
+    "id": "term-cl-sen-sergio-gahona-salazar",
+    "organ_id": "organ-senado",
+    "party_id": "partido-udi",
+    "cargo": "Senador",
+    "start_date": "2022-03-11",
+    "end_date": "2030-03-11",
+    "person_id": "6f11ef01-9656-51e7-ae3b-de699dbdb9d8"
+  },
+  {
+    "id": "term-cl-sen-vanessa-kaiser-barents-von-hohenhagen",
+    "organ_id": "organ-senado",
+    "party_id": "partido-pnl",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "246cb519-333f-537f-b5de-e1ec540df276"
+  },
+  {
+    "id": "term-cl-sen-vlado-mirosevic-verdugo",
+    "organ_id": "organ-senado",
+    "party_id": "partido-pl",
+    "cargo": "Senador",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "9aae8951-c283-5c29-9334-fef9ebec3348"
+  },
+  {
+    "id": "term-cl-sen-ximena-ordenes-neira",
+    "organ_id": "organ-senado",
+    "party_id": "partido-ind",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "c2b2bcc1-2d6b-5c14-9763-c05cddc6e755"
+  },
+  {
+    "id": "term-cl-sen-yasna-provoste-campillay",
+    "organ_id": "organ-senado",
+    "party_id": "partido-dc",
+    "cargo": "Senadora",
+    "start_date": "2026-03-11",
+    "end_date": "2034-03-10",
+    "person_id": "960f73d4-212e-5f1b-8b95-99cad42c6113"
+  }
+]

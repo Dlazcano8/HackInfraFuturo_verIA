@@ -1,0 +1,92 @@
+[
+  {
+    "id": "partido-dc",
+    "nombre": "Partido Demócrata Cristiano",
+    "abbreviation": "DC"
+  },
+  {
+    "id": "partido-dem",
+    "nombre": "Partido Demócratas Chile",
+    "abbreviation": "DEM"
+  },
+  {
+    "id": "partido-evop",
+    "nombre": "Evolución Política",
+    "abbreviation": "EVOP"
+  },
+  {
+    "id": "partido-fa",
+    "nombre": "Frente Amplio",
+    "abbreviation": "FA"
+  },
+  {
+    "id": "partido-frvs",
+    "nombre": "Federación Regionalista Verde Social",
+    "abbreviation": "FRVS"
+  },
+  {
+    "id": "partido-ind",
+    "nombre": "Independiente",
+    "abbreviation": "IND"
+  },
+  {
+    "id": "partido-pah",
+    "nombre": "Partido Acción Humanista",
+    "abbreviation": "PAH"
+  },
+  {
+    "id": "partido-pc",
+    "nombre": "Partido Comunista",
+    "abbreviation": "PC"
+  },
+  {
+    "id": "partido-pcch",
+    "nombre": "Partido Cristiano de Chile",
+    "abbreviation": "PCCH"
+  },
+  {
+    "id": "partido-pdg",
+    "nombre": "Partido de la Gente",
+    "abbreviation": "PDG"
+  },
+  {
+    "id": "partido-pl",
+    "nombre": "Partido Liberal de Chile",
+    "abbreviation": "PL"
+  },
+  {
+    "id": "partido-pnl",
+    "nombre": "Partido Nacional Libertario",
+    "abbreviation": "PNL"
+  },
+  {
+    "id": "partido-ppd",
+    "nombre": "Partido Por la Democracia",
+    "abbreviation": "PPD"
+  },
+  {
+    "id": "partido-pr",
+    "nombre": "Partido Radical de Chile",
+    "abbreviation": "PR"
+  },
+  {
+    "id": "partido-prep",
+    "nombre": "Partido Republicano",
+    "abbreviation": "PREP"
+  },
+  {
+    "id": "partido-ps",
+    "nombre": "Partido Socialista",
+    "abbreviation": "PS"
+  },
+  {
+    "id": "partido-rn",
+    "nombre": "Renovación Nacional",
+    "abbreviation": "RN"
+  },
+  {
+    "id": "partido-udi",
+    "nombre": "Unión Demócrata Independiente",
+    "abbreviation": "UDI"
+  }
+]

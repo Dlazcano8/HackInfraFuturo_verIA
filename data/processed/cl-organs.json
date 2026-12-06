@@ -1,0 +1,142 @@
+[
+  {
+    "id": "organ-camara",
+    "nombre": "Cámara de Diputadas y Diputados",
+    "kind": "camara"
+  },
+  {
+    "id": "organ-min-agricultura",
+    "nombre": "Ministerio de Agricultura",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-bienes-nacionales",
+    "nombre": "Ministerio de Bienes Nacionales",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-ciencia",
+    "nombre": "Ministerio de Ciencia, Tecnología, Conocimiento e Innovación",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-culturas",
+    "nombre": "Ministerio de las Culturas, las Artes y el Patrimonio",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-defensa",
+    "nombre": "Ministerio de Defensa Nacional",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-deporte",
+    "nombre": "Ministerio del Deporte",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-desarrollo-social",
+    "nombre": "Ministerio de Desarrollo Social y Familia",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-economia",
+    "nombre": "Ministerio de Economía, Fomento y Turismo",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-educacion",
+    "nombre": "Ministerio de Educación",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-energia",
+    "nombre": "Ministerio de Energía",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-hacienda",
+    "nombre": "Ministerio de Hacienda",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-interior",
+    "nombre": "Ministerio del Interior",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-justicia",
+    "nombre": "Ministerio de Justicia y Derechos Humanos",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-medio-ambiente",
+    "nombre": "Ministerio del Medio Ambiente",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-mineria",
+    "nombre": "Ministerio de Minería",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-mujer",
+    "nombre": "Ministerio de la Mujer y la Equidad de Género",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-obras-publicas",
+    "nombre": "Ministerio de Obras Públicas",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-relaciones-exteriores",
+    "nombre": "Ministerio de Relaciones Exteriores",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-salud",
+    "nombre": "Ministerio de Salud",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-segegob",
+    "nombre": "Ministerio Secretaría General de Gobierno",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-segpres",
+    "nombre": "Ministerio Secretaría General de la Presidencia",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-seguridad",
+    "nombre": "Ministerio de Seguridad Pública",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-trabajo",
+    "nombre": "Ministerio del Trabajo y Previsión Social",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-transportes",
+    "nombre": "Ministerio de Transportes y Telecomunicaciones",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-min-vivienda",
+    "nombre": "Ministerio de Vivienda y Urbanismo",
+    "kind": "ministerio"
+  },
+  {
+    "id": "organ-presidencia",
+    "nombre": "Presidencia de la República",
+    "kind": "presidencia"
+  },
+  {
+    "id": "organ-senado",
+    "nombre": "Senado de la República",
+    "kind": "senado"
+  }
+]
