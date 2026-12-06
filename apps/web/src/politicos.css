@@ -730,3 +730,55 @@ body.politicos-mode.politicos-profile .main {
   display: block;
   font-size: 0.85rem;
 }
+
+.profile-polls {
+  margin-top: 1.75rem;
+  max-width: 550px;
+}
+
+.profile-polls h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.profile-poll {
+  border: 1px solid var(--line, #dedede);
+  padding: 0.85rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.profile-poll summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.profile-poll p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.profile-poll-result {
+  margin: 1rem 0;
+}
+
+.profile-poll-result h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.profile-poll-result dl {
+  margin: 0.5rem 0;
+}
+
+.profile-poll-result dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.15rem;
+}
+
+.profile-poll-result dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

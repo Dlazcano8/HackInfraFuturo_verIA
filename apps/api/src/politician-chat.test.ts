@@ -20,6 +20,10 @@ describe('politician mentions', () => {
         ambiguous: [],
       },
     );
+    assert.deepEqual(politicianMentions(
+      '¿Qué aprobación tiene el presidente José Antonio Kast según Cadem?',
+      [kast, otherKast],
+    ), { ids: ['kast'], ambiguous: [] });
     assert.deepEqual(politicianMentions('¿Y Kast?', [meza, kast]), {
       ids: ['kast'],
       ambiguous: [],

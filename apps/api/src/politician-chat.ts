@@ -17,7 +17,8 @@ export function politicianMentions(
       parts.slice(0, -1).join(' '),
       surnames.join(' '),
       ...surnames.flatMap((surname) => [surname, `${parts[0]} ${surname}`]),
-      ...(role ? surnames.map((surname) => `${foldName(role)} ${surname}`) : []),
+      ...(role ? [...surnames, parts.join(' '), parts.slice(0, -1).join(' ')]
+        .map((name) => `${foldName(role)} ${name}`) : []),
     ]) {
       if (!alias || (parts.length > 1 && alias === parts[0])) continue;
       const matches = aliases.get(alias) ?? new Set<string>();
