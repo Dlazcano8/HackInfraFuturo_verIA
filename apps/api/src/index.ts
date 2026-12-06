@@ -36,12 +36,17 @@ async function main(): Promise<void> {
 const SESSION_IMPORT_ONCE = 'once-sesion-bcn';
 
 function indexSessionsOnDeploy(repoRoot: string): void {
-  if (process.env.RENDER !== 'true') return;
+  const onRender = process.env.RENDER === 'true' || Boolean(process.env.RENDER_SERVICE_ID);
+  if (!onRender) {
+    console.log('Indexación de sesiones omitida: este proceso no está en Render.');
+    return;
+  }
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl || !process.env.VELUM_API_KEY) {
     console.warn('WARN: deploy sin DATABASE_URL o VELUM_API_KEY; no se indexan las sesiones de la BCN.');
     return;
   }
+  console.log('Indexación de sesiones de la BCN: una sola pasada en este deploy.');
   void runSessionImportOnce(repoRoot, databaseUrl);
 }
 
